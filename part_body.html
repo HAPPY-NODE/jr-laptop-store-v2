@@ -1,0 +1,388 @@
+<div id="bar"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="JR Laptop Store home">
+    <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></span>
+    <span class="bn"><b>JR LAPTOP</b><span>STORE</span></span>
+  </a>
+  <nav class="navlinks" id="navlinks">
+    <a href="#lineup">Laptops</a>
+    <a href="#store">Our Store</a>
+    <a href="#services">Services</a>
+    <a href="#visit">Visit Us</a>
+  </nav>
+  <div class="navsearch" id="navSearch">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="shopSearch" type="search" placeholder="Search laptops, specs, brands…" aria-label="Search products" autocomplete="off">
+    <kbd>⌘ K</kbd>
+    <div class="sresults" id="searchResults"></div>
+  </div>
+  <div class="navcta">
+    <button class="signin" id="navSign" type="button" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span id="signLabel">Sign in</span></button>
+    <button class="wish" id="navWish" type="button" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-9.5A7 7 0 0 1 19 11.5C19 16.6 12 21 12 21z"/></svg><i id="wishN">0</i></button>
+    <a class="tel" href="tel:+923217685654"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+92 321 7685654</span></a>
+    <button class="bag" id="navBag" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span>Bag</span><i id="navCount">0</i></button>
+    <button class="burger" id="burger" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<main id="top">
+<section class="hero" id="hero">
+  <canvas id="gl"></canvas>
+  <div class="hero-grain"></div>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-ui">
+    <!-- account -->
+    <div class="acct">
+      <span class="av">
+        <svg class="hexbg" viewBox="0 0 100 112" style="width:100%;height:100%;display:block;color:var(--hexS)"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" stroke="currentColor" stroke-width="8" stroke-linejoin="round" style="filter:drop-shadow(0 calc(2*var(--u)) 0 color-mix(in srgb,var(--tip) 55%,transparent))"/></svg>
+        <span class="avimg"><img id="avatar" alt="" src=""></span>
+      </span>
+      <span class="pts"><small>Store rating</small><b>5.0 ★</b></span>
+      <span class="rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>Google Maps</span>
+      <span class="pill">OFFICIAL</span>
+    </div>
+
+    <!-- product panel -->
+    <div class="prod">
+      <div class="cat">LAPTOPS</div>
+      <div class="plist">
+        <div class="row head">
+          <span class="hex">
+            <svg class="hxbg" viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg>
+            <b><span class="sw" id="modelNum">06</span></b>
+          </span>
+          <div class="meta">
+            <div class="nm"><span class="mask"><span class="sw" id="modelName">Aero Drift</span></span></div>
+            <div class="series"><span class="mask"><span class="sw" id="seriesName">JR AERO 14</span></span> · <span class="mask"><span class="sw" id="cwName">EMBER</span></span></div>
+          </div>
+        </div>
+        <div class="row f">
+          <span class="hex">
+            <svg class="hxbg" viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx="1" fill="currentColor" stroke="none"/><path d="M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4"/></svg>
+          </span>
+          <div class="meta"><div class="t" id="feat1">JR X1 Pro</div><div class="s" id="feat1s">PROCESSOR</div></div>
+        </div>
+        <div class="row f">
+          <span class="hex">
+            <svg class="hxbg" viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </span>
+          <div class="meta"><div class="t" id="feat2">14.2″ 3K OLED</div><div class="s" id="feat2s">DISPLAY · 120Hz</div></div>
+        </div>
+        <div class="row f">
+          <span class="hex">
+            <svg class="hxbg" viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M12 20V9"/><path d="M12 9C12 9 6 7.5 6 4a3 3 0 0 1 6 0c0 3.5-6 5-6 5z"/><path d="M12 13c0 0 6-1.5 6-5a3 3 0 0 0-6 0c0 3.5 6 5 6 5z"/></svg>
+          </span>
+          <div class="meta"><div class="t" id="feat3">20 hours</div><div class="s" id="feat3s">BATTERY</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- giant name -->
+    <div class="giant" id="giant" aria-live="polite"></div>
+    <div class="shadow" id="shadow"></div>
+    <div class="shoeWrap" id="shoeWrap"><div class="shoeFloat" id="shoeFloat"></div></div>
+
+    <!-- selector -->
+    <div class="sel" id="sel" role="group" aria-label="Laptop models">
+      <button class="arrow" id="prev" type="button" aria-label="Previous model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="rail"><div class="pill" id="pill"></div><div class="track" id="track"></div></div>
+      <button class="arrow" id="next" type="button" aria-label="Next model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <!-- description -->
+    <div class="desc"><b id="heroTag">Featherlight. Fire inside.</b><span id="heroSpecs">14.2″ 3K OLED · JR X1 Pro · 24GB · 1TB SSD</span></div>
+
+    <!-- shipping -->
+    <div class="ship">
+      <span class="cube">
+        <svg viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" style="position:absolute;inset:22%;width:56%;height:56%"><path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z" fill="var(--esp)"/><path d="M3.8 7.4L12 12l8.2-4.6M12 12v9.2" stroke="var(--gold)" stroke-width="1.3" fill="none"/><path d="M8 5.2l8.3 4.6" stroke="#fff" stroke-width="1.2"/></svg>
+      </span>
+      <div class="bar" id="shipBar"><div class="fill" id="shipFill" style="--p:78%"></div><span class="amt"><span id="emiAmt">Rs 125/mo</span></span></div>
+      <span class="apr"><em>0%</em> APR</span>
+      <span class="free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.8" fill="currentColor"/><circle cx="16.5" cy="17" r="1.8" fill="currentColor"/></svg><span id="freeTxt">free shipping</span></span>
+    </div>
+
+    <!-- actions -->
+    <div class="acts">
+      <button class="act a-size" id="specsBtn" type="button"><span class="key">X</span><span>View details</span></button>
+      <button class="act a-wish" id="wishBtn" type="button"><span class="key">Y</span><span id="wishTxt">Wishlist</span></button>
+      <button class="act a-bag" id="bagBtn" type="button"><span class="key" id="bagKey">B<span class="badge" id="badge">0</span></span><span>Add to bag</span><span class="price" id="bagPrice">$1,499</span></button>
+    </div>
+
+    <div class="hint"><span class="mouse"></span><span>Scroll to explore</span></div>
+  </div>
+</section>
+</main>
+
+<div class="marquee"><div class="mq" id="mq"></div></div>
+
+<!-- trust strip -->
+<div class="trustbar">
+  <div class="sec-in trustin">
+    <div><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg></span><div><b>Free delivery</b><small>Anywhere in Faisalabad</small></div></div>
+    <div><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 8.7-8 11-4.6-2.3-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>7-day replacement</b><small>Check warranty included</small></div></div>
+    <div><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.3 5.6.6-4.2 3.9 1.2 5.7L12 14.8 7 17.5l1.2-5.7L4 7.9l5.6-.6z"/></svg></span><div><b>Genuine sealed stock</b><small>Verified before handover</small></div></div>
+    <div><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div><b>0% instalments</b><small>On major bank cards</small></div></div>
+    <div><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10a9 9 0 1 0-2.6 7.4"/><path d="M21 4v6h-6"/></svg></span><div><b>Trade-in accepted</b><small>Upgrade for less</small></div></div>
+  </div>
+</div>
+
+<!-- ============ LINE-UP ============ -->
+<section class="sec lineup" id="lineup">
+  <div class="sec-in">
+    <div class="head">
+      <div>
+        <div class="kick reveal">Our collection</div>
+        <h2 class="title reveal d1">Twelve machines.<br>One standard.</h2>
+        <p class="lead reveal d2">Every laptop on our floor is sealed, warranty-backed and honestly specced — from the 13-inch daily driver to the 16-inch workstation that never leaves your desk.</p>
+      </div>
+      <div class="count reveal d3"><span id="countNum">12</span> models in stock · Faisalabad</div>
+    </div>
+    <div class="shoptool">
+      <div class="chips" id="filterChips">
+        <button class="on" data-f="all" type="button">All laptops</button>
+        <button data-f="new" type="button">New arrivals</button>
+        <button data-f="under1500" type="button">Under Rs 1,500</button>
+        <button data-f="16" type="button">16-inch</button>
+        <button data-f="oled" type="button">OLED</button>
+      </div>
+      <div class="sortbox"><label for="sortSel">Sort by</label><select id="sortSel"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></div>
+    </div>
+    <div class="grid" id="cards"></div>
+    <div class="noresult" id="noResult" hidden>No laptops match that search. <button id="clearFilter" type="button">Clear filters</button></div>
+  </div>
+</section>
+
+<!-- ============ STORE ============ -->
+<section class="sec store" id="store">
+  <div class="sec-in">
+    <div class="grid2">
+      <div>
+        <div class="kick reveal">Inside the store</div>
+        <h2 class="title reveal d1">Walk in,<br>touch everything.</h2>
+        <p class="lead reveal d2">JR Laptop Store sits on the first floor of Haram City Plaza, just off Rex City Road in Usman Abad. Bring your old machine — we'll help you size up the upgrade before you spend a rupee.</p>
+        <div class="trust">
+          <div class="t reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Genuine sealed stock</b><span>Original packaging, official warranty, invoice on the spot.</span></div></div>
+          <div class="t reveal d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18M5 9l1 11h12l1-11M9 9V5a3 3 0 0 1 6 0v4"/></svg><div><b>Easy instalments</b><span>0% APR available on major banks with instant approval.</span></div></div>
+          <div class="t reveal d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><div><b>Open 7 days</b><span>11 AM – 10 PM, every day of the week.</span></div></div>
+          <div class="t reveal d5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><b>After-sales support</b><span>Same-store service and genuine spares, no outsourcing.</span></div></div>
+        </div>
+      </div>
+      <figure class="photo reveal d2">
+        <img id="storeImg" alt="Inside JR LAPTOP STORE — laptops on display shelves" src="">
+        <figcaption class="cap"><i></i>Shop number 1, 1st floor, Haram City Plaza · Usman Abad</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec serv" id="services">
+  <div class="sec-in">
+    <div class="kick reveal">What we do</div>
+    <h2 class="title reveal d1">More than a counter.</h2>
+    <p class="lead reveal d2">We deal, we service, we advise. Four things people keep coming back for.</p>
+    <div class="grid3">
+      <div class="s reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></div><b>Laptop sales</b><span>HP, Apple, Dell, Lenovo, Asus and more — brand-new, sealed, with full paperwork.</span></div>
+      <div class="s reveal d3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4z"/></svg></div><b>Servicing &amp; repair</b><span>Screen, keyboard, battery and motherboard work done in-store by our own technicians.</span></div>
+      <div class="s reveal d4"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 10l7-7 7 7"/><path d="M4 21h16"/></svg></div><b>Trade-in</b><span>Turn your old laptop into credit against a new one. We value it on the spot.</span></div>
+      <div class="s reveal d5"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg></div><b>Easy instalments</b><span>Split the payment over months with 0% APR on your preferred bank card.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="sec visit" id="visit">
+  <div class="sec-in">
+    <div class="kick reveal">Find us</div>
+    <h2 class="title reveal d1">Come see us<br>in Faisalabad.</h2>
+    <p class="lead reveal d2">We're on the first floor of Haram City Plaza, right beside Rex City Road in Usman Abad. Parking is easy on People's Colony No. 1.</p>
+    <div class="wrap">
+      <div class="info reveal d2">
+        <div class="row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><small>Address</small><p>Shop number 1, 1st floor, Haram City Plaza, near Rex City Rd, Usman Abad Block B, People's Colony No. 1, Faisalabad, 38000, Pakistan</p></div>
+        </div>
+        <div class="row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <div><small>Call or WhatsApp</small><a class="big" href="tel:+923217685654">+92 321 7685654</a></div>
+        </div>
+        <div class="row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <div><small>Opening hours</small><p class="hours"><b id="openState">Open now</b> · Daily 11:00 AM – 10:00 PM<br>Friday to Sunday, all week</p></div>
+        </div>
+        <div class="row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-9.5A7 7 0 0 1 19 11.5C19 16.6 12 21 12 21z"/><circle cx="12" cy="11" r="2.6"/></svg></span>
+          <div><small>On the map</small><p>C35X+JV, People's Colony No. 1, Faisalabad — 5.0 ★ on Google Maps</p></div>
+        </div>
+        <div class="ctas">
+          <a class="p1" href="https://www.google.com/maps/dir/?api=1&destination=JR+LAPTOP+STORE+Usman+Abad+Faisalabad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Get directions</a>
+          <a class="p3" href="https://wa.me/923217685654" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.4-.2-2.9.8.8-2.8-.2-.4A8 8 0 0 1 12 4zm-3.3 4c-.2 0-.4 0-.6.3-.2.3-.7.7-.7 1.7s.7 2 .8 2.1c.1.2 1.4 2.2 3.5 3.6 2 1.3 2.4 1.1 2.9 1 .4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.3-1.4-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.7-1.6c-.2-.4-.4-.4-.6-.4z"/></svg>WhatsApp us</a>
+          <a class="p2" href="https://www.google.com/maps/place/JR+LAPTOP+STORE/@31.4090692,73.0997167,17z/data=!3m1!4b1!4m6!3m5!1s0x392269fffc439545:0xd42e6488caabbb7d!8m2!3d31.4090692!4d73.0997167!16s%2Fg%2F11_0wb0v48" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Google Maps</a>
+        </div>
+      </div>
+      <div class="mapwrap reveal d3">
+        <iframe id="gmap" title="JR LAPTOP STORE on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=JR%20LAPTOP%20STORE%2C%20Shop%20number%201%2C%20Haram%20City%20Plaza%2C%20Usman%20Abad%2C%20Faisalabad&output=embed"></iframe>
+        <div class="pin"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></i><div><b>JR LAPTOP STORE</b><span>Haram City Plaza · Usman Abad, Faisalabad</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div class="fbr">
+      <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></span><span class="bn"><b>JR LAPTOP</b><span>STORE</span></span></a>
+      <p>Genuine laptops, honest specs and easy instalments — Faisalabad's showroom on Rex City Road.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul><li><a href="#lineup">Laptop collection</a></li><li><a href="#services">Servicing &amp; repair</a></li><li><a href="#store">Our store</a></li><li><a href="#visit">Visit us</a></li></ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+923217685654">+92 321 7685654</a></li>
+        <li><a href="https://wa.me/923217685654" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://www.google.com/maps/place/JR+LAPTOP+STORE/@31.4090692,73.0997167,17z/data=!3m1!4b1!4m6!3m5!1s0x392269fffc439545:0xd42e6488caabbb7d!8m2!3d31.4090692!4d73.0997167!16s%2Fg%2F11_0wb0v48" target="_blank" rel="noopener">Google Maps listing</a></li>
+        <li><span>Shop 1, 1st floor, Haram City Plaza,<br>Usman Abad, Faisalabad 38000</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="bot"><span>© 2026 JR LAPTOP STORE. All rights reserved.</span><span>Open daily 11 AM – 10 PM</span></div>
+</footer>
+
+<!-- product detail page -->
+<div class="pdp" id="pdp" aria-hidden="true">
+  <div class="pdpbar">
+    <button class="pdpback" id="pdpBack" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg> Back to store</button>
+    <div class="pdpcrumb" id="pdpCrumb">Home / Laptops / Aero 14</div>
+    <button class="pdpclose" id="pdpClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+
+  <div class="pdpbody">
+    <!-- gallery -->
+    <div class="gal" id="gal">
+      <div class="galmain" id="galMain">
+        <span class="disc" id="pdpDisc">-14%</span>
+        <button class="zoomhint" id="zoomHint" type="button" aria-label="Zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"/></svg></button>
+        <img id="galleryImg" alt="" src="">
+        <div class="lens" id="lens"></div>
+      </div>
+      <div class="galzoom" id="galZoom"><img id="zoomImg" alt="" src=""></div>
+      <div class="thumbs2" id="pdpThumbs"></div>
+    </div>
+
+    <!-- info -->
+    <div class="pdpinfo">
+      <div class="pdpcats" id="pdpCats">Laptops · JR Aero 14</div>
+      <h1 id="pdpTitle">Aero 14</h1>
+      <div class="pdprate"><span class="stars" id="pdpStars">★★★★★</span><a href="#reviews" id="pdpRevCount">(6 customer reviews)</a><span class="sep">|</span><span class="sku">SKU: JR-<span id="pdpSku">06</span></span></div>
+      <div class="pdpdiv"></div>
+      <div class="pdpacts">
+        <button class="pdpicon" id="pdpWish" type="button" aria-label="Add to wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-9.5A7 7 0 0 1 19 11.5C19 16.6 12 21 12 21z"/></svg><span>Add to wishlist</span></button>
+        <button class="pdpicon" id="pdpCompare" type="button" aria-label="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Compare</span></button>
+      </div>
+      <div class="pdpcopy" id="pdpCopy"></div>
+      <div class="pdpprice"><span class="now" id="pdpPrice">Rs 1,499</span><span class="was" id="pdpWas">Rs 1,749</span><span class="off" id="pdpOff">14% off</span></div>
+      <div class="pdptax">Inclusive of all taxes · Free delivery in Faisalabad</div>
+      <div class="pdpbuy">
+        <div class="qty"><button id="qtyMinus" type="button" aria-label="Decrease">−</button><span id="qtyVal">1</span><button id="qtyPlus" type="button" aria-label="Increase">+</button></div>
+        <button class="addcart" id="pdpAdd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12h11.8l2.1-8H6"/></svg> Add to cart</button>
+        <button class="buynow" id="pdpBuy" type="button">Buy now</button>
+      </div>
+      <div class="pdptrust"><span>✓ Genuine sealed stock</span><span>✓ 7-day replacement</span><span>✓ Cash on delivery</span></div>
+    </div>
+  </div>
+
+  <div class="pdpbelow">
+    <div class="tabbar" id="tabBar">
+      <button class="on" data-tab="desc" type="button">Description</button>
+      <button data-tab="specs" type="button">Specifications</button>
+      <button data-tab="reviews" type="button">Reviews <em id="tabRevN">6</em></button>
+    </div>
+    <div class="tabpanel on" id="tab-desc"><div id="pdpLongDesc"></div></div>
+    <div class="tabpanel" id="tab-specs"><div class="specgrid" id="pdpSpecGrid"></div></div>
+    <div class="tabpanel" id="tab-reviews"><div id="pdpReviews"></div></div>
+  </div>
+
+  <section class="related" id="related">
+    <div class="rhead"><h2>Related products</h2><button id="relNext" type="button" aria-label="More">See all →</button></div>
+    <div class="rgrid" id="relGrid"></div>
+  </section>
+</div>
+
+<!-- cart drawer -->
+<div class="cart" id="cart" aria-hidden="true">
+  <div class="cartbd" data-closecart></div>
+  <aside class="cartpanel" role="dialog" aria-modal="true" aria-label="Your cart">
+    <div class="carthead"><h3>Your cart <span id="cartN">0</span></h3><button id="cartClose" type="button" aria-label="Close">×</button></div>
+    <div class="cartitems" id="cartItems"></div>
+    <div class="cartfoot"><div class="cartrow"><span>Subtotal</span><b id="cartTotal">Rs 0</b></div><div class="cartrow"><span>Delivery</span><b>Free</b></div><div class="cartrow big"><span>Total</span><b id="cartGrand">Rs 0</b></div><button class="checkout" id="checkout" type="button">Checkout on WhatsApp</button></div>
+  </aside>
+</div>
+
+<!-- sign in modal -->
+<div class="login" id="loginModal" aria-hidden="true">
+  <div class="logbd" data-closelogin></div>
+  <div class="logbox" role="dialog" aria-modal="true" aria-label="Sign in">
+    <button class="logx" id="logClose" type="button" aria-label="Close">×</button>
+    <div class="logmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></div>
+    <h3>Sign in to JR Laptop Store</h3>
+    <p>Sign in to save your cart and unlock admin tools. You can still browse and shop without an account.</p>
+    <form id="loginForm">
+      <label>Username <input id="loginUser" type="text" placeholder="Enter username" autocomplete="username" required></label>
+      <label>Password <input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password" required></label>
+      <div class="logerr" id="logErr"></div>
+      <button class="logsubmit" type="submit">Sign in</button>
+    </form>
+    <button class="guest" id="guestBtn" type="button">Continue as guest</button>
+  </div>
+</div>
+
+<!-- admin floating button + panel -->
+<button class="adminfab" id="adminFab" type="button" aria-label="Admin editor" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+<div class="editmode" id="editMode" hidden><span>✎ Edit mode ON — click any product title, description or image to edit</span><button id="exitEdit" type="button">Done</button></div>
+<div class="adminpanel" id="adminPanel" aria-hidden="true">
+  <div class="apbd" data-closeadmin></div>
+  <aside class="apin">
+    <div class="aphead"><h3>Store admin</h3><button id="apClose" type="button">×</button></div>
+    <div class="aptabs"><button class="on" data-at="products" type="button">Products</button><button data-at="cats" type="button">Categories</button><button data-at="site" type="button">Site</button></div>
+    <div class="apbody">
+      <div class="atab on" id="at-products">
+        <button class="apnew" id="apNew" type="button">+ Add new product</button>
+        <div id="apList" class="aplist"></div>
+      </div>
+      <div class="atab" id="at-cats">
+        <p class="aphint">Categories used by the shop filter chips. Edit names or add your own — they appear on the collection page.</p>
+        <div id="apCats" class="apcats"></div>
+        <div class="apaddcat"><input id="newCat" type="text" placeholder="New category name"><button id="addCat" type="button">Add</button></div>
+      </div>
+      <div class="atab" id="at-site">
+        <label class="apfield">Store name <input id="siteName" type="text"></label>
+        <label class="apfield">Tagline <input id="siteTag" type="text"></label>
+        <label class="apfield">Phone <input id="sitePhone" type="text"></label>
+        <button class="apsave" id="siteSave" type="button">Save site details</button>
+      </div>
+    </div>
+    <div class="apfoot"><button id="adminLogout" type="button">Sign out</button></div>
+  </aside>
+</div>
+
+<!-- inline editor -->
+<div class="inlineedit" id="inlineEdit" aria-hidden="true">
+  <div class="iebd" data-closeie></div>
+  <div class="iebox" role="dialog" aria-modal="true"><button class="iex" id="ieClose" type="button">×</button><h3 id="ieTitle">Edit</h3><div id="ieFields"></div><div class="ieactions"><button id="ieCancel" type="button">Cancel</button><button class="iesave" id="ieSave" type="button">Save changes</button></div></div>
+</div>
+
+<!-- toast -->
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.__ASSETS__ = __ASSETS__;</script>
