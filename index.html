@@ -852,22 +852,6 @@ footer{background:var(--nav);color:#fff;padding:56px clamp(20px,4vw,56px) 34px}
       <span class="pill">OFFICIAL</span>
     </div>
 
-    <!-- product panel -->
-    <div class="prod">
-      <div class="cat">LAPTOPS</div>
-      <div class="plist">
-        <div class="row head">
-          <span class="hex">
-            <svg class="hxbg" viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg>
-            <b><span class="sw" id="modelNum">06</span></b>
-          </span>
-          <div class="meta">
-            <div class="nm"><span class="mask"><span class="sw" id="modelName">Aero Drift</span></span></div>
-            <div class="series"><span class="mask"><span class="sw" id="seriesName">JR AERO 14</span></span> · <span class="mask"><span class="sw" id="cwName">EMBER</span></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <!-- giant name -->
     <div class="giant" id="giant" aria-live="polite"></div>
@@ -1043,10 +1027,10 @@ footer{background:var(--nav);color:#fff;padding:56px clamp(20px,4vw,56px) 34px}
       <div class="galmain" id="galMain">
         <span class="disc" id="pdpDisc">-14%</span>
         <button class="zoomhint" id="zoomHint" type="button" aria-label="Zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"/></svg></button>
-        <img id="galleryImg" alt="" src="">
+        <img id="galleryImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
         <div class="lens" id="lens"></div>
       </div>
-      <div class="galzoom" id="galZoom"><img id="zoomImg" alt="" src=""></div>
+      <div class="galzoom" id="galZoom"><img id="zoomImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
       <div class="thumbs2" id="pdpThumbs"></div>
     </div>
 
@@ -1201,6 +1185,7 @@ function applyTheme(t, instant){
   KEYS.forEach(k => root.style.setProperty('--'+k, t[k]));
   const meta = document.querySelector('meta[name=theme-color]');
   if(meta) meta.content = t.bgA;
+  try{ const c=new THREE.Color(t.tip); if(!themeCol) themeCol=c.clone(); else themeCol.copy(c); }catch(e){}
   if(instant){ requestAnimationFrame(()=> root.classList.remove('notr')); }
 }
 
@@ -1233,7 +1218,7 @@ const layers = L.map((lp,i)=>{
   const d = document.createElement('div');
   d.className = 'shoe' + (i===idx ? ' on':'');
   /* lazy: only the active model's full image loads at first */
-  d.innerHTML = '<div class="fit"><img '+(i===idx?'src="'+lp.url+'"':'data-src="'+lp.url+'"')+' alt="'+lp.series+' '+lp.name+' laptop" loading="lazy" decoding="async"></div>';
+  d.innerHTML = '<div class="fit"><img '+(i===idx?'src="'+lp.url+'"':'data-src="'+lp.url+'"')+' alt="'+lp.series+' '+lp.name+' laptop" decoding="async"></div>';
   shoeFloat.appendChild(d);
   return d;
 });
@@ -1327,10 +1312,6 @@ function setActive(i, dir){
   /* theme */
   applyTheme(themeFor(lp.key), false);
   /* labels */
-  slideText($('#modelName'), lp.series.replace(/^JR /,''));
-  slideText($('#modelNum'), String(i+1).padStart(2,'0'));
-  slideText($('#cwName'), lp.name.toUpperCase());
-  slideText($('#seriesName'), lp.series.toUpperCase());
   slideText($('#heroTag'), lp.tagline);
   slideText($('#heroSpecs'), lp.specs);
   document.title = lp.series.replace(/^JR /,'') + ' — JR Laptop Store';
@@ -1341,7 +1322,6 @@ function setActive(i, dir){
   /* avatar = real store photo */
   if(A.storePhoto) $('#avatar').src = A.storePhoto;
   /* layers */
-  ensureLayer(i);
   ensureLayer(i);
   layers.forEach((d,k)=> d.classList.toggle('on', k===i));
   /* shadow dip */
@@ -1393,10 +1373,6 @@ function go(i, dir){
 
   /* theme + labels update immediately so the whole page re-themes with the shoe */
   applyTheme(themeFor(L[i].key), false);
-  slideText($('#modelName'), L[i].series.replace(/^JR /,''));
-  slideText($('#modelNum'), String(i+1).padStart(2,'0'));
-  slideText($('#cwName'), L[i].name.toUpperCase());
-  slideText($('#seriesName'), L[i].series.toUpperCase());
   slideText($('#heroTag'), L[i].tagline);
   slideText($('#heroSpecs'), L[i].specs);
   document.title = L[i].series.replace(/^JR /,'') + ' — JR Laptop Store';
@@ -1406,6 +1382,7 @@ function go(i, dir){
   swapGiant(L[i].series.replace(/^JR /,'').toUpperCase());
   shadow.animate([{opacity:1},{opacity:.35},{opacity:1}], {duration:1100, easing:'cubic-bezier(.45,0,.25,1)'});
 
+  ensureLayer(i);
   /* out */
   from.classList.remove('on');
   from.animate([
@@ -1457,7 +1434,7 @@ function layoutRail(){
  *  WEBGL HERO (three.js)
  * ------------------------------------------------------------------ */
 const canvas = $('#gl');
-let renderer, scene, camera, group, T = null, webglOK = false;
+let renderer, scene, camera, group, T = null, webglOK = false, themeCol = null;
 const mouse = {x:0,y:0,tx:0,ty:0};
 
 function initThree(){
@@ -1551,6 +1528,29 @@ function initThree(){
     beam.name='beam'+i; stage.add(beam);
   }
 
+  /* rotating platform: concentric rings + tick marks under the laptop */
+  const plat = new THREE.Group(); plat.position.set(0,-1.72,-0.4); plat.name='platform';
+  const platMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.22, depthWrite:false, side:THREE.DoubleSide});
+  for(let i=0;i<3;i++){
+    const rr = new THREE.Mesh(new THREE.RingGeometry(1.15+i*0.38, 1.16+i*0.38, 96), platMat);
+    rr.rotation.x = -Math.PI/2; rr.position.y = -i*0.012; plat.add(rr);
+  }
+  const tickMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.34, depthWrite:false});
+  for(let i=0;i<36;i++){
+    const a=(i/36)*Math.PI*2, big=i%3===0;
+    const tk=new THREE.Mesh(new THREE.PlaneGeometry(big?0.09:0.045, big?0.016:0.01), tickMat);
+    tk.position.set(Math.cos(a)*2.28, 0, Math.sin(a)*2.28);
+    tk.rotation.x=-Math.PI/2; tk.rotation.z=-a; plat.add(tk);
+  }
+  stage.add(plat);
+
+  /* floating micro-particles closer to camera for parallax depth */
+  const p2=[];
+  for(let i=0;i<70;i++) p2.push((Math.random()-0.5)*9,(Math.random()-0.5)*5.5,-0.5+Math.random()*2);
+  const pg2=new THREE.BufferGeometry(); pg2.setAttribute('position',new THREE.Float32BufferAttribute(p2,3));
+  const near=new THREE.Points(pg2,new THREE.PointsMaterial({color:0xffffff,size:0.022,transparent:true,opacity:.35,depthWrite:false}));
+  near.name='near'; stage.add(near);
+
   webglOK = true;
   resizeThree();
   return true;
@@ -1607,6 +1607,10 @@ function loop(now){
         });
       }
       for(let i=0;i<2;i++){ const b=stage.getObjectByName('beam'+i); if(b) b.material.opacity=0.025+Math.sin(t*0.6+i)*0.012; }
+      const plat=stage.getObjectByName('platform'); if(plat) plat.rotation.y=t*0.13;
+      const near=stage.getObjectByName('near'); if(near){ near.rotation.y=-t*0.025; near.position.y=Math.sin(t*0.5)*0.1; }
+      const shardMat = stage.children.find(c=>c.name==='shards')?.children[0]?.material;
+      if(shardMat && themeCol){ shardMat.color.lerp(themeCol, 0.03); }
     }
     renderer.render(scene, camera);
   }
@@ -1871,15 +1875,11 @@ function boot(){
   buildGiant(lp.series.replace(/^JR /,'').toUpperCase());
   scaleGiant();
   if(A.storePhoto) $('#avatar').src = A.storePhoto;
-  $('#modelName').textContent = lp.series.replace(/^JR /,'');
-  $('#modelNum').textContent = String(idx+1).padStart(2,'0');
-  $('#cwName').textContent = lp.name.toUpperCase();
-  $('#seriesName').textContent = lp.series.toUpperCase();
   $('#heroTag').textContent = lp.tagline;
   $('#heroSpecs').textContent = lp.specs;
   if(A.storePhoto) $('#storeImg').src = A.storePhoto;
   prevBtn.disabled = true; nextBtn.disabled = false;
-  setTimeout(()=>{ ensureLayer((idx+1)%L.length); ensureLayer((idx-1+L.length)%L.length); }, 1500);
+  setTimeout(()=>{ L.forEach((_,k)=>ensureLayer(k)); }, 1800);
   requestAnimationFrame(()=>{ layoutRail(); scaleGiant(); });
   setTimeout(()=>{ layoutRail(); scaleGiant(); }, 350);
   setTimeout(()=>{ layoutRail(); scaleGiant(); }, 1200);
@@ -1907,9 +1907,6 @@ function runIntro(){
     [{opacity:0, transform:'translateY('+(14)+'px)'},{opacity:1, transform:'translateY(0)'}],
     {duration:800, delay:delay, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}); };
   up(q('.acct'), 650);
-  up(q('.prod'), 720);
-  const rows = document.querySelectorAll('.prod .row');
-  rows.forEach((r,k)=> up(r, 800+k*90));
   up(q('.desc'), 1000);
   up(q('.ship'), 1080);
   const acts = document.querySelectorAll('.act');
