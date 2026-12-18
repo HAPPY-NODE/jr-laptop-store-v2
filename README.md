@@ -46,10 +46,12 @@ Guests can browse, filter, search, open product pages and use the cart without s
 
 After signing in, an orange pencil button appears at the bottom-right:
 
-- **Click** → Store admin panel: edit/delete products, add a new product, manage categories, edit site details, sign out.
+- **Click** → Store admin panel: edit/delete products, add a new product, manage categories, edit site details, **change admin email/password**, sign out.
 - **Double-click** → Toggle *edit mode*. While on, click any product title, description or image on the site to edit it in place.
 
-All admin changes are saved in the browser's `localStorage` under `jrAdminData` and survive reloads. Use the admin panel to export/reset if needed. To reset, clear that key in browser devtools.
+Product images can be changed either by uploading a file (PNG/JPG/WebP, max 5 MB) or by pasting a direct image URL. Uploads are stored as data URLs in the browser.
+
+Admin login credentials are stored in `localStorage` under `jrAdminCreds` and can be changed in the **Site** tab of the admin panel (default: `admin` / `jradmin2026`). All product/site edits are saved under `jrAdminData`. To reset, clear both keys in browser devtools.
 
 ## Cart
 

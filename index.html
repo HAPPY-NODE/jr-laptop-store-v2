@@ -159,7 +159,13 @@ img{display:block;max-width:100%}
 .apaddcat{display:flex;gap:8px}
 .apfield{display:block;font-size:12px;font-weight:800;color:#5b4b41;margin-bottom:14px}
 .apfield input{display:block;width:100%;margin-top:6px}
-.apsave{width:100%;height:44px;border:0;border-radius:10px;background:#ffc220;color:#241a06;font-weight:900;cursor:pointer}
+.apsave{width:100%;height:44px;border:0;border-radius:10px;background:#ffc220;color:#241a06;font-weight:900;cursor:pointer;margin-bottom:8px}
+.apdivider{height:1px;background:#ece5de;margin:22px 0}
+.iepreview{width:100%;max-height:150px;object-fit:contain;background:#f6f2ee;border-radius:10px;margin:8px 0 12px;display:none}
+.iepreview.on{display:block}
+.ief input[type=file]{padding:9px;font-size:12px}
+.ief input[type=file]::file-selector-button{border:0;background:#21150f;color:#fff;padding:8px 12px;border-radius:7px;font-family:inherit;font-weight:800;cursor:pointer;margin-right:10px}
+
 .apfoot{padding:16px 24px;border-top:1px solid #ece5de}
 .apfoot button{border:0;background:none;color:#c2461a;font-weight:800;font-size:13px;cursor:pointer}
 /* inline editor */
@@ -294,6 +300,13 @@ img{display:block;max-width:100%}
 .desc{position:absolute;left:calc(56*var(--u));bottom:calc(104*var(--u));font-size:calc(14.5*var(--u));line-height:1.4;color:var(--ink);max-width:calc(360*var(--u))}
 .desc b{display:block;font-weight:800;font-size:calc(15.5*var(--u));margin-bottom:calc(3*var(--u))}
 .desc #heroSpecs{display:block;font-size:calc(13*var(--u));color:var(--sub);margin-top:calc(3*var(--u))}
+.herocta{position:absolute;left:calc(56*var(--u));bottom:calc(56*var(--u));display:flex;align-items:center;gap:calc(10*var(--u));
+  height:calc(46*var(--u));padding:0 calc(22*var(--u));border:0;border-radius:99px;background:var(--esp);color:#fff;
+  font-family:inherit;font-size:calc(13.5*var(--u));font-weight:800;cursor:pointer;pointer-events:auto;transition:.3s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 calc(8*var(--u)) calc(22*var(--u)) color-mix(in srgb,var(--sh) 26%,transparent)}
+.herocta:hover{transform:translateY(calc(-3*var(--u)));background:var(--burnt);box-shadow:0 calc(14*var(--u)) calc(30*var(--u)) color-mix(in srgb,var(--sh) 34%,transparent)}
+.herocta svg{width:calc(17*var(--u));height:calc(17*var(--u))}
+
 
 /* shipping */
 .ship{position:absolute;left:calc(50% + (505 - 720)*var(--u));bottom:calc(60*var(--u));display:flex;align-items:center;gap:calc(18*var(--u));color:#fff}
@@ -726,6 +739,7 @@ footer{background:var(--nav);color:#fff;padding:56px clamp(20px,4vw,56px) 34px}
   .desc{left:16px;right:16px;bottom:118px;max-width:none;font-size:12px;line-height:1.4}
   .desc b{font-size:13px;margin-bottom:4px}
   .desc #heroSpecs{display:block;font-size:10.5px;margin-top:2px}
+  .herocta{left:16px;bottom:24px;height:40px;padding:0 18px;font-size:12.5px}
   .ship{left:16px;right:16px;bottom:74px;gap:8px;justify-content:flex-start}
   .ship .cube{width:26px;height:28px}
   .ship .bar{width:118px;height:26px}
@@ -851,27 +865,6 @@ footer{background:var(--nav);color:#fff;padding:56px clamp(20px,4vw,56px) 34px}
             <div class="series"><span class="mask"><span class="sw" id="seriesName">JR AERO 14</span></span> · <span class="mask"><span class="sw" id="cwName">EMBER</span></span></div>
           </div>
         </div>
-        <div class="row f">
-          <span class="hex">
-            <svg class="hxbg" viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg>
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx="1" fill="currentColor" stroke="none"/><path d="M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4"/></svg>
-          </span>
-          <div class="meta"><div class="t" id="feat1">JR X1 Pro</div><div class="s" id="feat1s">PROCESSOR</div></div>
-        </div>
-        <div class="row f">
-          <span class="hex">
-            <svg class="hxbg" viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg>
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          </span>
-          <div class="meta"><div class="t" id="feat2">14.2″ 3K OLED</div><div class="s" id="feat2s">DISPLAY · 120Hz</div></div>
-        </div>
-        <div class="row f">
-          <span class="hex">
-            <svg class="hxbg" viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg>
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M12 20V9"/><path d="M12 9C12 9 6 7.5 6 4a3 3 0 0 1 6 0c0 3.5-6 5-6 5z"/><path d="M12 13c0 0 6-1.5 6-5a3 3 0 0 0-6 0c0 3.5 6 5 6 5z"/></svg>
-          </span>
-          <div class="meta"><div class="t" id="feat3">20 hours</div><div class="s" id="feat3s">BATTERY</div></div>
-        </div>
       </div>
     </div>
 
@@ -889,26 +882,10 @@ footer{background:var(--nav);color:#fff;padding:56px clamp(20px,4vw,56px) 34px}
 
     <!-- description -->
     <div class="desc"><b id="heroTag">Featherlight. Fire inside.</b><span id="heroSpecs">14.2″ 3K OLED · JR X1 Pro · 24GB · 1TB SSD</span></div>
+    <button class="herocta" id="heroDetails" type="button">View product <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 
-    <!-- shipping -->
-    <div class="ship">
-      <span class="cube">
-        <svg viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg>
-        <svg viewBox="0 0 24 24" style="position:absolute;inset:22%;width:56%;height:56%"><path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z" fill="var(--esp)"/><path d="M3.8 7.4L12 12l8.2-4.6M12 12v9.2" stroke="var(--gold)" stroke-width="1.3" fill="none"/><path d="M8 5.2l8.3 4.6" stroke="#fff" stroke-width="1.2"/></svg>
-      </span>
-      <div class="bar" id="shipBar"><div class="fill" id="shipFill" style="--p:78%"></div><span class="amt"><span id="emiAmt">Rs 125/mo</span></span></div>
-      <span class="apr"><em>0%</em> APR</span>
-      <span class="free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.8" fill="currentColor"/><circle cx="16.5" cy="17" r="1.8" fill="currentColor"/></svg><span id="freeTxt">free shipping</span></span>
-    </div>
 
-    <!-- actions -->
-    <div class="acts">
-      <button class="act a-size" id="specsBtn" type="button"><span class="key">X</span><span>View details</span></button>
-      <button class="act a-wish" id="wishBtn" type="button"><span class="key">Y</span><span id="wishTxt">Wishlist</span></button>
-      <button class="act a-bag" id="bagBtn" type="button"><span class="key" id="bagKey">B<span class="badge" id="badge">0</span></span><span>Add to bag</span><span class="price" id="bagPrice">$1,499</span></button>
-    </div>
 
-    <div class="hint"><span class="mouse"></span><span>Scroll to explore</span></div>
   </div>
 </section>
 </main>
@@ -1158,10 +1135,17 @@ footer{background:var(--nav);color:#fff;padding:56px clamp(20px,4vw,56px) 34px}
         <div class="apaddcat"><input id="newCat" type="text" placeholder="New category name"><button id="addCat" type="button">Add</button></div>
       </div>
       <div class="atab" id="at-site">
+        <p class="aphint">Store details shown across the site.</p>
         <label class="apfield">Store name <input id="siteName" type="text"></label>
         <label class="apfield">Tagline <input id="siteTag" type="text"></label>
         <label class="apfield">Phone <input id="sitePhone" type="text"></label>
         <button class="apsave" id="siteSave" type="button">Save site details</button>
+        <div class="apdivider"></div>
+        <p class="aphint">Admin login — change your email and password. Use the email to sign in next time.</p>
+        <label class="apfield">Admin email <input id="adminEmail" type="email" placeholder="admin@jrlaptop.pk"></label>
+        <label class="apfield">New password <input id="adminNewPass" type="password" placeholder="Leave blank to keep current"></label>
+        <label class="apfield">Confirm password <input id="adminConfirmPass" type="password" placeholder="Repeat new password"></label>
+        <button class="apsave" id="adminCredSave" type="button">Save login details</button>
       </div>
     </div>
     <div class="apfoot"><button id="adminLogout" type="button">Sign out</button></div>
@@ -1341,13 +1325,8 @@ function setActive(i, dir){
   slideText($('#modelNum'), String(i+1).padStart(2,'0'));
   slideText($('#cwName'), lp.name.toUpperCase());
   slideText($('#seriesName'), lp.series.toUpperCase());
-  slideText($('#feat1'), lp.chip); $('#feat1s').textContent = 'PROCESSOR';
-  slideText($('#feat2'), lp.display.split(' · ')[0]); $('#feat2s').textContent = 'DISPLAY · 120Hz';
-  slideText($('#feat3'), lp.battery); $('#feat3s').textContent = 'BATTERY';
   slideText($('#heroTag'), lp.tagline);
   slideText($('#heroSpecs'), lp.specs);
-  $('#bagPrice').textContent = money(lp.price);
-  $('#emiAmt').textContent = 'Rs '+Math.round(lp.price/12)+'/mo';
   document.title = lp.series.replace(/^JR /,'') + ' — JR Laptop Store';
 
   /* thumbs */
@@ -1410,13 +1389,8 @@ function go(i, dir){
   slideText($('#modelNum'), String(i+1).padStart(2,'0'));
   slideText($('#cwName'), L[i].name.toUpperCase());
   slideText($('#seriesName'), L[i].series.toUpperCase());
-  slideText($('#feat1'), L[i].chip); $('#feat1s').textContent='PROCESSOR';
-  slideText($('#feat2'), L[i].display.split(' · ')[0]); $('#feat2s').textContent='DISPLAY · 120Hz';
-  slideText($('#feat3'), L[i].battery); $('#feat3s').textContent='BATTERY';
   slideText($('#heroTag'), L[i].tagline);
   slideText($('#heroSpecs'), L[i].specs);
-  $('#bagPrice').textContent = money(L[i].price);
-  $('#emiAmt').textContent = 'Rs '+Math.round(L[i].price/12)+'/mo';
   document.title = L[i].series.replace(/^JR /,'') + ' — JR Laptop Store';
   thumbs.forEach((t,k)=> t.classList.toggle('sel', k===i));
   if(A.storePhoto) $('#avatar').src = A.storePhoto;
@@ -1520,6 +1494,55 @@ function initThree(){
   const pmat = new THREE.PointsMaterial({color:0xffffff, size:0.03, transparent:true, opacity:0.30, depthWrite:false});
   const dust = new THREE.Points(pg, pmat); dust.name='dust'; group.add(dust);
 
+  /* ---- LAPTOP SHOWCASE: glowing halo + orbital rings + floating shards ---- */
+  const stage = new THREE.Group(); stage.name='stage'; group.add(stage);
+
+  /* soft radial glow behind the laptop */
+  const cv = document.createElement('canvas'); cv.width=cv.height=256;
+  const cx = cv.getContext('2d');
+  const grd = cx.createRadialGradient(128,128,8,128,128,128);
+  grd.addColorStop(0,'rgba(255,255,255,.55)');
+  grd.addColorStop(.45,'rgba(255,255,255,.16)');
+  grd.addColorStop(1,'rgba(255,255,255,0)');
+  cx.fillStyle=grd; cx.fillRect(0,0,256,256);
+  const glowTex = new THREE.CanvasTexture(cv);
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(7.4,7.4),
+    new THREE.MeshBasicMaterial({map:glowTex, transparent:true, opacity:.5, depthWrite:false, blending:THREE.AdditiveBlending}));
+  glow.position.set(0,0.18,-2.6); glow.name='glow'; stage.add(glow);
+
+  /* orbital rings tilted in 3D, slowly counter-rotating */
+  const ringCols = [0xffffff, 0xffd9a8, 0xffffff];
+  for(let i=0;i<3;i++){
+    const r = new THREE.Mesh(
+      new THREE.TorusGeometry(2.15 + i*0.42, 0.008 + i*0.002, 8, 128),
+      new THREE.MeshBasicMaterial({color:ringCols[i], transparent:true, opacity:.24 - i*0.05, depthWrite:false, side:THREE.DoubleSide})
+    );
+    r.rotation.set(0.42 + i*0.22, 0.18 + i*0.12, 0);
+    r.position.z = -1.9 - i*0.25;
+    r.name='orbit'+i; stage.add(r);
+  }
+  /* small orbiting shards */
+  const shardGeo = new THREE.OctahedronGeometry(0.055, 0);
+  const shardMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.7, depthWrite:false});
+  const shards = new THREE.Group(); shards.name='shards';
+  for(let i=0;i<22;i++){
+    const m = new THREE.Mesh(shardGeo, shardMat);
+    const a = (i/22)*Math.PI*2, rad = 2.0 + (i%4)*0.3;
+    m.position.set(Math.cos(a)*rad, Math.sin(a)*rad*0.55, -1.5 - (i%3)*0.35);
+    m.userData = {a, rad, sp:0.25 + (i%5)*0.06, yo:(i%7)*0.4};
+    shards.add(m);
+  }
+  stage.add(shards);
+
+  /* thin spotlight beams from above */
+  const beamMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.035, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending});
+  for(let i=0;i<2;i++){
+    const beam = new THREE.Mesh(new THREE.ConeGeometry(1.5 + i*0.55, 5.5, 24, 1, true), beamMat);
+    beam.position.set(i?0.8:-0.8, 1.1, -2.4 - i*0.3);
+    beam.rotation.z = i? -0.22 : 0.22;
+    beam.name='beam'+i; stage.add(beam);
+  }
+
   webglOK = true;
   resizeThree();
   return true;
@@ -1557,6 +1580,26 @@ function loop(now){
     if(dust){ dust.rotation.y = t*0.045; dust.rotation.x = t*0.02; }
     const blob = group.getObjectByName('blob');
     if(blob){ const b = 1 + Math.sin(t*(Math.PI*2/4.2))*0.05; blob.scale.set(b, 0.22, 1); }
+    const stage = group.getObjectByName('stage');
+    if(stage){
+      for(let i=0;i<3;i++){
+        const r = stage.getObjectByName('orbit'+i);
+        if(r){ r.rotation.z = t*(i%2? -0.10 : 0.12) + i*0.6; r.rotation.y = Math.sin(t*0.3+i)*0.18; }
+      }
+      const g = stage.getObjectByName('glow');
+      if(g) g.material.opacity = 0.42 + Math.sin(t*0.9)*0.10;
+      const sh = stage.getObjectByName('shards');
+      if(sh){
+        sh.rotation.z = t*0.06;
+        sh.children.forEach(m=>{
+          const u=m.userData;
+          m.position.x = Math.cos(u.a + t*u.sp)*u.rad;
+          m.position.y = Math.sin(u.a + t*u.sp)*u.rad*0.55 + Math.sin(t*0.8+u.yo)*0.22;
+          m.rotation.x = t*0.5 + u.yo; m.rotation.y = t*0.7;
+        });
+      }
+      for(let i=0;i<2;i++){ const b=stage.getObjectByName('beam'+i); if(b) b.material.opacity=0.025+Math.sin(t*0.6+i)*0.012; }
+    }
     renderer.render(scene, camera);
   }
 }
@@ -1652,63 +1695,7 @@ if(matchMedia('(pointer:fine)').matches){
  *  ADD TO BAG
  * ------------------------------------------------------------------ */
 let bagCount = 0, bagTotal = 0;
-const badge = $('#badge'), navCount = $('#navCount');
-function addToBag(){
-  const lp = L[idx];
-  addToCart(idx, 1, false);
-  stopAuto();
-  bagCount++; bagTotal += lp.price;
-  badge.textContent = bagCount; badge.classList.add('on');
-  navCount.textContent = bagCount;
-  navCount.classList.add('pop'); setTimeout(()=>navCount.classList.remove('pop'),320);
-  /* fly */
-  if(!RM){
-    const from = shoeWrap.getBoundingClientRect();
-    const key = $('#bagKey').getBoundingClientRect();
-    const flyer = document.createElement('div');
-    flyer.style.cssText='position:fixed;z-index:150;pointer-events:none;left:'+from.left+'px;top:'+from.top+'px;width:'+from.width+'px;height:'+from.height+'px';
-    flyer.innerHTML = '<div style="position:absolute;inset:0;overflow:hidden"><img src="'+lp.url+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></div>';
-    document.body.appendChild(flyer);
-    const sx=from.left, sy=from.top, ex=key.left+key.width/2-from.width/2, ey=key.top+key.height/2-from.height/2;
-    const cx=(sx+ex)/2 + (ex-sx)*0.1, cy=Math.min(sy,ey)-160;
-    const frames=[]; for(let i=0;i<=17;i++){ const t=i/17; frames.push({transform:'translate('+sx+'px,'+sy+'px) scale(1) rotate(0deg)',opacity:1,offset:0}); }
-    const anim = flyer.animate([
-      {transform:'translate('+sx+'px,'+sy+'px) scale(1) rotate(0deg)', opacity:1},
-      {transform:'translate('+cx+'px,'+cy+'px) scale('+(1-0.45)+') rotate('+(-9)+'deg)', opacity:1, offset:.5},
-      {transform:'translate('+ex+'px,'+ey+'px) scale('+(1-0.9)+') rotate('+(-18)+'deg)', opacity:0}
-    ], {duration:950, easing:'cubic-bezier(.45,0,.35,1)'});
-    anim.onfinish = ()=> flyer.remove();
-  }
-  /* key squish */
-  const k = $('#bagKey');
-  k.animate([{transform:'scale(1)'},{transform:'scale(1.28,0.8)'},{transform:'scale(0.9,1.1)'},{transform:'scale(1)'}], {duration:520, easing:'ease-out'});
-  badge.animate([{transform:'scale(0)'},{transform:'scale(1.35)'},{transform:'scale(1)'}], {duration:480, easing:'cubic-bezier(.34,1.56,.64,1)'});
-  /* shipping bar fills up */
-  $('#shipFill').style.setProperty('--p','100%');
-  $('#freeTxt').textContent = 'you ship free';
-  /* subtotal count-up inside the bar */
-  const el = $('#emiAmt'); const target = Math.min(150, 132 + lp.price);
-  const t0b = performance.now();
-  const dur = 900;
-  (function tick(now){
-    const p = Math.min(1,(now-t0b)/dur);
-    const e = 1-Math.pow(1-p,3);
-    const v = Math.round(132 + (target-132)*e);
-    el.textContent = 'Rs '+v+'/mo';
-    if(p<1) requestAnimationFrame(tick);
-    else el.textContent = 'Rs '+target+'/mo';
-  })(performance.now());
-}
-$('#bagBtn').addEventListener('click', addToBag);
 
-/* wishlist */
-$('#wishBtn').addEventListener('click', function(){
-  const on = this.classList.toggle('on');
-  $('#wishTxt').textContent = on ? 'Saved' : 'Wishlist';
-  $('#wishKey').style.background = on ? 'var(--accent)' : '#fff';
-  $('#wishKey').style.color = on ? '#fff' : 'var(--keyInk)';
-  stopAuto();
-});
 
 
 /* ------------------------------------------------------------------ *
@@ -1880,13 +1867,8 @@ function boot(){
   $('#modelNum').textContent = String(idx+1).padStart(2,'0');
   $('#cwName').textContent = lp.name.toUpperCase();
   $('#seriesName').textContent = lp.series.toUpperCase();
-  $('#feat1').textContent = lp.chip;
-  $('#feat2').textContent = lp.display.split(' · ')[0];
-  $('#feat3').textContent = lp.battery;
   $('#heroTag').textContent = lp.tagline;
   $('#heroSpecs').textContent = lp.specs;
-  $('#bagPrice').textContent = money(lp.price);
-  $('#emiAmt').textContent = 'Rs 125/mo';
   if(A.storePhoto) $('#storeImg').src = A.storePhoto;
   prevBtn.disabled = true; nextBtn.disabled = false;
   requestAnimationFrame(()=>{ layoutRail(); scaleGiant(); });
@@ -2105,7 +2087,7 @@ function switchTab(t){
 }
 
 /* --- PDP events ----------------------------------------------------- */
-$('#specsBtn').addEventListener('click', ()=>openPDP(idx));
+$('#heroDetails').addEventListener('click', ()=>openPDP(idx));
 $('#pdpBack').addEventListener('click',closePDP);
 $('#pdpClose').addEventListener('click',closePDP);
 $('#pdpThumbs').addEventListener('click',e=>{ const b=e.target.closest('[data-g]'); if(b) setGal(pdpIdx,+b.dataset.g); });
@@ -2163,8 +2145,10 @@ if(location.hash.indexOf('#product/')===0){
 /* ================================================================== *
  *  SIGN IN + ADMIN EDITOR
  * ================================================================== */
-const ADMIN_USER='admin', ADMIN_PASS='jradmin2026';
-let isAdmin=false, editMode=false, editTarget=null;
+const CREDS_KEY='jrAdminCreds';
+function getCreds(){ try{ return JSON.parse(localStorage.getItem(CREDS_KEY)||'null') || {email:'admin',pass:'jradmin2026'}; }catch(e){ return {email:'admin',pass:'jradmin2026'}; } }
+function saveCreds(c){ try{ localStorage.setItem(CREDS_KEY,JSON.stringify(c)); }catch(e){} }
+let isAdmin=false, editMode=false, editTarget=null, ieUploaded=null;
 const LS='jrAdminData';
 function loadAdminData(){
   try{ return JSON.parse(localStorage.getItem(LS)||'null'); }catch(e){ return null; }
@@ -2192,7 +2176,8 @@ $('#guestBtn').addEventListener('click',()=>{ closeLogin(); toast('Browsing as g
 $('#loginForm').addEventListener('submit',e=>{
   e.preventDefault();
   const u=$('#loginUser').value.trim(), p=$('#loginPass').value;
-  if(u===ADMIN_USER && p===ADMIN_PASS){
+  const cr=getCreds();
+  if((u===cr.email || u===cr.email.split('@')[0]) && p===cr.pass){
     isAdmin=true; closeLogin(); setSignedIn(); openAdmin(); toast('Signed in as admin');
   } else { $('#logErr').textContent='Invalid username or password'; }
 });
@@ -2220,7 +2205,7 @@ $('#adminPanel').querySelector('.aptabs').addEventListener('click',e=>{
   $$('#adminPanel .aptabs button').forEach(x=>x.classList.toggle('on',x===b));
   $$('#adminPanel .atab').forEach(t=>t.classList.toggle('on',t.id==='at-'+b.dataset.at));
   if(b.dataset.at==='cats') renderCats();
-  if(b.dataset.at==='site') loadSite();
+  if(b.dataset.at==='site'){ loadSite(); loadCreds(); }
 });
 function renderAdmin(){
   $('#apList').innerHTML=L.map((lp,i)=>'<div class="apitem"><img src="'+lp.thumb+'" alt=""><div class="d"><b>'+lp.series.replace(/^JR /,'')+' — '+lp.name+'</b><small>'+money(lp.price)+' · '+lp.chip+'</small></div>'+
@@ -2246,6 +2231,16 @@ $('#addCat').addEventListener('click',()=>{
   CATS.push(v); $('#newCat').value=''; saveAdminData(); renderCats(); toast('Category added');
 });
 function loadSite(){ $('#siteName').value=SITE.name; $('#siteTag').value=SITE.tag; $('#sitePhone').value=SITE.phone; }
+$('#adminCredSave').addEventListener('click',()=>{
+  const email=$('#adminEmail').value.trim(), np=$('#adminNewPass').value, cp=$('#adminConfirmPass').value;
+  if(!email){ toast('Email is required'); return; }
+  if(np || cp){ if(np!==cp){ toast('Passwords do not match'); return; } if(np.length<6){ toast('Password must be at least 6 characters'); return; } }
+  const cr=getCreds(); cr.email=email; if(np) cr.pass=np;
+  saveCreds(cr);
+  $('#adminNewPass').value=''; $('#adminConfirmPass').value='';
+  toast('Login details saved');
+});
+function loadCreds(){ const cr=getCreds(); $('#adminEmail').value=cr.email; }
 $('#siteSave').addEventListener('click',()=>{
   SITE.name=$('#siteName').value; SITE.tag=$('#siteTag').value; SITE.phone=$('#sitePhone').value;
   saveAdminData(); toast('Site details saved');
@@ -2282,7 +2277,7 @@ $('[data-closeie]').addEventListener('click',closeInline);
 $('#ieClose').addEventListener('click',closeInline);
 $('#ieCancel').addEventListener('click',closeInline);
 function openInline(t){
-  editTarget=t; $('#inlineEdit').classList.add('open'); $('#inlineEdit').setAttribute('aria-hidden','false');
+  editTarget=t; ieUploaded=null; $('#inlineEdit').classList.add('open'); $('#inlineEdit').setAttribute('aria-hidden','false');
   const f=$('#ieFields');
   if(t.type==='new'){
     $('#ieTitle').textContent='Add new product';
@@ -2297,8 +2292,17 @@ function openInline(t){
       '<label class="ief">Image URL (or leave blank for default)<input data-k="img" placeholder="https://…"></label>';
   } else if(t.type==='image'){
     $('#ieTitle').textContent='Change product image';
-    f.innerHTML='<label class="ief">Image URL<input data-k="url" value="'+(L[t.i].url||'').slice(0,60)+'…" placeholder="Paste image URL"></label>'+
-      '<p class="aphint">Tip: paste a direct image link (https://…). For a local file, put it in the project folder and use its path.</p>';
+    f.innerHTML='<img class="iepreview on" id="iePrev" src="'+L[t.i].thumb+'" alt="current">'+
+      '<label class="ief">Upload image file<input id="ieFile" type="file" accept="image/*"></label>'+
+      '<label class="ief">Or paste image URL<input data-k="url" placeholder="https://…"></label>'+
+      '<p class="aphint">Upload a PNG/JPG/WebP (max ~4 MB). The image is saved in this browser.</p>';
+    $('#ieFile').addEventListener('change',e=>{
+      const file=e.target.files[0]; if(!file) return;
+      if(file.size > 5*1024*1024){ toast('Image too large (max 5 MB)'); return; }
+      const rd=new FileReader();
+      rd.onload=()=>{ ieUploaded=rd.result; const pv=$('#iePrev'); if(pv){pv.src=rd.result;pv.classList.add('on');} };
+      rd.readAsDataURL(file);
+    });
   } else if(t.type==='hero'){
     $('#ieTitle').textContent='Edit hero tagline';
     f.innerHTML='<label class="ief">Tagline<input data-k="tagline" value="'+String(L[t.i].tagline).replace(/"/g,'&quot;')+'"></label>';
@@ -2327,7 +2331,8 @@ $('#ieSave').addEventListener('click',()=>{
       specs:(vals.display||'15.6″ FHD')+' · '+(vals.chip||'Custom chip')+' · '+(vals.ram||'16GB')});
     toast('Product added');
   } else if(editTarget.type==='image'){
-    if(vals.url) L[editTarget.i].url=vals.url;
+    const src = ieUploaded || vals.url;
+    if(src){ L[editTarget.i].url=src; L[editTarget.i].thumb=src; }
     toast('Image updated');
   } else if(editTarget.type==='hero'){
     L[editTarget.i].tagline=vals.tagline||L[editTarget.i].tagline;

@@ -159,7 +159,13 @@ img{display:block;max-width:100%}
 .apaddcat{display:flex;gap:8px}
 .apfield{display:block;font-size:12px;font-weight:800;color:#5b4b41;margin-bottom:14px}
 .apfield input{display:block;width:100%;margin-top:6px}
-.apsave{width:100%;height:44px;border:0;border-radius:10px;background:#ffc220;color:#241a06;font-weight:900;cursor:pointer}
+.apsave{width:100%;height:44px;border:0;border-radius:10px;background:#ffc220;color:#241a06;font-weight:900;cursor:pointer;margin-bottom:8px}
+.apdivider{height:1px;background:#ece5de;margin:22px 0}
+.iepreview{width:100%;max-height:150px;object-fit:contain;background:#f6f2ee;border-radius:10px;margin:8px 0 12px;display:none}
+.iepreview.on{display:block}
+.ief input[type=file]{padding:9px;font-size:12px}
+.ief input[type=file]::file-selector-button{border:0;background:#21150f;color:#fff;padding:8px 12px;border-radius:7px;font-family:inherit;font-weight:800;cursor:pointer;margin-right:10px}
+
 .apfoot{padding:16px 24px;border-top:1px solid #ece5de}
 .apfoot button{border:0;background:none;color:#c2461a;font-weight:800;font-size:13px;cursor:pointer}
 /* inline editor */
@@ -294,6 +300,13 @@ img{display:block;max-width:100%}
 .desc{position:absolute;left:calc(56*var(--u));bottom:calc(104*var(--u));font-size:calc(14.5*var(--u));line-height:1.4;color:var(--ink);max-width:calc(360*var(--u))}
 .desc b{display:block;font-weight:800;font-size:calc(15.5*var(--u));margin-bottom:calc(3*var(--u))}
 .desc #heroSpecs{display:block;font-size:calc(13*var(--u));color:var(--sub);margin-top:calc(3*var(--u))}
+.herocta{position:absolute;left:calc(56*var(--u));bottom:calc(56*var(--u));display:flex;align-items:center;gap:calc(10*var(--u));
+  height:calc(46*var(--u));padding:0 calc(22*var(--u));border:0;border-radius:99px;background:var(--esp);color:#fff;
+  font-family:inherit;font-size:calc(13.5*var(--u));font-weight:800;cursor:pointer;pointer-events:auto;transition:.3s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 calc(8*var(--u)) calc(22*var(--u)) color-mix(in srgb,var(--sh) 26%,transparent)}
+.herocta:hover{transform:translateY(calc(-3*var(--u)));background:var(--burnt);box-shadow:0 calc(14*var(--u)) calc(30*var(--u)) color-mix(in srgb,var(--sh) 34%,transparent)}
+.herocta svg{width:calc(17*var(--u));height:calc(17*var(--u))}
+
 
 /* shipping */
 .ship{position:absolute;left:calc(50% + (505 - 720)*var(--u));bottom:calc(60*var(--u));display:flex;align-items:center;gap:calc(18*var(--u));color:#fff}
@@ -726,6 +739,7 @@ footer{background:var(--nav);color:#fff;padding:56px clamp(20px,4vw,56px) 34px}
   .desc{left:16px;right:16px;bottom:118px;max-width:none;font-size:12px;line-height:1.4}
   .desc b{font-size:13px;margin-bottom:4px}
   .desc #heroSpecs{display:block;font-size:10.5px;margin-top:2px}
+  .herocta{left:16px;bottom:24px;height:40px;padding:0 18px;font-size:12.5px}
   .ship{left:16px;right:16px;bottom:74px;gap:8px;justify-content:flex-start}
   .ship .cube{width:26px;height:28px}
   .ship .bar{width:118px;height:26px}
