@@ -1,4 +1,4 @@
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
 <script>
 (function(){
 'use strict';
@@ -67,10 +67,15 @@ const nextBtn = $('#next');
 const layers = L.map((lp,i)=>{
   const d = document.createElement('div');
   d.className = 'shoe' + (i===idx ? ' on':'');
-  d.innerHTML = '<div class="fit"><img src="'+lp.url+'" alt="'+lp.series+' '+lp.name+' laptop"></div>';
+  /* lazy: only the active model's full image loads at first */
+  d.innerHTML = '<div class="fit"><img '+(i===idx?'src="'+lp.url+'"':'data-src="'+lp.url+'"')+' alt="'+lp.series+' '+lp.name+' laptop" loading="lazy" decoding="async"></div>';
   shoeFloat.appendChild(d);
   return d;
 });
+function ensureLayer(i){
+  const img = layers[i] && layers[i].querySelector('img');
+  if(img && img.dataset.src){ img.src = img.dataset.src; img.removeAttribute('data-src'); }
+}
 
 /* ---- build thumbnails ---- */
 pill.innerHTML = '<span class="glyph"><i></i></span><span class="lab">Select</span>';
@@ -171,6 +176,8 @@ function setActive(i, dir){
   /* avatar = real store photo */
   if(A.storePhoto) $('#avatar').src = A.storePhoto;
   /* layers */
+  ensureLayer(i);
+  ensureLayer(i);
   layers.forEach((d,k)=> d.classList.toggle('on', k===i));
   /* shadow dip */
   shadow.animate([{opacity:1},{opacity:.35},{opacity:1}], {duration:1100, easing:'cubic-bezier(.45,0,.25,1)'});
@@ -707,12 +714,13 @@ function boot(){
   $('#heroSpecs').textContent = lp.specs;
   if(A.storePhoto) $('#storeImg').src = A.storePhoto;
   prevBtn.disabled = true; nextBtn.disabled = false;
+  setTimeout(()=>{ ensureLayer((idx+1)%L.length); ensureLayer((idx-1+L.length)%L.length); }, 1500);
   requestAnimationFrame(()=>{ layoutRail(); scaleGiant(); });
   setTimeout(()=>{ layoutRail(); scaleGiant(); }, 350);
   setTimeout(()=>{ layoutRail(); scaleGiant(); }, 1200);
   observeReveals();
   onScroll();
-  initThree();
+  if(window.THREE) initThree(); else addEventListener('load', ()=>{ if(window.THREE && !webglOK) initThree(); });
   requestAnimationFrame(loop);
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(()=>{ scaleGiant(); layoutRail(); }); }
   addEventListener('resize', ()=>{ resizeThree(); scaleGiant(); layoutRail(); });
@@ -984,7 +992,7 @@ if(location.hash.indexOf('#product/')===0){
 const CREDS_KEY='jrAdminCreds';
 function getCreds(){ try{ return JSON.parse(localStorage.getItem(CREDS_KEY)||'null') || {email:'admin',pass:'jradmin2026'}; }catch(e){ return {email:'admin',pass:'jradmin2026'}; } }
 function saveCreds(c){ try{ localStorage.setItem(CREDS_KEY,JSON.stringify(c)); }catch(e){} }
-let isAdmin=false, editMode=false, editTarget=null, ieUploaded=null;
+let isAdmin=false, editMode=false, editTarget=null, ieUploaded=null, ieOriginal='', ieResetFlag=false;
 const LS='jrAdminData';
 function loadAdminData(){
   try{ return JSON.parse(localStorage.getItem(LS)||'null'); }catch(e){ return null; }
@@ -1045,10 +1053,11 @@ $('#adminPanel').querySelector('.aptabs').addEventListener('click',e=>{
 });
 function renderAdmin(){
   $('#apList').innerHTML=L.map((lp,i)=>'<div class="apitem"><img src="'+lp.thumb+'" alt=""><div class="d"><b>'+lp.series.replace(/^JR /,'')+' — '+lp.name+'</b><small>'+money(lp.price)+' · '+lp.chip+'</small></div>'+
-    '<button data-ae="'+i+'" type="button">Edit</button><button class="del" data-ad="'+i+'" type="button">✕</button></div>').join('');
+    '<button data-ai="'+i+'" type="button">Image</button><button data-ae="'+i+'" type="button">Edit</button><button class="del" data-ad="'+i+'" type="button">✕</button></div>').join('');
 }
 $('#apList').addEventListener('click',e=>{
-  const ed=e.target.closest('[data-ae]'), del=e.target.closest('[data-ad]');
+  const ed=e.target.closest('[data-ae]'), del=e.target.closest('[data-ad]'), img=e.target.closest('[data-ai]');
+  if(img){ openInline({type:'image',i:+img.dataset.ai}); }
   if(ed){ openInline({type:'product',i:+ed.dataset.ae}); }
   if(del){ const i=+del.dataset.ad; if(confirm('Delete '+(L[i].series||'product')+'?')){ L.splice(i,1); saveAdminData(); renderCards(); renderAdmin(); toast('Product deleted'); } }
 });
@@ -1113,7 +1122,7 @@ $('[data-closeie]').addEventListener('click',closeInline);
 $('#ieClose').addEventListener('click',closeInline);
 $('#ieCancel').addEventListener('click',closeInline);
 function openInline(t){
-  editTarget=t; ieUploaded=null; $('#inlineEdit').classList.add('open'); $('#inlineEdit').setAttribute('aria-hidden','false');
+  editTarget=t; ieUploaded=null; ieResetFlag=false; if(t.type==='image') ieOriginal=L[t.i].url; $('#inlineEdit').classList.add('open'); $('#inlineEdit').setAttribute('aria-hidden','false');
   const f=$('#ieFields');
   if(t.type==='new'){
     $('#ieTitle').textContent='Add new product';
@@ -1131,12 +1140,31 @@ function openInline(t){
     f.innerHTML='<img class="iepreview on" id="iePrev" src="'+L[t.i].thumb+'" alt="current">'+
       '<label class="ief">Upload image file<input id="ieFile" type="file" accept="image/*"></label>'+
       '<label class="ief">Or paste image URL<input data-k="url" placeholder="https://…"></label>'+
-      '<p class="aphint">Upload a PNG/JPG/WebP (max ~4 MB). The image is saved in this browser.</p>';
+      '<p class="aphint">Upload PNG/JPG/WebP (max 12 MB) — auto-compressed for speed, or paste an image URL. Saved in this browser.</p>'+
+      '<button class="ieReset" id="ieReset" type="button">Reset to original image</button>';
+    $('#ieReset').addEventListener('click',()=>{ ieUploaded=null; ieResetFlag=true; $('#ieFields [data-k=url]').value=''; $('#iePrev').src=ieOriginal; toast('Reset to original'); });
     $('#ieFile').addEventListener('change',e=>{
       const file=e.target.files[0]; if(!file) return;
-      if(file.size > 5*1024*1024){ toast('Image too large (max 5 MB)'); return; }
+      if(!file.type.startsWith('image/')){ toast('Please choose an image file'); return; }
+      if(file.size > 12*1024*1024){ toast('Image too large (max 12 MB)'); return; }
+      toast('Processing image…');
       const rd=new FileReader();
-      rd.onload=()=>{ ieUploaded=rd.result; const pv=$('#iePrev'); if(pv){pv.src=rd.result;pv.classList.add('on');} };
+      rd.onload=()=>{
+        const im=new Image();
+        im.onload=()=>{
+          /* downscale + compress so it fits localStorage and loads fast */
+          const MAX=1300;
+          let w=im.width,h=im.height;
+          if(w>MAX||h>MAX){ const k=MAX/Math.max(w,h); w=Math.round(w*k); h=Math.round(h*k); }
+          const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+          cv.getContext('2d').drawImage(im,0,0,w,h);
+          ieUploaded=cv.toDataURL('image/jpeg',0.82);
+          const pv=$('#iePrev'); if(pv){pv.src=ieUploaded;pv.classList.add('on');}
+          toast('Image ready — press Save changes');
+        };
+        im.onerror=()=>toast('Could not read that image');
+        im.src=rd.result;
+      };
       rd.readAsDataURL(file);
     });
   } else if(t.type==='hero'){
@@ -1167,9 +1195,8 @@ $('#ieSave').addEventListener('click',()=>{
       specs:(vals.display||'15.6″ FHD')+' · '+(vals.chip||'Custom chip')+' · '+(vals.ram||'16GB')});
     toast('Product added');
   } else if(editTarget.type==='image'){
-    const src = ieUploaded || vals.url;
-    if(src){ L[editTarget.i].url=src; L[editTarget.i].thumb=src; }
-    toast('Image updated');
+    if(ieResetFlag){ L[editTarget.i].url=ieOriginal; L[editTarget.i].thumb=ieOriginal; toast('Image reset to original'); }
+    else { const src = ieUploaded || vals.url; if(src){ L[editTarget.i].url=src; L[editTarget.i].thumb=src; } toast('Image updated'); }
   } else if(editTarget.type==='hero'){
     L[editTarget.i].tagline=vals.tagline||L[editTarget.i].tagline;
     toast('Hero tagline updated');

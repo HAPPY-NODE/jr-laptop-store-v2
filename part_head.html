@@ -9,7 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --u:min(100vw / 1440, 100vh / 900);
@@ -163,6 +163,7 @@ img{display:block;max-width:100%}
 .apdivider{height:1px;background:#ece5de;margin:22px 0}
 .iepreview{width:100%;max-height:150px;object-fit:contain;background:#f6f2ee;border-radius:10px;margin:8px 0 12px;display:none}
 .iepreview.on{display:block}
+.ieReset{width:100%;height:38px;border:1px solid #ded6ce;background:#fff;border-radius:9px;font-family:inherit;font-size:12px;font-weight:800;color:#5b4b41;cursor:pointer;margin-top:6px}
 .ief input[type=file]{padding:9px;font-size:12px}
 .ief input[type=file]::file-selector-button{border:0;background:#21150f;color:#fff;padding:8px 12px;border-radius:7px;font-family:inherit;font-weight:800;cursor:pointer;margin-right:10px}
 

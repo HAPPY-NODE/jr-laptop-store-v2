@@ -6,7 +6,8 @@ A single-file, animated storefront for JR Laptop Store, Faisalabad. Built with v
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The whole site (hero, shop, product detail pages, cart, sign-in, admin editor). Built from the part files below. |
+| `index.html` | The whole site (hero, shop, product detail pages, cart, sign-in, admin editor). ~164 KB, built from the parts below. |
+| `assets/` | 12 laptop renders, 12 thumbnails, store photo as separate files (lazy-loaded). |
 | `404.html` | Custom not-found page. Vercel serves it automatically. |
 | `vercel.json` | Vercel static-hosting config (clean URLs, headers). |
 | `part_head.html` | Source: `<head>` + all CSS. |
@@ -49,7 +50,7 @@ After signing in, an orange pencil button appears at the bottom-right:
 - **Click** → Store admin panel: edit/delete products, add a new product, manage categories, edit site details, **change admin email/password**, sign out.
 - **Double-click** → Toggle *edit mode*. While on, click any product title, description or image on the site to edit it in place.
 
-Product images can be changed either by uploading a file (PNG/JPG/WebP, max 5 MB) or by pasting a direct image URL. Uploads are stored as data URLs in the browser.
+Product images can be changed from the **Image** button in the admin product list (or by clicking an image in edit mode). Upload a file (PNG/JPG/WebP, max 12 MB — auto-downscaled to 1300px JPEG to keep the site fast) or paste a direct image URL. **Reset to original image** restores the default. Changes appear on cards, product pages and the hero.
 
 Admin login credentials are stored in `localStorage` under `jrAdminCreds` and can be changed in the **Site** tab of the admin panel (default: `admin` / `jradmin2026`). All product/site edits are saved under `jrAdminData`. To reset, clear both keys in browser devtools.
 
