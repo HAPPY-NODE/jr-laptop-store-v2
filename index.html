@@ -884,6 +884,12 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
 .mform label.mcheck input{width:auto;margin:0;padding:0;accent-color:#c2461a;border:0}
 .mnote{font-size:12px;font-weight:700;color:#2e8b57;min-height:0}
 .mnote:empty{display:none}
+.ngal{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ngal img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1.5px solid #ded6ce;background:#f1ebe4}
+.ngal .gitem{position:relative;display:inline-block}
+.ngal .gitem .gx{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#c2461a;color:#fff;font-weight:900;font-size:12px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ngal .gitem .gx:hover{background:#a53a14}
+.ngal .gempty{font-size:12px;color:#9a8c82;font-weight:600;padding:6px 0}
 .edit-on .chips button{outline:2px dashed rgba(236,90,46,.65);outline-offset:2px}
 .editbar button.pri2{background:rgba(246,163,92,.28);color:#FFD9A8}
 
@@ -1039,7 +1045,7 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="JR Laptop Store home">
     <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></span>
-    <span class="bn"><b>JR LAPTOP</b><span>STORE</span></span>
+    <span class="bn" data-edit="copy.siteName"><b>JR LAPTOP</b><span>STORE</span></span>
   </a>
   <nav class="navlinks" id="navlinks">
     <a href="#lineup">Laptops</a>
@@ -1057,7 +1063,7 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
     <button class="themer" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Dark theme"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg></button>
     <button class="signin" id="navSign" type="button" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span id="signLabel">Sign in</span></button>
     <button class="wish" id="navWish" type="button" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-9.5A7 7 0 0 1 19 11.5C19 16.6 12 21 12 21z"/></svg><i id="wishN">0</i></button>
-    <a class="tel" href="tel:+923217685654"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+92 321 7685654</span></a>
+    <a class="tel" href="tel:+923217685654"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-edit="copy.sitePhone">+92 321 7685654</span></a>
     <button class="bag" id="navBag" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span>Bag</span><i id="navCount">0</i></button>
     <button class="burger" id="burger" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
@@ -1210,7 +1216,7 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
         </div>
         <div class="row">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
-          <div><small>Call or WhatsApp</small><a class="big" href="tel:+923217685654">+92 321 7685654</a></div>
+          <div><small>Call or WhatsApp</small><a class="big" href="tel:+923217685654" data-edit="copy.sitePhone">+92 321 7685654</a></div>
         </div>
         <div class="row">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
@@ -1237,7 +1243,7 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
 <footer>
   <div class="foot">
     <div class="fbr">
-      <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></span><span class="bn"><b>JR LAPTOP</b><span>STORE</span></span></a>
+      <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></span><span class="bn" data-edit="copy.siteName"><b>JR LAPTOP</b><span>STORE</span></span></a>
       <p data-edit="copy.ftP">Genuine laptops, honest specs and easy instalments — Faisalabad's showroom on Rex City Road.</p>
     </div>
     <div>
@@ -1247,7 +1253,7 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
     <div>
       <h4 data-edit="copy.ftH2">Contact</h4>
       <ul>
-        <li><a href="tel:+923217685654">+92 321 7685654</a></li>
+        <li><a href="tel:+923217685654"><span data-edit="copy.sitePhone">+92 321 7685654</span></a></li>
         <li><a href="https://wa.me/923217685654" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
         <li><a href="https://www.google.com/maps/place/JR+LAPTOP+STORE/@31.4090692,73.0997167,17z/data=!3m1!4b1!4m6!3m5!1s0x392269fffc439545:0xd42e6488caabbb7d!8m2!3d31.4090692!4d73.0997167!16s%2Fg%2F11_0wb0v48" target="_blank" rel="noopener noreferrer">Google Maps listing</a></li>
         <li><span data-edit="copy.ftAddr">Shop 1, 1st floor, Haram City Plaza,<br>Usman Abad, Faisalabad 38000</span></li>
@@ -1333,7 +1339,7 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
   <div class="logbox" role="dialog" aria-modal="true" aria-label="Sign in">
     <button class="logx" id="logClose" type="button" aria-label="Close">×</button>
     <div class="logmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></div>
-    <h3>Sign in to JR Laptop Store</h3>
+    <h3>Sign in to <span data-edit="copy.siteName">JR LAPTOP STORE</span></h3>
     <p>Sign in to save your cart and unlock admin tools. You can still browse and shop without an account.</p>
     <form id="loginForm">
       <label>Username <input id="loginUser" type="text" placeholder="Enter username" autocomplete="username" required></label>
@@ -1384,8 +1390,10 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
       <label class="full mcheck"><input id="npNew" type="checkbox"> Mark as "New arrival"</label>
       <label class="full">Main image URL (optional)<input id="npImgUrl" type="url" placeholder="https://…"></label>
       <label class="full">Or upload main image<input id="npImgFile" type="file" accept="image/*"></label>
+      <div class="full" id="npMainPrevWrap" style="display:none"><span style="font-size:11.5px;font-weight:800;color:#5b4b41">Main image preview</span><div class="ngal"><img id="npMainPrev" alt=""></div></div>
       <label class="full">More gallery images <span>(upload several at once — optional)</span><input id="npImgsFile" type="file" accept="image/*" multiple></label>
-      <label class="full">More image URLs <span>(one per line)</span><textarea id="npImgsUrl" rows="2" placeholder="https://…"></textarea></label>
+      <label class="full">More image URLs <span>(one per line — added to the gallery)</span><textarea id="npImgsUrl" rows="2" placeholder="https://…"></textarea></label>
+      <div class="full"><span style="font-size:11.5px;font-weight:800;color:#5b4b41">Gallery images (click × to remove)</span><div class="ngal" id="npGalList"></div></div>
       <div class="full mnote" id="npMoreNote"></div>
     </div>
     <div class="mactions"><button type="button" data-close-modal>Cancel</button><button class="save" id="npSave" type="button">Add product</button></div>
@@ -1491,11 +1499,24 @@ function saveAdminData(){
 }
 function setCopyEl(el, val){ el.innerHTML = esc(val).replace(/\n/g,'<br>'); }
 const storeSrc = () => safeImgUrl(COPY['img.store']) || A.storePhoto || '';
+const siteName = () => String(COPY['copy.siteName'] || 'JR LAPTOP STORE').trim() || 'JR LAPTOP STORE';
+const sitePhone = () => String(COPY['copy.sitePhone'] || '+92 321 7685654').trim() || '+92 321 7685654';
+const waPhone = () => { const d = sitePhone().replace(/\D/g, ''); return d || '923217685654'; };
+function brandHTML(name){
+  const words = String(name || 'JR LAPTOP STORE').trim().split(/\s+/);
+  const last = words.length > 1 ? words.pop() : '';
+  return '<b>' + esc(words.join(' ')) + '</b>' + (last ? '<span>' + esc(last) + '</span>' : '');
+}
 function applyCopy(){
   buildMarquee();
   $$('[data-edit^="copy."]').forEach(el => { const k = el.dataset.edit; if(COPY[k] !== undefined) setCopyEl(el, COPY[k]); });
+  $$('[data-edit="copy.siteName"]').forEach(el => { if(el.classList.contains('bn')) el.innerHTML = brandHTML(COPY['copy.siteName'] || 'JR LAPTOP STORE'); });
+  const digits = waPhone();
+  $$('a[href^="tel:"]').forEach(a => { a.setAttribute('href', 'tel:+' + digits); });
+  $$('a[href*="wa.me/"]').forEach(a => { a.setAttribute('href', 'https://wa.me/' + digits); });
   const si = $('#storeImg'); if(si) si.src = storeSrc();
   const av = $('#avatar'); if(av) av.src = storeSrc();
+  try{ document.title = siteName() + ' — Premium Laptops, Faisalabad'; }catch(e){}
 }
 
 /* ------------------------------------------------------------------ *
@@ -1670,7 +1691,7 @@ function syncHeroProduct(){
   specs.dataset.edit = 'product.' + lp.id + '.specs';
   if(tag.textContent !== lp.tagline) tag.textContent = lp.tagline;
   if(specs.textContent !== lp.specs) specs.textContent = lp.specs;
-  document.title = lp.series.replace(/^JR /,'') + ' — JR Laptop Store';
+  document.title = lp.series.replace(/^JR /,'') + ' — ' + siteName();
   thumbs.forEach((t, k) => {
     const tp = L[k]; if(!tp) return;
     t.classList.toggle('on', k === idx);
@@ -1747,7 +1768,7 @@ function go(i, dir){
   slideText($('#heroSpecs'), L[i].specs);
   $('#heroTag').dataset.edit = 'product.' + L[i].id + '.tagline';
   $('#heroSpecs').dataset.edit = 'product.' + L[i].id + '.specs';
-  document.title = L[i].series.replace(/^JR /,'') + ' — JR Laptop Store';
+  document.title = L[i].series.replace(/^JR /,'') + ' — ' + siteName();
   thumbs.forEach((t, k) => t.classList.toggle('on', k === i));
   const av = $('#avatar'); if(av) av.src = storeSrc();
   layoutRail();
@@ -2440,7 +2461,6 @@ $('#cartItems').addEventListener('click', e => {
   if(r){ cart.splice(+r.dataset.cr, 1); saveCart(); updateCart(); toast('Removed from cart'); }
 });
 /* ---- checkout on WhatsApp: order details + product image together ---- */
-const WA_PHONE = '923217685654';
 function absUrl(u){ try{ return new URL(u, location.href).href; }catch(e){ return ''; } }
 function loadImg(src){
   return new Promise(res => {
@@ -2466,7 +2486,7 @@ function orderText(items){
   });
   const total = items.reduce((a, it) => a + it.lp.price * it.q, 0);
   const qty = items.reduce((a, it) => a + it.q, 0);
-  return 'Hi JR Laptop Store, I want to order:\n\n' + lines.join('\n\n') + '\n\nItems: ' + qty + '\nTotal: ' + money(total);
+  return 'Hi ' + siteName() + ', I want to order:\n\n' + lines.join('\n\n') + '\n\nItems: ' + qty + '\nTotal: ' + money(total);
 }
 function rrPath(cx, x, y, w, h, r){
   cx.beginPath();
@@ -2513,7 +2533,7 @@ async function shareOrder(items, text){
   const files = [asFile(blob, 'jr-laptop-order.png')];
   if(!(navigator.canShare && navigator.canShare({files}))) return false;
   try{
-    await navigator.share({ files, text, title:'JR Laptop Store — order' });
+    await navigator.share({ files, text, title: siteName() + ' — order' });
     return true;
   }catch(err){
     if(err && err.name === 'AbortError') return true;
@@ -2542,7 +2562,7 @@ $('#checkout').addEventListener('click', async () => {
     const ok = await shareOrder(items, text);
     if(ok){ toast('Choose WhatsApp to send the order details + image'); return; }
   }
-  window.open('https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  window.open('https://wa.me/' + waPhone() + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
   toast('Opening WhatsApp with your order details…');
   copyOrderImage(items).then(ok => {
     if(ok) toast('WhatsApp opened — press Ctrl+V in the chat to add the product image');
@@ -2850,9 +2870,9 @@ function saveTextPop(){
   }
   if(spec.kind === 'copy'){
     COPY[spec.key] = raw;
-    setCopyEl(spec.el, raw);
     if(spec.key.indexOf('copy.mq') === 0) buildMarquee();
     if((spec.key === 'copy.pdpWarranty' || spec.key === 'copy.pdpStock') && pdp.classList.contains('open') && pdpIdx >= 0) renderPDP(pdpIdx);
+    applyCopy();
     saveAdminData();
     toast('Saved'); closeEditPop();
     return;
@@ -2963,7 +2983,20 @@ const NP_FIELDS = ['npSeries','npName','npPrice','npChip','npDisplay','npRam','n
 let npEditId = null, npMore = [];
 function npMoreNote(){
   const n = $('#npMoreNote'); if(!n) return;
-  n.textContent = npMore.length ? (npMore.length + ' extra gallery image' + (npMore.length > 1 ? 's' : '') + ' ready') : '';
+  n.textContent = npMore.length ? (npMore.length + ' gallery image' + (npMore.length > 1 ? 's' : '') + ' ready') : '';
+}
+function renderNpGal(){
+  const box = $('#npGalList'); if(!box) return;
+  if(!npMore.length){ box.innerHTML = '<span class="gempty">No gallery images yet.</span>'; return; }
+  box.innerHTML = npMore.map((u, k) => '<span class="gitem"><img src="' + esc(u) + '" alt=""><button class="gx" type="button" data-rm-g="' + k + '" aria-label="Remove image">×</button></span>').join('');
+  box.querySelectorAll('[data-rm-g]').forEach(b => b.addEventListener('click', () => { npMore.splice(+b.dataset.rmG, 1); renderNpGal(); npMoreNote(); }));
+}
+function updateNpMainPrev(){
+  const w = $('#npMainPrevWrap'), img = $('#npMainPrev');
+  if(!w || !img) return;
+  const url = ($('#npImgUrl') && $('#npImgUrl').value.trim()) || '';
+  const src = npUploaded || (url ? safeImgUrl(url) : '');
+  if(src){ img.src = src; w.style.display = ''; } else { w.style.display = 'none'; }
 }
 function renderNpCats(sel){
   const box = $('#npCats');
@@ -2989,14 +3022,13 @@ function openProductModal(lp){
   set('npTagline', base.tagline || ''); set('npDesc', lp ? (lp.desc || '') : '');
   if(edit && base.url && String(base.url).indexOf('data:') === 0) npUploaded = base.url;
   else if(edit && base.url) set('npImgUrl', base.url);
-  const urlImgs = npMore.filter(u => String(u).indexOf('data:') !== 0);
-  npMore = npMore.filter(u => String(u).indexOf('data:') === 0);
-  set('npImgsUrl', urlImgs.join('\n'));
+  set('npImgsUrl', '');
   $('#npNew').checked = edit ? !!lp.isNew : true;
   renderNpCats(edit ? (base.cats || []) : []);
   $('#productModal h3').textContent = edit ? 'Edit product' : 'Add new product';
   $('#npLead').textContent = edit ? 'Change any detail. The collection, hero carousel, product page and search update straight away.' : 'It appears in the collection, the hero carousel and search straight away. Tick categories to show it under those filter buttons.';
   $('#npSave').textContent = edit ? 'Save changes' : 'Add product';
+  renderNpGal(); updateNpMainPrev();
   npMoreNote();
   openModal($('#productModal'));
   setTimeout(() => $('#npSeries').focus(), 60);
@@ -3006,15 +3038,16 @@ $('#npImgFile').addEventListener('change', e => {
   if(!file.type.startsWith('image/')){ toast('Please choose an image file'); return; }
   if(file.size > 12*1024*1024){ toast('Image too large (max 12 MB)'); return; }
   toast('Processing image…');
-  compressImage(file, src => { npUploaded = src; toast('Main image ready — press ' + (npEditId ? 'Save changes' : 'Add product')); }, () => toast('Could not read that image'));
+  compressImage(file, src => { npUploaded = src; updateNpMainPrev(); toast('Main image ready — press ' + (npEditId ? 'Save changes' : 'Add product')); }, () => toast('Could not read that image'));
 });
+$('#npImgUrl').addEventListener('input', updateNpMainPrev);
 $('#npImgsFile').addEventListener('change', e => {
   const files = Array.from(e.target.files || []); e.target.value = '';
   const good = files.filter(f => f.type.startsWith('image/') && f.size > 0 && f.size <= 12*1024*1024);
   if(!good.length){ if(files.length) toast('Choose image files up to 12 MB'); return; }
   let left = good.length, failed = 0;
   toast('Processing ' + good.length + ' image' + (good.length > 1 ? 's' : '') + '…');
-  good.forEach(f => compressImage(f, src => { npMore.push(src); npMoreNote(); if(--left === 0) toast('Gallery images ready — press ' + (npEditId ? 'Save changes' : 'Add product')); },
+  good.forEach(f => compressImage(f, src => { npMore.push(src); renderNpGal(); npMoreNote(); if(--left === 0) toast('Gallery images ready — press ' + (npEditId ? 'Save changes' : 'Add product')); },
     () => { failed++; if(--left === 0) toast(failed + ' image' + (failed > 1 ? 's' : '') + ' could not be read'); }));
 });
 $('#npSave').addEventListener('click', () => {
@@ -3032,6 +3065,7 @@ $('#npSave').addEventListener('click', () => {
   const moreRaw = $('#npImgsUrl').value.split(/\n+/).map(x => x.trim()).filter(Boolean);
   const moreUrls = [];
   for(const u of moreRaw){ const s2 = safeImgUrl(u); if(!s2){ toast('One of the gallery image URLs is not valid (use https://…)'); $('#npImgsUrl').focus(); return; } moreUrls.push(s2); }
+  const allMore = npMore.concat(moreUrls);
   const img = npUploaded || safeImgUrl(urlRaw) || (editing ? editing.url : (base.thumb || base.url || ''));
   const catIds = Array.from($('#npCats').querySelectorAll('input:checked')).map(i => i.value);
   const desc = $('#npDesc').value.replace(/\r/g, '').trim();
@@ -3051,7 +3085,7 @@ $('#npSave').addEventListener('click', () => {
   lp.tagline = $('#npTagline').value.trim() || (editing ? editing.tagline : 'Built for everyday work.');
   lp.specs = display + ' · ' + chip + ' · ' + ram + ' · ' + storage;
   lp.url = img; lp.thumb = img;
-  lp.imgs = npMore.concat(moreUrls);
+  lp.imgs = allMore;
   lp.cats = catIds;
   lp.isNew = $('#npNew').checked;
   if(desc) lp.desc = desc; else delete lp.desc;

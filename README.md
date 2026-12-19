@@ -52,14 +52,15 @@ After signing in as admin, an orange pencil button appears in the bottom-right c
 1. **Click the pencil** → edit mode turns on. A small bar appears at the bottom; no big admin panel.
 2. **Click any text on the page** — product title, colourway, price, tagline, specs, section headings, hero labels, trust strip, scrolling strip, brands label, store address, footer copy — and a small editor opens next to it. Change the text and press **Save** (Enter saves; Shift+Enter adds a new line).
 3. **Click any product image, the hero avatar or the store photo** → change it with an upload (PNG/JPG/WebP, max 12 MB, auto-compressed) or an image URL, or **Reset to original image**. Only real image URLs (`https://…`, `data:image/…`) or local `assets/…` paths are accepted.
-4. **Click a category chip** (All laptops, New arrivals, …) → rename the filter button or delete it.
-5. **+ Category** in the edit bar adds a new filter button (e.g. Gaming, HP, Dell). Tick products into a category from the product form.
-6. **+ Add product** in the edit bar opens the full product form: title, colourway, price, chip, display, RAM, storage, battery, weight, thickness, ports, tagline, **description** (first line = heading, blank line = new paragraph), categories, main image (upload or URL) and **more gallery images** (several files at once or one URL per line), plus a "New arrival" switch.
-7. **Edit a full product**: click a product title / price / spec / picture → in the little editor press **Edit full product** to open the same form pre-filled, or **Open product page** to jump to that product page (tap the pencil there to edit the description text and the warranty lines directly).
-8. **Delete a product** from the little editor (**Delete this product**).
-9. **Login details** in the edit bar lets you change the admin username/password or sign out.
-10. **Reset edits** restores the original store (removes all saved edits).
-11. **Done** (or the pencil button again) turns edit mode off.
+4. **Click the store name (nav / footer / sign-in) or the phone number** → rename the store or change the WhatsApp / call number; the brand, page title, WhatsApp order text and all phone links update together.
+5. **Click a category chip** (All laptops, New arrivals, …) → rename the filter button or delete it.
+6. **+ Category** in the edit bar adds a new filter button (e.g. Gaming, HP, Dell). Tick products into a category from the product form.
+7. **+ Add product** in the edit bar opens the full product form: title, colourway, price, chip, display, RAM, storage, battery, weight, thickness, ports, tagline, **description** (first line = heading, blank line = new paragraph), categories, main image (upload or URL, with live preview) and **more gallery images** (several files at once or one URL per line; each can be removed with ×), plus a "New arrival" switch.
+8. **Edit a full product**: click a product title / price / spec / picture → in the little editor press **Edit full product** to open the same form pre-filled, or **Open product page** to jump to that product page (tap the pencil there to edit the description text and the warranty lines directly).
+9. **Delete a product** from the little editor (**Delete this product**).
+10. **Login details** in the edit bar lets you change the admin username/password or sign out.
+11. **Reset edits** restores the original store (removes all saved edits).
+12. **Done** (or the pencil button again) turns edit mode off.
 
 Changes are saved in this browser's `localStorage` and are applied on every reload: products, text edits and categories under `jrAdminData`, admin login under `jrAdminCreds`, theme under `jrTheme`. Note: while edit mode is on, clicking a card or a filter chip edits it; turn edit mode off (or use **Open product page**) to browse normally.
 

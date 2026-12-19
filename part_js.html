@@ -67,11 +67,24 @@ function saveAdminData(){
 }
 function setCopyEl(el, val){ el.innerHTML = esc(val).replace(/\n/g,'<br>'); }
 const storeSrc = () => safeImgUrl(COPY['img.store']) || A.storePhoto || '';
+const siteName = () => String(COPY['copy.siteName'] || 'JR LAPTOP STORE').trim() || 'JR LAPTOP STORE';
+const sitePhone = () => String(COPY['copy.sitePhone'] || '+92 321 7685654').trim() || '+92 321 7685654';
+const waPhone = () => { const d = sitePhone().replace(/\D/g, ''); return d || '923217685654'; };
+function brandHTML(name){
+  const words = String(name || 'JR LAPTOP STORE').trim().split(/\s+/);
+  const last = words.length > 1 ? words.pop() : '';
+  return '<b>' + esc(words.join(' ')) + '</b>' + (last ? '<span>' + esc(last) + '</span>' : '');
+}
 function applyCopy(){
   buildMarquee();
   $$('[data-edit^="copy."]').forEach(el => { const k = el.dataset.edit; if(COPY[k] !== undefined) setCopyEl(el, COPY[k]); });
+  $$('[data-edit="copy.siteName"]').forEach(el => { if(el.classList.contains('bn')) el.innerHTML = brandHTML(COPY['copy.siteName'] || 'JR LAPTOP STORE'); });
+  const digits = waPhone();
+  $$('a[href^="tel:"]').forEach(a => { a.setAttribute('href', 'tel:+' + digits); });
+  $$('a[href*="wa.me/"]').forEach(a => { a.setAttribute('href', 'https://wa.me/' + digits); });
   const si = $('#storeImg'); if(si) si.src = storeSrc();
   const av = $('#avatar'); if(av) av.src = storeSrc();
+  try{ document.title = siteName() + ' — Premium Laptops, Faisalabad'; }catch(e){}
 }
 
 /* ------------------------------------------------------------------ *
@@ -246,7 +259,7 @@ function syncHeroProduct(){
   specs.dataset.edit = 'product.' + lp.id + '.specs';
   if(tag.textContent !== lp.tagline) tag.textContent = lp.tagline;
   if(specs.textContent !== lp.specs) specs.textContent = lp.specs;
-  document.title = lp.series.replace(/^JR /,'') + ' — JR Laptop Store';
+  document.title = lp.series.replace(/^JR /,'') + ' — ' + siteName();
   thumbs.forEach((t, k) => {
     const tp = L[k]; if(!tp) return;
     t.classList.toggle('on', k === idx);
@@ -323,7 +336,7 @@ function go(i, dir){
   slideText($('#heroSpecs'), L[i].specs);
   $('#heroTag').dataset.edit = 'product.' + L[i].id + '.tagline';
   $('#heroSpecs').dataset.edit = 'product.' + L[i].id + '.specs';
-  document.title = L[i].series.replace(/^JR /,'') + ' — JR Laptop Store';
+  document.title = L[i].series.replace(/^JR /,'') + ' — ' + siteName();
   thumbs.forEach((t, k) => t.classList.toggle('on', k === i));
   const av = $('#avatar'); if(av) av.src = storeSrc();
   layoutRail();
@@ -1016,7 +1029,6 @@ $('#cartItems').addEventListener('click', e => {
   if(r){ cart.splice(+r.dataset.cr, 1); saveCart(); updateCart(); toast('Removed from cart'); }
 });
 /* ---- checkout on WhatsApp: order details + product image together ---- */
-const WA_PHONE = '923217685654';
 function absUrl(u){ try{ return new URL(u, location.href).href; }catch(e){ return ''; } }
 function loadImg(src){
   return new Promise(res => {
@@ -1042,7 +1054,7 @@ function orderText(items){
   });
   const total = items.reduce((a, it) => a + it.lp.price * it.q, 0);
   const qty = items.reduce((a, it) => a + it.q, 0);
-  return 'Hi JR Laptop Store, I want to order:\n\n' + lines.join('\n\n') + '\n\nItems: ' + qty + '\nTotal: ' + money(total);
+  return 'Hi ' + siteName() + ', I want to order:\n\n' + lines.join('\n\n') + '\n\nItems: ' + qty + '\nTotal: ' + money(total);
 }
 function rrPath(cx, x, y, w, h, r){
   cx.beginPath();
@@ -1089,7 +1101,7 @@ async function shareOrder(items, text){
   const files = [asFile(blob, 'jr-laptop-order.png')];
   if(!(navigator.canShare && navigator.canShare({files}))) return false;
   try{
-    await navigator.share({ files, text, title:'JR Laptop Store — order' });
+    await navigator.share({ files, text, title: siteName() + ' — order' });
     return true;
   }catch(err){
     if(err && err.name === 'AbortError') return true;
@@ -1118,7 +1130,7 @@ $('#checkout').addEventListener('click', async () => {
     const ok = await shareOrder(items, text);
     if(ok){ toast('Choose WhatsApp to send the order details + image'); return; }
   }
-  window.open('https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  window.open('https://wa.me/' + waPhone() + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
   toast('Opening WhatsApp with your order details…');
   copyOrderImage(items).then(ok => {
     if(ok) toast('WhatsApp opened — press Ctrl+V in the chat to add the product image');
@@ -1426,9 +1438,9 @@ function saveTextPop(){
   }
   if(spec.kind === 'copy'){
     COPY[spec.key] = raw;
-    setCopyEl(spec.el, raw);
     if(spec.key.indexOf('copy.mq') === 0) buildMarquee();
     if((spec.key === 'copy.pdpWarranty' || spec.key === 'copy.pdpStock') && pdp.classList.contains('open') && pdpIdx >= 0) renderPDP(pdpIdx);
+    applyCopy();
     saveAdminData();
     toast('Saved'); closeEditPop();
     return;
@@ -1539,7 +1551,20 @@ const NP_FIELDS = ['npSeries','npName','npPrice','npChip','npDisplay','npRam','n
 let npEditId = null, npMore = [];
 function npMoreNote(){
   const n = $('#npMoreNote'); if(!n) return;
-  n.textContent = npMore.length ? (npMore.length + ' extra gallery image' + (npMore.length > 1 ? 's' : '') + ' ready') : '';
+  n.textContent = npMore.length ? (npMore.length + ' gallery image' + (npMore.length > 1 ? 's' : '') + ' ready') : '';
+}
+function renderNpGal(){
+  const box = $('#npGalList'); if(!box) return;
+  if(!npMore.length){ box.innerHTML = '<span class="gempty">No gallery images yet.</span>'; return; }
+  box.innerHTML = npMore.map((u, k) => '<span class="gitem"><img src="' + esc(u) + '" alt=""><button class="gx" type="button" data-rm-g="' + k + '" aria-label="Remove image">×</button></span>').join('');
+  box.querySelectorAll('[data-rm-g]').forEach(b => b.addEventListener('click', () => { npMore.splice(+b.dataset.rmG, 1); renderNpGal(); npMoreNote(); }));
+}
+function updateNpMainPrev(){
+  const w = $('#npMainPrevWrap'), img = $('#npMainPrev');
+  if(!w || !img) return;
+  const url = ($('#npImgUrl') && $('#npImgUrl').value.trim()) || '';
+  const src = npUploaded || (url ? safeImgUrl(url) : '');
+  if(src){ img.src = src; w.style.display = ''; } else { w.style.display = 'none'; }
 }
 function renderNpCats(sel){
   const box = $('#npCats');
@@ -1565,14 +1590,13 @@ function openProductModal(lp){
   set('npTagline', base.tagline || ''); set('npDesc', lp ? (lp.desc || '') : '');
   if(edit && base.url && String(base.url).indexOf('data:') === 0) npUploaded = base.url;
   else if(edit && base.url) set('npImgUrl', base.url);
-  const urlImgs = npMore.filter(u => String(u).indexOf('data:') !== 0);
-  npMore = npMore.filter(u => String(u).indexOf('data:') === 0);
-  set('npImgsUrl', urlImgs.join('\n'));
+  set('npImgsUrl', '');
   $('#npNew').checked = edit ? !!lp.isNew : true;
   renderNpCats(edit ? (base.cats || []) : []);
   $('#productModal h3').textContent = edit ? 'Edit product' : 'Add new product';
   $('#npLead').textContent = edit ? 'Change any detail. The collection, hero carousel, product page and search update straight away.' : 'It appears in the collection, the hero carousel and search straight away. Tick categories to show it under those filter buttons.';
   $('#npSave').textContent = edit ? 'Save changes' : 'Add product';
+  renderNpGal(); updateNpMainPrev();
   npMoreNote();
   openModal($('#productModal'));
   setTimeout(() => $('#npSeries').focus(), 60);
@@ -1582,15 +1606,16 @@ $('#npImgFile').addEventListener('change', e => {
   if(!file.type.startsWith('image/')){ toast('Please choose an image file'); return; }
   if(file.size > 12*1024*1024){ toast('Image too large (max 12 MB)'); return; }
   toast('Processing image…');
-  compressImage(file, src => { npUploaded = src; toast('Main image ready — press ' + (npEditId ? 'Save changes' : 'Add product')); }, () => toast('Could not read that image'));
+  compressImage(file, src => { npUploaded = src; updateNpMainPrev(); toast('Main image ready — press ' + (npEditId ? 'Save changes' : 'Add product')); }, () => toast('Could not read that image'));
 });
+$('#npImgUrl').addEventListener('input', updateNpMainPrev);
 $('#npImgsFile').addEventListener('change', e => {
   const files = Array.from(e.target.files || []); e.target.value = '';
   const good = files.filter(f => f.type.startsWith('image/') && f.size > 0 && f.size <= 12*1024*1024);
   if(!good.length){ if(files.length) toast('Choose image files up to 12 MB'); return; }
   let left = good.length, failed = 0;
   toast('Processing ' + good.length + ' image' + (good.length > 1 ? 's' : '') + '…');
-  good.forEach(f => compressImage(f, src => { npMore.push(src); npMoreNote(); if(--left === 0) toast('Gallery images ready — press ' + (npEditId ? 'Save changes' : 'Add product')); },
+  good.forEach(f => compressImage(f, src => { npMore.push(src); renderNpGal(); npMoreNote(); if(--left === 0) toast('Gallery images ready — press ' + (npEditId ? 'Save changes' : 'Add product')); },
     () => { failed++; if(--left === 0) toast(failed + ' image' + (failed > 1 ? 's' : '') + ' could not be read'); }));
 });
 $('#npSave').addEventListener('click', () => {
@@ -1608,6 +1633,7 @@ $('#npSave').addEventListener('click', () => {
   const moreRaw = $('#npImgsUrl').value.split(/\n+/).map(x => x.trim()).filter(Boolean);
   const moreUrls = [];
   for(const u of moreRaw){ const s2 = safeImgUrl(u); if(!s2){ toast('One of the gallery image URLs is not valid (use https://…)'); $('#npImgsUrl').focus(); return; } moreUrls.push(s2); }
+  const allMore = npMore.concat(moreUrls);
   const img = npUploaded || safeImgUrl(urlRaw) || (editing ? editing.url : (base.thumb || base.url || ''));
   const catIds = Array.from($('#npCats').querySelectorAll('input:checked')).map(i => i.value);
   const desc = $('#npDesc').value.replace(/\r/g, '').trim();
@@ -1627,7 +1653,7 @@ $('#npSave').addEventListener('click', () => {
   lp.tagline = $('#npTagline').value.trim() || (editing ? editing.tagline : 'Built for everyday work.');
   lp.specs = display + ' · ' + chip + ' · ' + ram + ' · ' + storage;
   lp.url = img; lp.thumb = img;
-  lp.imgs = npMore.concat(moreUrls);
+  lp.imgs = allMore;
   lp.cats = catIds;
   lp.isNew = $('#npNew').checked;
   if(desc) lp.desc = desc; else delete lp.desc;
