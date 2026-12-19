@@ -1033,7 +1033,7 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
 <div class="preloader" id="preloader" aria-hidden="true">
   <div class="pre-bg"></div>
   <div class="pre-in">
-    <div class="pre-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></div>
+    <div class="pre-mark" data-edit-img="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></div>
     <div class="pre-name"><b>JR LAPTOP</b><span>STORE</span></div>
     <div class="pre-tag">Premium laptops · Faisalabad</div>
     <div class="pre-line"><i id="preFill"></i></div>
@@ -1044,7 +1044,7 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
 
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="JR Laptop Store home">
-    <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></span>
+    <span class="mark" data-edit-img="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></span>
     <span class="bn" data-edit="copy.siteName"><b>JR LAPTOP</b><span>STORE</span></span>
   </a>
   <nav class="navlinks" id="navlinks">
@@ -1243,7 +1243,7 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
 <footer>
   <div class="foot">
     <div class="fbr">
-      <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></span><span class="bn" data-edit="copy.siteName"><b>JR LAPTOP</b><span>STORE</span></span></a>
+      <a class="brand" href="#top"><span class="mark" data-edit-img="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg></span><span class="bn" data-edit="copy.siteName"><b>JR LAPTOP</b><span>STORE</span></span></a>
       <p data-edit="copy.ftP">Genuine laptops, honest specs and easy instalments — Faisalabad's showroom on Rex City Road.</p>
     </div>
     <div>
@@ -1511,6 +1511,11 @@ function applyCopy(){
   buildMarquee();
   $$('[data-edit^="copy."]').forEach(el => { const k = el.dataset.edit; if(COPY[k] !== undefined) setCopyEl(el, COPY[k]); });
   $$('[data-edit="copy.siteName"]').forEach(el => { if(el.classList.contains('bn')) el.innerHTML = brandHTML(COPY['copy.siteName'] || 'JR LAPTOP STORE'); });
+  const logo = safeImgUrl(COPY['img.logo']);
+  $$('.mark, .pre-mark').forEach(el => {
+    if(logo){ el.innerHTML = '<img src="' + esc(logo) + '" alt="logo" style="width:100%;height:100%;object-fit:contain;border-radius:inherit">'; }
+    else { el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 19h20"/></svg>'; }
+  });
   const digits = waPhone();
   $$('a[href^="tel:"]').forEach(a => { a.setAttribute('href', 'tel:+' + digits); });
   $$('a[href*="wa.me/"]').forEach(a => { a.setAttribute('href', 'https://wa.me/' + digits); });
@@ -2739,6 +2744,7 @@ function resolveEdit(el){
   const imgKey = el.dataset.editImg;
   if(imgKey){
     if(imgKey === 'store') return {kind:'image', store:true, el};
+    if(imgKey === 'logo') return {kind:'image', logo:true, el};
     const m = imgKey.match(/^product:(.+)$/); if(!m) return null;
     const lp = L.find(x => x.id === m[1]); if(!lp) return null;
     return {kind:'image', lp, el};
@@ -2808,8 +2814,8 @@ function openEditPop(el){
     if(spec.kind === 'field') html += '<button class="reset" type="button" id="epFull">Edit full product — description, gallery, categories…</button>';
     if(spec.kind === 'field') html += '<button class="del" type="button" id="epDel">Delete this product</button>';
   } else {
-    const cur = spec.store ? ($('#storeImg').getAttribute('src') || '') : spec.lp.url;
-    const name = spec.store ? 'Store photo' : (spec.lp.series + ' ' + spec.lp.name);
+    const cur = spec.logo ? (safeImgUrl(COPY['img.logo']) || '') : (spec.store ? ($('#storeImg').getAttribute('src') || '') : spec.lp.url);
+    const name = spec.store ? 'Store photo' : (spec.logo ? 'Store logo' : (spec.lp.series + ' ' + spec.lp.name));
     html += '<div class="psub">' + esc(name) + '</div>' +
       '<img class="prev" id="epPrev" src="' + esc(cur) + '" alt="">' +
       '<label class="efile">Upload image file<input id="epFile" type="file" accept="image/*"></label>' +
@@ -2847,7 +2853,7 @@ function openEditPop(el){
     });
     $('#epReset').addEventListener('click', () => {
       popUploaded = null; popReset = true; $('#epUrl').value = '';
-      prev.src = spec.store ? storeSrc() : ((BASE[spec.lp.id] || spec.lp).url);
+      prev.src = spec.store ? storeSrc() : (spec.logo ? (safeImgUrl(COPY['img.logo']) || '') : ((BASE[spec.lp.id] || spec.lp).url));
       toast('Will reset to original — press Save image');
     });
     $('#epSave').addEventListener('click', saveImagePop);
@@ -2901,6 +2907,16 @@ function saveImagePop(){
     else if(src){ COPY['img.store'] = src; $('#storeImg').src = src; if(av) av.src = src; }
     else { toast('Choose a file or paste an image URL'); return; }
     saveAdminData(); toast(popReset ? 'Store photo reset' : 'Store photo updated'); closeEditPop();
+    return;
+  }
+  if(spec.logo){
+    if(popReset){ delete COPY['img.logo']; }
+    else if(src){ COPY['img.logo'] = src; }
+    else { toast('Choose a file or paste an image URL'); return; }
+    applyCopy();
+    saveAdminData();
+    toast(popReset ? 'Logo reset' : 'Logo updated');
+    closeEditPop();
     return;
   }
   const lp = spec.lp;
