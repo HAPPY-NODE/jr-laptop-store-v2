@@ -1,19 +1,19 @@
 # JR Laptop Store
 
-A single-file, animated storefront for JR Laptop Store, Faisalabad. Built with vanilla HTML/CSS/JS + Three.js (WebGL) for the hero. No build step, no runtime dependencies except the Three.js CDN.
+A single-file, animated storefront for JR Laptop Store, Faisalabad. Built with vanilla HTML/CSS/JS + Three.js (WebGL) for the hero background. No build step, no runtime dependencies except the Three.js CDN.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The whole site (hero, shop, product detail pages, cart, sign-in, admin editor). ~164 KB, built from the parts below. |
-| `assets/` | 12 laptop renders, 12 thumbnails, store photo as separate files (lazy-loaded). |
+| `index.html` | The whole site (opening animation, hero, brands strip, shop, product detail pages, cart, sign-in, admin editor). Built from the parts below. |
+| `assets/` | 12 transparent laptop renders (`lap-*.webp`), 12 thumbnails (`thumb-*.webp`), store photo (`store.jpg`) and the brands strip (`brands.png`). |
 | `404.html` | Custom not-found page. Vercel serves it automatically. |
 | `vercel.json` | Vercel static-hosting config (clean URLs, headers). |
 | `part_head.html` | Source: `<head>` + all CSS. |
 | `part_body.html` | Source: all page markup. |
 | `part_js.html` | Source: all JavaScript. |
-| `assets.json` | Source: 12 laptop renders + real store photo, base64-encoded. |
+| `assets.json` | Source: 12 laptop records + store photo path. |
 | `assemble.py` | Rebuilds `index.html` from the parts. |
 
 ## Rebuild
@@ -43,17 +43,24 @@ Small person icon in the top-right nav.
 
 Guests can browse, filter, search, open product pages and use the cart without signing in.
 
-### Admin tools
+### Admin tools (pencil → click anything → edit)
 
-After signing in, an orange pencil button appears at the bottom-right:
+After signing in as admin, an orange pencil button appears in the bottom-right corner.
 
-- **Click** → Store admin panel: edit/delete products, add a new product, manage categories, edit site details, **change admin email/password**, sign out.
-- **Double-click** → Toggle *edit mode*. While on, click any product title, description or image on the site to edit it in place.
+1. **Click the pencil** → edit mode turns on. A small bar appears at the top; no big admin panel.
+2. **Click any text on the page** — product title, colourway, price, tagline, specs, section headings, store address, footer copy — and a small editor opens next to it. Change the text and press **Save** (Enter saves; Shift+Enter adds a new line).
+3. **Click any product image or the store photo** → change it with an upload (PNG/JPG/WebP, max 12 MB, auto-compressed) or an image URL, or **Reset to original image**.
+4. **Delete a product** from the same little editor (**Delete this product**).
+5. **+ Add product** in the edit bar opens a short form for a new laptop (title, colourway, price, specs, tagline, image).
+6. **Login details** in the edit bar lets you change the admin username/password or sign out.
+7. **Reset edits** restores the original store (removes all saved edits).
+8. **Done** (or the pencil button again) turns edit mode off.
 
-Product images can be changed from the **Image** button in the admin product list (or by clicking an image in edit mode). Upload a file (PNG/JPG/WebP, max 12 MB — auto-downscaled to 1300px JPEG to keep the site fast) or paste a direct image URL. **Reset to original image** restores the default. Changes appear on cards, product pages and the hero.
+Changes are saved in this browser's `localStorage` and are applied on every reload: products under `jrAdminData`, admin login under `jrAdminCreds`.
 
-Admin login credentials are stored in `localStorage` under `jrAdminCreds` and can be changed in the **Site** tab of the admin panel (default: `admin` / `jradmin2026`). All product/site edits are saved under `jrAdminData`. To reset, clear both keys in browser devtools.
+## Cart and WhatsApp checkout
 
-## Cart
+Cart contents are stored in `localStorage` (`jrCart`) and survive reloads. **Checkout on WhatsApp** sends the full order to `+92 321 7685654`: product name, colourway, specs, quantity, line totals, order total and a photo link for each laptop.
 
-Cart contents are stored in `localStorage` (`jrCart`) and survive reloads. The checkout button opens WhatsApp with the order pre-filled to `+92 321 7685654`.
+- On phones, the order image (a single picture sheet of all laptops in the bag) is shared together with the order text through the share sheet — choose WhatsApp and the details + image go as one message.
+- On computers, WhatsApp opens with the order text (photo links give a preview) and the same product image is copied to the clipboard: press **Ctrl+V** in the WhatsApp chat to attach it.
