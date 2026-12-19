@@ -7,7 +7,7 @@ A single-file, animated storefront for JR Laptop Store, Faisalabad. Built with v
 | File | Purpose |
 | --- | --- |
 | `index.html` | The whole site (opening animation, hero, brands strip, shop, product detail pages, cart, sign-in, admin editor). Built from the parts below. |
-| `assets/` | 12 transparent laptop renders (`lap-*.webp`), 12 thumbnails (`thumb-*.webp`), store photo (`store.jpg`) and the brands strip (`brands.png`). |
+| `assets/` | 12 transparent laptop renders (`lap-*.webp`), 12 thumbnails (`thumb-*.webp`), store photo (`store.jpg` — owner at the counter with the laptop shelves) and the brands strip (`brands.png`). |
 | `404.html` | Custom not-found page. Vercel serves it automatically. |
 | `vercel.json` | Vercel static-hosting config (clean URLs, headers). |
 | `part_head.html` | Source: `<head>` + all CSS. |
@@ -39,7 +39,9 @@ Option B — Git: import this repository in Vercel, framework preset **Other**, 
 Small person icon in the top-right nav.
 
 - Username: `admin`
-- Password: `jradmin2026`
+- Password: the store's admin password (set at handover — change it any time from **Login details**).
+
+The password is never written in the code or in `localStorage` as plain text. Only a salted SHA-256 hash is kept (`jrAdminCreds`), and old plain-text records are upgraded automatically.
 
 Guests can browse, filter, search, open product pages and use the cart without signing in.
 
@@ -47,16 +49,22 @@ Guests can browse, filter, search, open product pages and use the cart without s
 
 After signing in as admin, an orange pencil button appears in the bottom-right corner.
 
-1. **Click the pencil** → edit mode turns on. A small bar appears at the top; no big admin panel.
-2. **Click any text on the page** — product title, colourway, price, tagline, specs, section headings, store address, footer copy — and a small editor opens next to it. Change the text and press **Save** (Enter saves; Shift+Enter adds a new line).
-3. **Click any product image or the store photo** → change it with an upload (PNG/JPG/WebP, max 12 MB, auto-compressed) or an image URL, or **Reset to original image**.
+1. **Click the pencil** → edit mode turns on. A small bar appears at the bottom; no big admin panel.
+2. **Click any text on the page** — product title, colourway, price, tagline, specs, section headings, hero labels, trust strip, scrolling strip, brands label, store address, footer copy — and a small editor opens next to it. Change the text and press **Save** (Enter saves; Shift+Enter adds a new line).
+3. **Click any product image, the hero avatar or the store photo** → change it with an upload (PNG/JPG/WebP, max 12 MB, auto-compressed) or an image URL, or **Reset to original image**. Only real image URLs (`https://…`, `data:image/…`) or local `assets/…` paths are accepted.
 4. **Delete a product** from the same little editor (**Delete this product**).
 5. **+ Add product** in the edit bar opens a short form for a new laptop (title, colourway, price, specs, tagline, image).
 6. **Login details** in the edit bar lets you change the admin username/password or sign out.
 7. **Reset edits** restores the original store (removes all saved edits).
 8. **Done** (or the pencil button again) turns edit mode off.
 
-Changes are saved in this browser's `localStorage` and are applied on every reload: products under `jrAdminData`, admin login under `jrAdminCreds`.
+Changes are saved in this browser's `localStorage` and are applied on every reload: products under `jrAdminData`, admin login under `jrAdminCreds`, theme under `jrTheme`.
+
+> Note: the sign-in is a light lock for the store owner on this browser. Real multi-device protection needs a server-side login.
+
+## Light / dark theme
+
+The moon/sun button in the nav switches between the original ember look and a dark theme. On phones the switch sits in the menu. The choice is remembered (`jrTheme`), and the hero, shop, product pages, cart and map all follow it.
 
 ## Cart and WhatsApp checkout
 

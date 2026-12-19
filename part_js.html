@@ -7,8 +7,23 @@ const L = A.laptops;
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+/* accept only real image URLs or local asset paths (no javascript:, no quotes) */
+function safeImgUrl(v){
+  v = String(v == null ? '' : v).trim();
+  if(!v) return '';
+  if(/^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(v)) return v;
+  if(/^https?:\/\/[^\s"'<>]+$/i.test(v)) return v;
+  if(/^assets\/[\w.\-]+$/i.test(v)) return v;
+  return '';
+}
+const MQ_ITEMS = ['Genuine sealed units','Official warranty','0% APR instalments','Trade-in accepted','Servicing in-store','Open 7 days · 11 AM – 10 PM','Usman Abad, Faisalabad'];
+function buildMarquee(){
+  const box = document.getElementById('mq'); if(!box) return;
+  const row = MQ_ITEMS.map((d, k) => '<span><span data-edit="copy.mq' + (k+1) + '">' + esc(COPY['copy.mq' + (k+1)] || d) + '</span> <i>◆</i></span>').join('');
+  box.innerHTML = row + row;
+}
 
 /* ------------------------------------------------------------------ *
  *  ADMIN STORAGE (products + inline copy edits)
@@ -36,9 +51,12 @@ function saveAdminData(){
   catch(e){ toast('Could not save — browser storage is full. Try a smaller image.'); return false; }
 }
 function setCopyEl(el, val){ el.innerHTML = esc(val).replace(/\n/g,'<br>'); }
+const storeSrc = () => safeImgUrl(COPY['img.store']) || A.storePhoto || '';
 function applyCopy(){
+  buildMarquee();
   $$('[data-edit^="copy."]').forEach(el => { const k = el.dataset.edit; if(COPY[k] !== undefined) setCopyEl(el, COPY[k]); });
-  const si = $('#storeImg'); if(si) si.src = COPY['img.store'] || A.storePhoto || '';
+  const si = $('#storeImg'); if(si) si.src = storeSrc();
+  const av = $('#avatar'); if(av) av.src = storeSrc();
 }
 
 /* ------------------------------------------------------------------ *
@@ -67,10 +85,26 @@ function applyTheme(t, instant){
   if(instant){ root.classList.add('notr'); }
   KEYS.forEach(k => root.style.setProperty('--'+k, t[k]));
   const meta = document.querySelector('meta[name=theme-color]');
-  if(meta) meta.content = t.bgA;
+  if(meta) meta.content = darkSite() ? '#0A0C13' : t.bgA;
   try{ const c = new THREE.Color(t.tip); if(!themeCol) themeCol = c.clone(); else themeCol.copy(c); }catch(e){}
   if(instant){ requestAnimationFrame(() => root.classList.remove('notr')); }
 }
+/* site theme: light (ember) / dark */
+const SITE_THEME_KEY = 'jrTheme';
+function darkSite(){ return document.documentElement.getAttribute('data-theme') === 'dark'; }
+function applySiteTheme(mode, save){
+  const dark = mode === 'dark';
+  if(dark) document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+  const btn = $('#themeBtn');
+  if(btn){ btn.setAttribute('aria-pressed', dark ? 'true' : 'false'); btn.title = dark ? 'Light theme' : 'Dark theme'; btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme'); }
+  const mt = $('#mobTheme');
+  if(mt) mt.innerHTML = (dark ? 'Light mode' : 'Dark mode') + ' <i>' + (dark ? 'ON' : 'OFF') + '</i>';
+  const meta = document.querySelector('meta[name=theme-color]');
+  if(meta){ const lp = L[idx]; meta.content = dark ? '#0A0C13' : (lp ? themeFor(lp.key).bgA : '#0B0D14'); }
+  if(save){ try{ localStorage.setItem(SITE_THEME_KEY, dark ? 'dark' : 'light'); }catch(e){} }
+}
+function toggleSiteTheme(){ applySiteTheme(darkSite() ? 'light' : 'dark', true); }
+$('#themeBtn').addEventListener('click', toggleSiteTheme);
 
 /* ------------------------------------------------------------------ *
  *  DATA HELPERS
@@ -158,7 +192,7 @@ function scaleGiant(){
   if(!words.length || !refEm) return;
   const mob = isMobile();
   const u = unit();
-  const wrapW = shoeWrap.getBoundingClientRect().width || 420 * u;
+  const wrapW = shoeWrap.getBoundingClientRect().width || 452 * u;
   giant.style.setProperty('--gk', 1);
   const base = parseFloat(getComputedStyle(giant).fontSize) || 1;
   const wordW = words.map(w => w.getBoundingClientRect().width);
@@ -212,7 +246,7 @@ function syncHeroProduct(){
     if(im.dataset.src){ if(im.dataset.src !== tp.url) im.dataset.src = tp.url; }
     else if(im.getAttribute('src') !== tp.url){ im.src = tp.url; }
   });
-  if(A.storePhoto) $('#avatar').src = A.storePhoto;
+  const av = $('#avatar'); if(av) av.src = storeSrc();
   requestAnimationFrame(() => { layoutRail(); scaleGiant(); });
 }
 function rebuildHero(){
@@ -276,7 +310,7 @@ function go(i, dir){
   $('#heroSpecs').dataset.edit = 'product.' + L[i].id + '.specs';
   document.title = L[i].series.replace(/^JR /,'') + ' — JR Laptop Store';
   thumbs.forEach((t, k) => t.classList.toggle('on', k === i));
-  if(A.storePhoto) $('#avatar').src = A.storePhoto;
+  const av = $('#avatar'); if(av) av.src = storeSrc();
   layoutRail();
   swapGiant(giantLabel(L[i]));
   shadow.animate([{opacity:1},{opacity:.35},{opacity:1}], {duration:1100, easing:'cubic-bezier(.45,0,.25,1)'});
@@ -610,9 +644,18 @@ function renderCards(){
   if(cardSort === 'high') list.sort((a, b) => b.lp.price - a.lp.price);
   if(cardSort === 'name') list.sort((a, b) => String(a.lp.series).localeCompare(String(b.lp.series)));
   cards.innerHTML = list.map(o => '<article class="card reveal in" data-i="' + o.i + '" data-id="' + o.lp.id + '">' + cardHTML(o.lp, o.i) + '</article>').join('');
+  const sig = list.map(o => o.lp.id).join(',');
+  if(sig !== lastCardSig && !RM && !editMode && cards.children.length){
+    Array.from(cards.children).forEach((c, k) => c.animate([
+      {opacity:0, transform:'translateY(24px) scale(.96)'},
+      {opacity:1, transform:'translateY(0) scale(1)'}
+    ], {duration:640, delay:Math.min(k*55, 560), easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}));
+  }
+  lastCardSig = sig;
   $('#countNum').textContent = list.length;
   $('#noResult').hidden = list.length > 0;
 }
+let lastCardSig = '';
 renderCards();
 cards.addEventListener('click', e => {
   const h = e.target.closest('[data-h]');
@@ -657,11 +700,6 @@ document.addEventListener('keydown', e => {
   if((e.metaKey || e.ctrlKey) && e.key === 'k'){ e.preventDefault(); si.focus(); }
   if(e.key === 'Enter' && document.activeElement === si){ e.preventDefault(); cardQuery = si.value.trim().toLowerCase(); renderCards(); sr.classList.remove('on'); $('#lineup').scrollIntoView({behavior:'smooth'}); }
 });
-$('#mq').innerHTML = (function(){
-  const items = ['Genuine sealed units','Official warranty','0% APR instalments','Trade-in accepted','Servicing in-store','Open 7 days · 11 AM – 10 PM','Usman Abad, Faisalabad'];
-  const row = items.map(t => '<span>' + t + ' <i>◆</i></span>').join('');
-  return row + row;
-})();
 
 /* ------------------------------------------------------------------ *
  *  REVEAL ON SCROLL + NAV + PROGRESS
@@ -692,9 +730,12 @@ $('#burger').addEventListener('click', () => {
     let s = '';
     MOB_LINKS.forEach(([id, t]) => s += '<a href="#' + id + '">' + t + '</a>');
     s += '<a href="tel:+923217685654">Call +92 321 7685654</a>';
+    s += '<button class="mtheme" id="mobTheme" type="button">Dark mode <i>OFF</i></button>';
     d.innerHTML = s; document.body.appendChild(d);
+    d.querySelector('#mobTheme').addEventListener('click', () => { toggleSiteTheme(); m.style.display = 'none'; nav.classList.remove('open'); });
     m = d;
   }
+  applySiteTheme(darkSite() ? 'dark' : 'light', false);
   m.style.display = open ? 'flex' : 'none';
 });
 document.addEventListener('click', e => {
@@ -785,7 +826,8 @@ function addToCart(i, n, show){
 function galViews(i){
   const lp = L[i];
   const v = [{img:lp.url, cls:''}];
-  if(A.storePhoto) v.push({img:A.storePhoto, cls:'photo'});
+  const sp = storeSrc();
+  if(sp) v.push({img:sp, cls:'photo', store:true});
   return v;
 }
 function renderGallery(i){ setGal(i, 0); }
@@ -796,8 +838,8 @@ function setGal(i, k){
   $('#pdpThumbs').innerHTML = views.map((vw, j) => '<button data-g="' + j + '" class="' + (j === galIdx ? 'on' : '') + '" type="button"><img src="' + esc(vw.img) + '" alt="View ' + (j + 1) + '" class="' + vw.cls + '"></button>').join('');
   const g = $('#galleryImg');
   g.src = v.img; g.className = v.cls;
-  g.dataset.editImg = 'product:' + L[i].id;
-  $('#galZoom').style.backgroundImage = 'url("' + v.img + '")';
+  g.dataset.editImg = v.store ? 'store' : ('product:' + L[i].id);
+  $('#galZoom').style.backgroundImage = 'url("' + String(v.img || '').replace(/["\\\r\n]/g, '') + '")';
   closeZoom();
 }
 function openZoom(){ if(window.innerWidth < 1000) return; zoomOn = true; $('#galZoom').classList.add('on'); $('#galMain').classList.add('zooming'); }
@@ -1044,7 +1086,62 @@ updateCart();
  *  SIGN IN + ADMIN: pencil button -> edit mode -> click anything
  * ================================================================== */
 const CREDS_KEY = 'jrAdminCreds';
-function getCreds(){ try{ return JSON.parse(localStorage.getItem(CREDS_KEY) || 'null') || {email:'admin', pass:'jradmin2026'}; }catch(e){ return {email:'admin', pass:'jradmin2026'}; } }
+/* Default login: username "admin". Only a salted SHA-256 hash is kept in the code — no plain password. */
+const DEFAULT_CREDS = {u:'admin', s:'9f3a7c1d5e2b8a40', h:'2b7078dbf332da3f60f9db43962d06917545fc4f6b53ddd8ea70532856a5b36b'};
+function sha256(ascii){
+  function rr(v, a){ return (v >>> a) | (v << (32 - a)); }
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const bytes = [];
+  for(let i = 0; i < ascii.length; i++){
+    const c = ascii.charCodeAt(i);
+    if(c < 128) bytes.push(c);
+    else if(c < 2048) bytes.push(192 | (c >> 6), 128 | (c & 63));
+    else bytes.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));
+  }
+  const l = bytes.length; bytes.push(0x80); while(bytes.length % 64 !== 56) bytes.push(0);
+  const hi = Math.floor(l / 0x20000000), lo = (l << 3) >>> 0;
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255, (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+  const W = new Array(64);
+  for(let i = 0; i < bytes.length; i += 64){
+    for(let j = 0; j < 16; j++) W[j] = (bytes[i+j*4] << 24) | (bytes[i+j*4+1] << 16) | (bytes[i+j*4+2] << 8) | bytes[i+j*4+3];
+    for(let j = 16; j < 64; j++){
+      const s0 = rr(W[j-15],7) ^ rr(W[j-15],18) ^ (W[j-15] >>> 3);
+      const s1 = rr(W[j-2],17) ^ rr(W[j-2],19) ^ (W[j-2] >>> 10);
+      W[j] = (W[j-16] + s0 + W[j-7] + s1) | 0;
+    }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for(let j = 0; j < 64; j++){
+      const S1 = rr(e,6) ^ rr(e,11) ^ rr(e,25), ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[j] + W[j]) | 0;
+      const S0 = rr(a,2) ^ rr(a,13) ^ rr(a,22), maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H = [H[0]+a|0, H[1]+b|0, H[2]+c|0, H[3]+d|0, H[4]+e|0, H[5]+f|0, H[6]+g|0, H[7]+h|0];
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8,'0')).join('');
+}
+function randSalt(){
+  let s = ''; const c = window.crypto || window.msCrypto;
+  if(c && c.getRandomValues){ const a = new Uint8Array(8); c.getRandomValues(a); a.forEach(x => { s += x.toString(16).padStart(2,'0'); }); }
+  else { for(let i = 0; i < 16; i++) s += Math.floor(Math.random()*16).toString(16); }
+  return s;
+}
+function hashPass(salt, pass){ return sha256(String(salt) + ':' + String(pass)); }
+function sameHash(a, b){ if(a.length !== b.length) return false; let d = 0; for(let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+function getCreds(){
+  let c = null;
+  try{ c = JSON.parse(localStorage.getItem(CREDS_KEY) || 'null'); }catch(e){ c = null; }
+  if(c && c.u && c.s && c.h) return c;
+  if(c && (c.email || c.pass)){
+    /* migrate an old plaintext login record to a salted hash */
+    const m = {u:String(c.email || 'admin'), s:randSalt()};
+    m.h = hashPass(m.s, String(c.pass || ''));
+    saveCreds(m); return m;
+  }
+  return Object.assign({}, DEFAULT_CREDS);
+}
 function saveCreds(c){ try{ localStorage.setItem(CREDS_KEY, JSON.stringify(c)); }catch(e){} }
 let popCtx = null, popUploaded = null, popReset = false, npUploaded = null;
 
@@ -1070,7 +1167,8 @@ $('#guestBtn').addEventListener('click', () => { closeLogin(); toast('Browsing a
 $('#loginForm').addEventListener('submit', e => {
   e.preventDefault();
   const u = $('#loginUser').value.trim(), p = $('#loginPass').value, cr = getCreds();
-  if((u === cr.email || u === cr.email.split('@')[0]) && p === cr.pass){
+  const okUser = (u === cr.u || u === cr.u.split('@')[0]);
+  if(okUser && sameHash(hashPass(cr.s, p), cr.h)){
     isAdmin = true; closeLogin(); setSignedInUI(true);
     $('#loginUser').value = ''; $('#loginPass').value = '';
     toast('Signed in as admin — tap the pencil button');
@@ -1222,7 +1320,7 @@ function openEditPop(el){
     setTimeout(() => { try{ inp.focus({preventScroll:true}); }catch(e){ inp.focus(); } if(inp.tagName !== 'TEXTAREA' && inp.select) inp.select(); }, 40);
   } else {
     const prev = $('#epPrev');
-    $('#epUrl').addEventListener('input', () => { const v = $('#epUrl').value.trim(); if(v && !popUploaded){ popReset = false; prev.src = v; } });
+    $('#epUrl').addEventListener('input', () => { const v = safeImgUrl($('#epUrl').value); if(v && !popUploaded){ popReset = false; prev.src = v; } });
     $('#epFile').addEventListener('change', e => {
       const file = e.target.files[0]; if(!file) return;
       if(!file.type.startsWith('image/')){ toast('Please choose an image file'); return; }
@@ -1232,7 +1330,7 @@ function openEditPop(el){
     });
     $('#epReset').addEventListener('click', () => {
       popUploaded = null; popReset = true; $('#epUrl').value = '';
-      prev.src = spec.store ? (A.storePhoto || '') : ((BASE[spec.lp.id] || spec.lp).url);
+      prev.src = spec.store ? storeSrc() : ((BASE[spec.lp.id] || spec.lp).url);
       toast('Will reset to original — press Save image');
     });
     $('#epSave').addEventListener('click', saveImagePop);
@@ -1248,6 +1346,7 @@ function saveTextPop(){
   if(spec.kind === 'copy'){
     COPY[spec.key] = raw;
     setCopyEl(spec.el, raw);
+    if(spec.key.indexOf('copy.mq') === 0) buildMarquee();
     saveAdminData();
     toast('Saved'); closeEditPop();
     return;
@@ -1266,11 +1365,14 @@ function saveTextPop(){
 function saveImagePop(){
   if(!popCtx || popCtx.kind !== 'image') return;
   const spec = popCtx;
-  const url = $('#epUrl') ? $('#epUrl').value.trim() : '';
+  const urlRaw = $('#epUrl') ? $('#epUrl').value.trim() : '';
+  const url = urlRaw ? safeImgUrl(urlRaw) : '';
+  if(urlRaw && !url){ toast('Enter a valid image URL (https://…) or upload a file'); return; }
   const src = popUploaded || url;
+  const av = $('#avatar');
   if(spec.store){
-    if(popReset){ delete COPY['img.store']; $('#storeImg').src = A.storePhoto || ''; }
-    else if(src){ COPY['img.store'] = src; $('#storeImg').src = src; }
+    if(popReset){ delete COPY['img.store']; $('#storeImg').src = storeSrc(); if(av) av.src = storeSrc(); }
+    else if(src){ COPY['img.store'] = src; $('#storeImg').src = src; if(av) av.src = src; }
     else { toast('Choose a file or paste an image URL'); return; }
     saveAdminData(); toast(popReset ? 'Store photo reset' : 'Store photo updated'); closeEditPop();
     return;
@@ -1355,7 +1457,9 @@ $('#npSave').addEventListener('click', () => {
   const chip = $('#npChip').value.trim() || 'JR X1 Pro';
   const ram = $('#npRam').value.trim() || '16GB';
   const storage = $('#npStorage').value.trim() || '512GB SSD';
-  const img = npUploaded || $('#npImgUrl').value.trim() || base.thumb || base.url || '';
+  const urlRaw = $('#npImgUrl').value.trim();
+  if(urlRaw && !npUploaded && !safeImgUrl(urlRaw)){ toast('Enter a valid image URL (https://…) or upload a file'); $('#npImgUrl').focus(); return; }
+  const img = npUploaded || safeImgUrl(urlRaw) || base.thumb || base.url || '';
   const keys = Object.keys(THEMES);
   const lp = {
     id: uid(), key: keys[L.length % keys.length], isNew:true,
@@ -1378,7 +1482,7 @@ $('#npSave').addEventListener('click', () => {
 });
 
 /* login details modal */
-function loadCreds(){ $('#crUser').value = getCreds().email; $('#crPass').value = ''; $('#crPass2').value = ''; }
+function loadCreds(){ $('#crUser').value = getCreds().u; $('#crPass').value = ''; $('#crPass2').value = ''; }
 $('#crSave').addEventListener('click', () => {
   const u = $('#crUser').value.trim(), np = $('#crPass').value, cp = $('#crPass2').value;
   if(!u){ toast('Username is required'); return; }
@@ -1386,7 +1490,7 @@ $('#crSave').addEventListener('click', () => {
     if(np !== cp){ toast('Passwords do not match'); return; }
     if(np.length < 6){ toast('Password must be at least 6 characters'); return; }
   }
-  const cr = getCreds(); cr.email = u; if(np) cr.pass = np;
+  const cr = getCreds(); cr.u = u; if(np){ cr.s = randSalt(); cr.h = hashPass(cr.s, np); }
   saveCreds(cr);
   $('#crPass').value = ''; $('#crPass2').value = '';
   toast('Login details saved'); closeModal($('#credsModal'));
@@ -1446,7 +1550,11 @@ function runPreloader(done){
 }
 
 function boot(){
+  let savedTheme = 'light';
+  try{ savedTheme = localStorage.getItem(SITE_THEME_KEY) || 'light'; }catch(e){ savedTheme = 'light'; }
+  applySiteTheme(savedTheme, false);
   applyCopy();
+  $$('.trustin > div').forEach((d, k) => d.classList.add('reveal', 'd' + (k + 1)));
   measureRef();
   const lp = L[idx];
   applyTheme(themeFor(lp.key), true);
