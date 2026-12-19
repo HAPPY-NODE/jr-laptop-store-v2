@@ -127,13 +127,7 @@
       <div class="count reveal d3"><span id="countNum">12</span> <span data-edit="copy.luCountTail">models in stock · Faisalabad</span></div>
     </div>
     <div class="shoptool">
-      <div class="chips" id="filterChips">
-        <button class="on" data-f="all" type="button">All laptops</button>
-        <button data-f="new" type="button">New arrivals</button>
-        <button data-f="under1500" type="button">Under Rs 1,500</button>
-        <button data-f="16" type="button">16-inch</button>
-        <button data-f="oled" type="button">OLED</button>
-      </div>
+      <div class="chips" id="filterChips"></div>
       <div class="sortbox"><label for="sortSel">Sort by</label><select id="sortSel"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></div>
     </div>
     <div class="grid" id="cards"></div>
@@ -336,6 +330,7 @@
 <div class="editbar" id="editBar" hidden>
   <span class="etxt"><i></i><span>Edit mode ON — click any text or image to change it</span></span>
   <button class="pri" id="ebAdd" type="button">+ Add product</button>
+  <button class="pri2" id="ebCat" type="button">+ Category</button>
   <button id="ebCreds" type="button">Login details</button>
   <button id="ebReset" type="button">Reset edits</button>
   <button class="done" id="ebDone" type="button">Done</button>
@@ -347,20 +342,41 @@
   <div class="mbox" role="dialog" aria-modal="true" aria-label="Add product">
     <button class="mx" data-close-modal type="button" aria-label="Close">×</button>
     <h3>Add new product</h3>
-    <p class="mlead">It appears in the collection, the hero carousel and search straight away.</p>
+    <p class="mlead" id="npLead">It appears in the collection, the hero carousel and search straight away.</p>
     <div class="mform">
-      <label class="full">Series / title *<input id="npSeries" type="text" placeholder="e.g. JR Nova 15"></label>
+      <label class="full">Title / series *<input id="npSeries" type="text" placeholder="e.g. JR Nova 15"></label>
       <label>Colourway name<input id="npName" type="text" placeholder="e.g. Midnight"></label>
       <label>Price (Rs) *<input id="npPrice" type="number" min="1" placeholder="1499"></label>
       <label>Processor / chip<input id="npChip" type="text" placeholder="JR X1 Pro"></label>
       <label>Display<input id="npDisplay" type="text" placeholder="15.6″ FHD · 144Hz"></label>
       <label>RAM<input id="npRam" type="text" placeholder="16GB"></label>
       <label>Storage<input id="npStorage" type="text" placeholder="512GB SSD"></label>
-      <label class="full">Tagline<input id="npTagline" type="text" placeholder="Fast. Clean. Ready."></label>
-      <label class="full">Image URL (optional)<input id="npImgUrl" type="url" placeholder="https://…"></label>
-      <label class="full">Or upload image<input id="npImgFile" type="file" accept="image/*"></label>
+      <label>Battery<input id="npBattery" type="text" placeholder="Up to 12 hours"></label>
+      <label>Weight<input id="npWeight" type="text" placeholder="1.5 kg"></label>
+      <label>Thickness<input id="npThickness" type="text" placeholder="15 mm"></label>
+      <label class="full">Ports<input id="npPorts" type="text" placeholder="USB-C · HDMI · audio"></label>
+      <label class="full">Tagline (short line)<input id="npTagline" type="text" placeholder="Fast. Clean. Ready."></label>
+      <label class="full">Description (product page) <span>first line becomes the heading; blank line = new paragraph</span><textarea id="npDesc" rows="5" placeholder="About the Nova 15&#10;&#10;Write anything you want buyers to read on the product page…"></textarea></label>
+      <div class="full mcats"><span>Categories (show this product under these filter buttons)</span><div class="mchips" id="npCats"></div></div>
+      <label class="full mcheck"><input id="npNew" type="checkbox"> Mark as "New arrival"</label>
+      <label class="full">Main image URL (optional)<input id="npImgUrl" type="url" placeholder="https://…"></label>
+      <label class="full">Or upload main image<input id="npImgFile" type="file" accept="image/*"></label>
+      <label class="full">More gallery images <span>(upload several at once — optional)</span><input id="npImgsFile" type="file" accept="image/*" multiple></label>
+      <label class="full">More image URLs <span>(one per line)</span><textarea id="npImgsUrl" rows="2" placeholder="https://…"></textarea></label>
+      <div class="full mnote" id="npMoreNote"></div>
     </div>
     <div class="mactions"><button type="button" data-close-modal>Cancel</button><button class="save" id="npSave" type="button">Add product</button></div>
+  </div>
+</div>
+
+<div class="modal" id="catModal" aria-hidden="true">
+  <div class="mbd" data-close-modal></div>
+  <div class="mbox" role="dialog" aria-modal="true" aria-label="Add category">
+    <button class="mx" data-close-modal type="button" aria-label="Close">×</button>
+    <h3>Add category</h3>
+    <p class="mlead">A category becomes a filter button above the laptops, like "Gaming" or "HP". Tick products into it from the product form (Edit full product) or when adding a new one.</p>
+    <div class="mform"><label class="full">Category name *<input id="ncName" type="text" placeholder="e.g. Gaming laptops" maxlength="40"></label></div>
+    <div class="mactions"><button type="button" data-close-modal>Cancel</button><button class="save" id="ncSave" type="button">Add category</button></div>
   </div>
 </div>
 

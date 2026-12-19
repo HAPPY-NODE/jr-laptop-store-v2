@@ -870,6 +870,23 @@ html[data-theme="dark"] .sr .d b{color:#F2F0EB}
 html[data-theme="dark"] .sr .d small,html[data-theme="dark"] .sr-empty{color:#8C93A6}
 html[data-theme="dark"] .sr .pr{color:#FF8A4C}
 
+/* product / category form extras */
+.mform textarea{display:block;width:100%;margin-top:5px;border:1.5px solid #ded6ce;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13.5px;color:#21150f;outline:0;background:#fff;resize:vertical;line-height:1.5}
+.mform textarea:focus{border-color:#c2461a;box-shadow:0 0 0 3px rgba(194,70,26,.1)}
+.mform label span{font-weight:600;color:#9a8c82}
+.mcats > span{display:block;font-size:11.5px;font-weight:800;color:#5b4b41;letter-spacing:.02em;margin-bottom:6px}
+.mchips{display:flex;flex-wrap:wrap;gap:8px}
+.mchips label{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #ded6ce;border-radius:99px;padding:7px 13px;font-size:12.5px;font-weight:700;color:#5b4b41;cursor:pointer;background:#fff;transition:.2s;user-select:none}
+.mchips label:hover{border-color:#c2461a}
+.mchips label.on{border-color:#c2461a;background:#fff3ec;color:#c2461a}
+.mchips input{width:auto!important;margin:0!important;padding:0!important;border:0!important;accent-color:#c2461a;box-shadow:none!important}
+.mform label.mcheck{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:#5b4b41;cursor:pointer}
+.mform label.mcheck input{width:auto;margin:0;padding:0;accent-color:#c2461a;border:0}
+.mnote{font-size:12px;font-weight:700;color:#2e8b57;min-height:0}
+.mnote:empty{display:none}
+.edit-on .chips button{outline:2px dashed rgba(236,90,46,.65);outline-offset:2px}
+.editbar button.pri2{background:rgba(246,163,92,.28);color:#FFD9A8}
+
 @media (max-width:1180px){
   .grid{grid-template-columns:repeat(3,1fr)}
   .trustin{grid-template-columns:repeat(3,1fr)}
@@ -1133,13 +1150,7 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
       <div class="count reveal d3"><span id="countNum">12</span> <span data-edit="copy.luCountTail">models in stock · Faisalabad</span></div>
     </div>
     <div class="shoptool">
-      <div class="chips" id="filterChips">
-        <button class="on" data-f="all" type="button">All laptops</button>
-        <button data-f="new" type="button">New arrivals</button>
-        <button data-f="under1500" type="button">Under Rs 1,500</button>
-        <button data-f="16" type="button">16-inch</button>
-        <button data-f="oled" type="button">OLED</button>
-      </div>
+      <div class="chips" id="filterChips"></div>
       <div class="sortbox"><label for="sortSel">Sort by</label><select id="sortSel"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></div>
     </div>
     <div class="grid" id="cards"></div>
@@ -1342,6 +1353,7 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
 <div class="editbar" id="editBar" hidden>
   <span class="etxt"><i></i><span>Edit mode ON — click any text or image to change it</span></span>
   <button class="pri" id="ebAdd" type="button">+ Add product</button>
+  <button class="pri2" id="ebCat" type="button">+ Category</button>
   <button id="ebCreds" type="button">Login details</button>
   <button id="ebReset" type="button">Reset edits</button>
   <button class="done" id="ebDone" type="button">Done</button>
@@ -1353,20 +1365,41 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
   <div class="mbox" role="dialog" aria-modal="true" aria-label="Add product">
     <button class="mx" data-close-modal type="button" aria-label="Close">×</button>
     <h3>Add new product</h3>
-    <p class="mlead">It appears in the collection, the hero carousel and search straight away.</p>
+    <p class="mlead" id="npLead">It appears in the collection, the hero carousel and search straight away.</p>
     <div class="mform">
-      <label class="full">Series / title *<input id="npSeries" type="text" placeholder="e.g. JR Nova 15"></label>
+      <label class="full">Title / series *<input id="npSeries" type="text" placeholder="e.g. JR Nova 15"></label>
       <label>Colourway name<input id="npName" type="text" placeholder="e.g. Midnight"></label>
       <label>Price (Rs) *<input id="npPrice" type="number" min="1" placeholder="1499"></label>
       <label>Processor / chip<input id="npChip" type="text" placeholder="JR X1 Pro"></label>
       <label>Display<input id="npDisplay" type="text" placeholder="15.6″ FHD · 144Hz"></label>
       <label>RAM<input id="npRam" type="text" placeholder="16GB"></label>
       <label>Storage<input id="npStorage" type="text" placeholder="512GB SSD"></label>
-      <label class="full">Tagline<input id="npTagline" type="text" placeholder="Fast. Clean. Ready."></label>
-      <label class="full">Image URL (optional)<input id="npImgUrl" type="url" placeholder="https://…"></label>
-      <label class="full">Or upload image<input id="npImgFile" type="file" accept="image/*"></label>
+      <label>Battery<input id="npBattery" type="text" placeholder="Up to 12 hours"></label>
+      <label>Weight<input id="npWeight" type="text" placeholder="1.5 kg"></label>
+      <label>Thickness<input id="npThickness" type="text" placeholder="15 mm"></label>
+      <label class="full">Ports<input id="npPorts" type="text" placeholder="USB-C · HDMI · audio"></label>
+      <label class="full">Tagline (short line)<input id="npTagline" type="text" placeholder="Fast. Clean. Ready."></label>
+      <label class="full">Description (product page) <span>first line becomes the heading; blank line = new paragraph</span><textarea id="npDesc" rows="5" placeholder="About the Nova 15&#10;&#10;Write anything you want buyers to read on the product page…"></textarea></label>
+      <div class="full mcats"><span>Categories (show this product under these filter buttons)</span><div class="mchips" id="npCats"></div></div>
+      <label class="full mcheck"><input id="npNew" type="checkbox"> Mark as "New arrival"</label>
+      <label class="full">Main image URL (optional)<input id="npImgUrl" type="url" placeholder="https://…"></label>
+      <label class="full">Or upload main image<input id="npImgFile" type="file" accept="image/*"></label>
+      <label class="full">More gallery images <span>(upload several at once — optional)</span><input id="npImgsFile" type="file" accept="image/*" multiple></label>
+      <label class="full">More image URLs <span>(one per line)</span><textarea id="npImgsUrl" rows="2" placeholder="https://…"></textarea></label>
+      <div class="full mnote" id="npMoreNote"></div>
     </div>
     <div class="mactions"><button type="button" data-close-modal>Cancel</button><button class="save" id="npSave" type="button">Add product</button></div>
+  </div>
+</div>
+
+<div class="modal" id="catModal" aria-hidden="true">
+  <div class="mbd" data-close-modal></div>
+  <div class="mbox" role="dialog" aria-modal="true" aria-label="Add category">
+    <button class="mx" data-close-modal type="button" aria-label="Close">×</button>
+    <h3>Add category</h3>
+    <p class="mlead">A category becomes a filter button above the laptops, like "Gaming" or "HP". Tick products into it from the product form (Edit full product) or when adding a new one.</p>
+    <div class="mform"><label class="full">Category name *<input id="ncName" type="text" placeholder="e.g. Gaming laptops" maxlength="40"></label></div>
+    <div class="mactions"><button type="button" data-close-modal>Cancel</button><button class="save" id="ncSave" type="button">Add category</button></div>
   </div>
 </div>
 
@@ -1423,6 +1456,14 @@ const LS = 'jrAdminData';
 const COPY = {};
 const BASE = {};
 A.laptops.forEach((lp, i) => { if(!lp.id) lp.id = 'p' + (i + 1); BASE[lp.id] = Object.assign({}, lp); });
+const DEFAULT_CATS = [
+  {id:'all', label:'All laptops', rule:'all'},
+  {id:'new', label:'New arrivals', rule:'new'},
+  {id:'under1500', label:'Under Rs 1,500', rule:'under1500'},
+  {id:'16', label:'16-inch', rule:'16'},
+  {id:'oled', label:'OLED', rule:'oled'}
+];
+let CATS = DEFAULT_CATS.map(c => Object.assign({}, c));
 (function loadSaved(){
   let d = null;
   try{ d = JSON.parse(localStorage.getItem(LS) || 'null'); }catch(e){ d = null; }
@@ -1436,9 +1477,16 @@ A.laptops.forEach((lp, i) => { if(!lp.id) lp.id = 'p' + (i + 1); BASE[lp.id] = O
     L.forEach(lp => { delete lp.cardLine; });
   }
   if(d && d.copy && typeof d.copy === 'object') Object.assign(COPY, d.copy);
+  if(d && Array.isArray(d.cats) && d.cats.length){
+    const list = d.cats.filter(c => c && typeof c.id === 'string' && typeof c.label === 'string' && c.label.trim()).map(c => ({id:c.id, label:c.label, rule:c.rule || (DEFAULT_CATS.find(x => x.id === c.id) || {}).rule || ''}));
+    if(list.length){
+      if(!list.some(c => c.id === 'all')) list.unshift({id:'all', label:'All laptops', rule:'all'});
+      CATS = list;
+    }
+  }
 })();
 function saveAdminData(){
-  try{ localStorage.setItem(LS, JSON.stringify({v:2, products:L, copy:COPY})); return true; }
+  try{ localStorage.setItem(LS, JSON.stringify({v:2, products:L, copy:COPY, cats:CATS})); return true; }
   catch(e){ toast('Could not save — browser storage is full. Try a smaller image.'); return false; }
 }
 function setCopyEl(el, val){ el.innerHTML = esc(val).replace(/\n/g,'<br>'); }
@@ -2021,11 +2069,21 @@ function cardHTML(lp, i){
       '<div class="pr"><span class="now" data-edit="product.' + lp.id + '.price">' + money(lp.price) + '</span><del>' + money(was) + '</del><small>' + off + '% off</small></div>' +
     '</div>';
 }
+const chipBox = $('#filterChips');
+function renderChips(){
+  if(!CATS.some(c => c.id === cardFilter)) cardFilter = 'all';
+  chipBox.innerHTML = CATS.map(c => '<button type="button" data-f="' + esc(c.id) + '" data-edit-cat="' + esc(c.id) + '" class="' + (c.id === cardFilter ? 'on' : '') + '">' + esc(c.label) + '</button>').join('');
+}
 function matches(lp){
-  if(cardFilter === 'new' && !lp.isNew) return false;
-  if(cardFilter === 'under1500' && lp.price >= 1500) return false;
-  if(cardFilter === '16' && !/16/.test(lp.series)) return false;
-  if(cardFilter === 'oled' && !/OLED/.test(lp.display)) return false;
+  if(cardFilter !== 'all'){
+    const cat = CATS.find(c => c.id === cardFilter);
+    const rule = cat ? cat.rule : '';
+    if(rule === 'new' && !lp.isNew) return false;
+    else if(rule === 'under1500' && lp.price >= 1500) return false;
+    else if(rule === '16' && !/16/.test(lp.series)) return false;
+    else if(rule === 'oled' && !/OLED/.test(lp.display)) return false;
+    else if(cat && (rule === '' || rule === 'custom') && !(lp.cats || []).includes(cat.id)) return false;
+  }
   if(cardQuery){ const h = (lp.series + ' ' + lp.name + ' ' + lp.chip + ' ' + lp.display + ' ' + lp.ram + ' ' + lp.storage + ' ' + lp.tagline + ' ' + lp.specs).toLowerCase(); if(!h.includes(cardQuery)) return false; }
   return true;
 }
@@ -2047,6 +2105,7 @@ function renderCards(){
   $('#noResult').hidden = list.length > 0;
 }
 let lastCardSig = '';
+renderChips();
 renderCards();
 cards.addEventListener('click', e => {
   const h = e.target.closest('[data-h]');
@@ -2057,14 +2116,14 @@ cards.addEventListener('click', e => {
   if(q){ e.stopPropagation(); addToCart(+q.dataset.q, 1); q.textContent = '✓ Added'; setTimeout(() => { q.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="15" height="15"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12h11.8l2.1-8H6"/></svg> Quick add'; }, 1300); return; }
   const c = e.target.closest('.card'); if(c) openPDP(+c.dataset.i);
 });
-$('#filterChips').addEventListener('click', e => {
+chipBox.addEventListener('click', e => {
   const b = e.target.closest('[data-f]'); if(!b) return;
   cardFilter = b.dataset.f;
-  $$('#filterChips button').forEach(x => x.classList.toggle('on', x === b));
+  renderChips();
   renderCards();
 });
 $('#sortSel').addEventListener('change', e => { cardSort = e.target.value; renderCards(); });
-$('#clearFilter').addEventListener('click', () => { cardFilter = 'all'; cardQuery = ''; $('#shopSearch').value = ''; $$('#filterChips button').forEach((x, k) => x.classList.toggle('on', k === 0)); renderCards(); });
+$('#clearFilter').addEventListener('click', () => { cardFilter = 'all'; cardQuery = ''; $('#shopSearch').value = ''; renderChips(); renderCards(); });
 function updateWishN(){ $('#wishN').textContent = wish.size; }
 $('#navWish').addEventListener('click', () => {
   if(!wish.size){ toast('Your wishlist is empty'); return; }
@@ -2217,6 +2276,7 @@ function addToCart(i, n, show){
 function galViews(i){
   const lp = L[i];
   const v = [{img:lp.url, cls:''}];
+  (lp.imgs || []).forEach(u => { const s2 = safeImgUrl(u); if(s2) v.push({img:s2, cls:''}); });
   const sp = storeSrc();
   if(sp) v.push({img:sp, cls:'photo', store:true});
   return v;
@@ -2246,6 +2306,31 @@ function moveZoom(e){
   z.style.backgroundPosition = (x/r.width*100) + '% ' + (y/r.height*100) + '%';
 }
 
+/* --- long description (custom or auto) + editable warranty lines --- */
+const CP_WARRANTY = '🛡 STRICT WARRANTY POLICY: 7 days replacement / check warranty. No warranty of physical damage, liquid damage or power surge.';
+const CP_STOCK = '✅ 100% tested brand new box-packed stock, presented by JR Laptop Store, Faisalabad.';
+function autoLongText(lp){
+  const model = lp.series.replace(/^JR /,'');
+  return [
+    'About the ' + model,
+    lp.tagline + ' Built for people who want a fast, light and reliable machine without paying for a logo.',
+    'The ' + model + ' comes sealed with official paperwork and is checked on the bench before handover. Every unit is backed by our 7-day replacement / check warranty and local after-sales support in Usman Abad.',
+    'Display: ' + lp.display + ' · Processor: ' + lp.chip + ' · ' + lp.cpu + ' · Graphics: ' + lp.gpu + ' · Memory: ' + lp.ram + ' RAM · ' + lp.storage + ' · Battery: ' + lp.battery + ' · Weight: ' + lp.weight + ' · Ports: ' + lp.ports,
+    'Trade-in: Bring your old laptop — we value it on the spot and adjust the price. 0% APR instalments available on major bank cards.'
+  ].join('\n\n');
+}
+function longDescHTML(lp){
+  const model = lp.series.replace(/^JR /,'');
+  if(lp.desc){
+    const paras = String(lp.desc).replace(/\r/g, '').split(/\n+/).map(x => x.trim()).filter(Boolean);
+    if(paras.length) return paras.map((p, k) => (k === 0 && paras.length > 1) ? '<h3>' + esc(p) + '</h3>' : '<p>' + esc(p) + '</p>').join('');
+  }
+  return '<h3>About the ' + esc(model) + '</h3><p>' + esc(lp.tagline) + ' Built for people who want a fast, light and reliable machine without paying for a logo.</p>' +
+    '<p>The ' + esc(model) + ' comes sealed with official paperwork and is checked on the bench before handover. Every unit is backed by our <b>7-day replacement / check warranty</b> and local after-sales support in Usman Abad.</p>' +
+    '<ul><li><b>Display:</b> ' + esc(lp.display) + '</li><li><b>Processor:</b> ' + esc(lp.chip) + ' · ' + esc(lp.cpu) + '</li><li><b>Graphics:</b> ' + esc(lp.gpu) + '</li><li><b>Memory:</b> ' + esc(lp.ram) + ' RAM · ' + esc(lp.storage) + '</li><li><b>Battery:</b> ' + esc(lp.battery) + ' · <b>Weight:</b> ' + esc(lp.weight) + '</li><li><b>Ports:</b> ' + esc(lp.ports) + '</li></ul>' +
+    '<div class="note"><b>Trade-in:</b> Bring your old laptop — we value it on the spot and adjust the price. 0% APR instalments available on major bank cards.</div>';
+}
+
 /* --- populate PDP --- */
 function renderPDP(i){
   const lp = L[i]; if(!lp) return;
@@ -2267,13 +2352,11 @@ function renderPDP(i){
   $('#pdpCopy').innerHTML =
     '<p><b data-edit="product.' + lp.id + '.tagline">' + esc(lp.tagline) + '</b> — the ' + esc(model) + ' in <span class="hl" data-edit="product.' + lp.id + '.name">' + esc(lp.name) + '</span> pairs a ' + esc(lp.display.split(' · ')[0]) + ' panel with ' + esc(lp.chip) + ' and ' + esc(lp.ram) + ' / ' + esc(lp.storage) + '.</p>' +
     '<p>⚡ ' + esc(lp.display.split(' · ').slice(1).join(' · ')) + ' · ' + esc(lp.cpu) + ' · ' + esc(lp.gpu) + ' · Wi-Fi 6 · Bluetooth 5.3</p>' +
-    '<p>🛡 <b>STRICT WARRANTY POLICY:</b> 7 days replacement / check warranty. No warranty of physical damage, liquid damage or power surge.</p>' +
-    '<p>✅ 100% tested brand new box-packed stock, presented by JR Laptop Store, Faisalabad.</p>';
-  $('#pdpLongDesc').innerHTML =
-    '<h3>About the ' + esc(model) + '</h3><p>' + esc(lp.tagline) + ' Built for people who want a fast, light and reliable machine without paying for a logo.</p>' +
-    '<p>The ' + esc(model) + ' comes sealed with official paperwork and is checked on the bench before handover. Every unit is backed by our <b>7-day replacement / check warranty</b> and local after-sales support in Usman Abad.</p>' +
-    '<ul><li><b>Display:</b> ' + esc(lp.display) + '</li><li><b>Processor:</b> ' + esc(lp.chip) + ' · ' + esc(lp.cpu) + '</li><li><b>Graphics:</b> ' + esc(lp.gpu) + '</li><li><b>Memory:</b> ' + esc(lp.ram) + ' RAM · ' + esc(lp.storage) + '</li><li><b>Battery:</b> ' + esc(lp.battery) + ' · <b>Weight:</b> ' + esc(lp.weight) + '</li><li><b>Ports:</b> ' + esc(lp.ports) + '</li></ul>' +
-    '<div class="note"><b>Trade-in:</b> Bring your old laptop — we value it on the spot and adjust the price. 0% APR instalments available on major bank cards.</div>';
+    '<p data-edit="copy.pdpWarranty">' + esc(COPY['copy.pdpWarranty'] || CP_WARRANTY) + '</p>' +
+    '<p data-edit="copy.pdpStock">' + esc(COPY['copy.pdpStock'] || CP_STOCK) + '</p>';
+  const ld = $('#pdpLongDesc');
+  ld.innerHTML = longDescHTML(lp);
+  ld.dataset.edit = 'product.' + lp.id + '.desc';
   $('#pdpSpecGrid').innerHTML = [
     ['Processor', null, lp.chip + ' · ' + lp.cpu],
     ['Graphics', 'gpu', lp.gpu], ['Memory', 'ram', lp.ram], ['Storage', 'storage', lp.storage],
@@ -2588,12 +2671,20 @@ function setEditMode(on){
 }
 $('#editFab').addEventListener('click', () => setEditMode(!editMode));
 $('#ebDone').addEventListener('click', () => { setEditMode(false); toast('Edit mode off'); });
-$('#ebAdd').addEventListener('click', () => {
-  closeEditPop(); npUploaded = null;
-  ['npSeries','npName','npPrice','npChip','npDisplay','npRam','npStorage','npTagline','npImgUrl'].forEach(id => $('#' + id).value = '');
-  $('#npImgFile').value = '';
-  openModal($('#productModal'));
-  setTimeout(() => $('#npSeries').focus(), 60);
+$('#ebAdd').addEventListener('click', () => { closeEditPop(); openProductModal(null); });
+$('#ebCat').addEventListener('click', () => {
+  closeEditPop(); $('#ncName').value = '';
+  openModal($('#catModal'));
+  setTimeout(() => $('#ncName').focus(), 60);
+});
+$('#ncSave').addEventListener('click', () => {
+  const name = $('#ncName').value.trim();
+  if(!name){ toast('Enter a category name'); $('#ncName').focus(); return; }
+  if(CATS.some(c => c.label.toLowerCase() === name.toLowerCase())){ toast('That category already exists'); return; }
+  CATS.push({id:'c' + Date.now().toString(36) + Math.floor(Math.random()*1e4).toString(36), label:name, rule:''});
+  saveAdminData(); renderChips(); renderCards();
+  closeModal($('#catModal'));
+  toast('Category added — tick products into it from the product form');
 });
 $('#ebCreds').addEventListener('click', () => { closeEditPop(); loadCreds(); openModal($('#credsModal')); });
 $('#ebReset').addEventListener('click', () => {
@@ -2608,6 +2699,7 @@ const FIELDS = {
   series:{label:'Title', get:lp => lp.series, set:(lp, v) => { lp.series = v; }},
   name:{label:'Colourway / name', get:lp => lp.name, set:(lp, v) => { lp.name = v; }},
   tagline:{label:'Tagline', get:lp => lp.tagline, set:(lp, v) => { lp.tagline = v; }, multi:true},
+  desc:{label:'Description (product page)', get:lp => lp.desc || autoLongText(lp), set:(lp, v) => { lp.desc = v; }, multi:true, long:true},
   specs:{label:'Specs line', get:lp => lp.specs, set:(lp, v) => { lp.specs = v; }},
   cardLine:{label:'Card spec line', get:lp => cardLine(lp), set:(lp, v) => { lp.cardLine = v; }},
   price:{label:'Price (Rs)', get:lp => lp.price, set:(lp, v) => { lp.price = v; }, num:true},
@@ -2623,6 +2715,7 @@ const FIELDS = {
   ports:{label:'Ports', get:lp => lp.ports, set:(lp, v) => { lp.ports = v; }, long:true}
 };
 function resolveEdit(el){
+  if(el.dataset.editCat) return {kind:'cat', id:el.dataset.editCat, el};
   const imgKey = el.dataset.editImg;
   if(imgKey){
     if(imgKey === 'store') return {kind:'image', store:true, el};
@@ -2676,7 +2769,14 @@ function openEditPop(el){
   popCtx = spec; popUploaded = null; popReset = false;
   const pop = $('#editPop');
   let html = '<h4><span></span><button class="px" type="button" data-popx aria-label="Close">×</button></h4>';
-  if(spec.kind === 'copy' || spec.kind === 'field'){
+  if(spec.kind === 'cat'){
+    const cat = CATS.find(c => c.id === spec.id);
+    if(!cat){ closeEditPop(); return; }
+    html += '<div class="psub">Filter button above the laptops</div>' +
+      '<input id="epInput" type="text" autocomplete="off" maxlength="40">' +
+      '<div class="pacts"><button type="button" data-popx>Cancel</button><button class="save" type="button" id="epSave">Save</button></div>' +
+      (cat.id !== 'all' ? '<button class="del" type="button" id="epCatDel">Delete this category</button>' : '');
+  } else if(spec.kind === 'copy' || spec.kind === 'field'){
     const f = spec.kind === 'field' ? FIELDS[spec.f] : null;
     const val = spec.kind === 'copy' ? el.innerText.replace(/\u00a0/g, ' ').trim() : String(f.get(spec.lp));
     const multi = spec.kind === 'copy' ? (val.length > 70 || val.indexOf('\n') >= 0) : !!(f.multi || f.long || val.length > 70);
@@ -2684,6 +2784,8 @@ function openEditPop(el){
     if(multi) html += '<textarea id="epInput" rows="3"></textarea>';
     else html += '<input id="epInput" type="' + (f && f.num ? 'number' : 'text') + '"' + (f && f.num ? ' min="1"' : '') + ' autocomplete="off">';
     html += '<div class="pacts"><button type="button" data-popx>Cancel</button><button class="save" type="button" id="epSave">Save</button></div>';
+    if(spec.kind === 'field') html += '<button class="reset" type="button" id="epOpen">Open product page</button>';
+    if(spec.kind === 'field') html += '<button class="reset" type="button" id="epFull">Edit full product — description, gallery, categories…</button>';
     if(spec.kind === 'field') html += '<button class="del" type="button" id="epDel">Delete this product</button>';
   } else {
     const cur = spec.store ? ($('#storeImg').getAttribute('src') || '') : spec.lp.url;
@@ -2697,16 +2799,20 @@ function openEditPop(el){
       '<div class="pacts"><button type="button" data-popx>Cancel</button><button class="save" type="button" id="epSave">Save image</button></div>';
   }
   pop.innerHTML = html;
-  pop.querySelector('h4 span').textContent = spec.kind === 'copy' ? 'Edit text' : (spec.kind === 'field' ? FIELDS[spec.f].label : 'Change image');
+  pop.querySelector('h4 span').textContent = spec.kind === 'cat' ? 'Edit category' : (spec.kind === 'copy' ? 'Edit text' : (spec.kind === 'field' ? FIELDS[spec.f].label : 'Change image'));
   pop.querySelectorAll('[data-popx]').forEach(b => b.addEventListener('click', closeEditPop));
   pop.classList.add('open'); pop.setAttribute('aria-hidden', 'false');
 
   if(spec.kind !== 'image'){
     const inp = $('#epInput');
-    if(spec.kind === 'copy') inp.value = el.innerText.replace(/\u00a0/g, ' ').trim();
+    if(spec.kind === 'cat') inp.value = (CATS.find(c => c.id === spec.id) || {}).label || '';
+    else if(spec.kind === 'copy') inp.value = el.innerText.replace(/\u00a0/g, ' ').trim();
     else inp.value = String(FIELDS[spec.f].get(spec.lp));
     $('#epSave').addEventListener('click', saveTextPop);
     inp.addEventListener('keydown', e => { if(e.key === 'Enter' && (inp.tagName !== 'TEXTAREA' || e.ctrlKey || e.metaKey)){ e.preventDefault(); saveTextPop(); } });
+    if($('#epOpen')) $('#epOpen').addEventListener('click', () => { const pi = L.indexOf(spec.lp); closeEditPop(); setEditMode(false); if(pi >= 0) openPDP(pi); toast('Product page opened — tap the pencil to edit this page'); });
+    if($('#epFull')) $('#epFull').addEventListener('click', () => { const lp = spec.lp; closeEditPop(); openProductModal(lp); });
+    if($('#epCatDel')) $('#epCatDel').addEventListener('click', deleteCategoryPop);
     if($('#epDel')) $('#epDel').addEventListener('click', deleteProductPop);
     setTimeout(() => { try{ inp.focus({preventScroll:true}); }catch(e){ inp.focus(); } if(inp.tagName !== 'TEXTAREA' && inp.select) inp.select(); }, 40);
   } else {
@@ -2729,15 +2835,24 @@ function openEditPop(el){
   requestAnimationFrame(() => positionPop(el));
 }
 function saveTextPop(){
-  if(!popCtx || (popCtx.kind !== 'copy' && popCtx.kind !== 'field')) return;
+  if(!popCtx || (popCtx.kind !== 'copy' && popCtx.kind !== 'field' && popCtx.kind !== 'cat')) return;
   const inp = $('#epInput'); if(!inp) return;
   const raw = inp.value.replace(/\r/g, '').trim();
   if(!raw){ toast('This field cannot be empty'); inp.focus(); return; }
   const spec = popCtx;
+  if(spec.kind === 'cat'){
+    const cat = CATS.find(c => c.id === spec.id);
+    if(!cat){ closeEditPop(); return; }
+    cat.label = raw;
+    saveAdminData(); renderChips(); renderCards();
+    toast('Category saved'); closeEditPop();
+    return;
+  }
   if(spec.kind === 'copy'){
     COPY[spec.key] = raw;
     setCopyEl(spec.el, raw);
     if(spec.key.indexOf('copy.mq') === 0) buildMarquee();
+    if((spec.key === 'copy.pdpWarranty' || spec.key === 'copy.pdpStock') && pdp.classList.contains('open') && pdpIdx >= 0) renderPDP(pdpIdx);
     saveAdminData();
     toast('Saved'); closeEditPop();
     return;
@@ -2782,7 +2897,19 @@ function saveImagePop(){
   refreshProduct(lp);
   closeEditPop();
 }
+function deleteCategoryPop(){
+  if(!popCtx || popCtx.kind !== 'cat') return;
+  const cat = CATS.find(c => c.id === popCtx.id);
+  if(!cat || cat.id === 'all') return;
+  if(!confirm('Delete the "' + cat.label + '" category? Products stay, only this filter button is removed.')) return;
+  CATS = CATS.filter(c => c.id !== cat.id);
+  L.forEach(lp => { if(Array.isArray(lp.cats)) lp.cats = lp.cats.filter(id => id !== cat.id); });
+  if(cardFilter === cat.id) cardFilter = 'all';
+  saveAdminData(); renderChips(); renderCards(); closeEditPop();
+  toast('Category deleted');
+}
 function refreshProduct(lp){
+  renderChips();
   renderCards();
   syncHeroProduct();
   if(pdp.classList.contains('open')){
@@ -2820,7 +2947,7 @@ document.addEventListener('click', e => {
   const t = e.target;
   if(!(t instanceof Element)) return;
   if(t.closest('#editBar, #editFab, .editpop, .modal, #loginModal, #toast, #pdp .tabbar, #pdpThumbs')) return;
-  const ed = t.closest('[data-edit], [data-edit-img]');
+  const ed = t.closest('[data-edit], [data-edit-img], [data-edit-cat]');
   if(ed){ e.preventDefault(); e.stopPropagation(); openEditPop(ed); return; }
   if(t.closest('a[href], .card, .rcard, .thumb, .sel .arrow, .quick, .heart, .addcart, .buynow, .pdpback, .pdpclose, .pdpicon, #heroDetails')){ e.preventDefault(); e.stopPropagation(); }
 }, true);
@@ -2831,45 +2958,113 @@ addEventListener('scroll', e => {
   closeEditPop();
 }, true);
 
-/* add product modal */
+/* add / edit product modal */
+const NP_FIELDS = ['npSeries','npName','npPrice','npChip','npDisplay','npRam','npStorage','npBattery','npWeight','npThickness','npPorts','npTagline','npDesc','npImgUrl','npImgsUrl'];
+let npEditId = null, npMore = [];
+function npMoreNote(){
+  const n = $('#npMoreNote'); if(!n) return;
+  n.textContent = npMore.length ? (npMore.length + ' extra gallery image' + (npMore.length > 1 ? 's' : '') + ' ready') : '';
+}
+function renderNpCats(sel){
+  const box = $('#npCats');
+  const list = CATS.filter(c => c.id !== 'all');
+  box.innerHTML = list.length ? list.map(c => '<label data-cat="' + esc(c.id) + '"><input type="checkbox" value="' + esc(c.id) + '"' + (sel.includes(c.id) ? ' checked' : '') + '>' + esc(c.label) + '</label>').join('') : '<small style="color:#8a7d74">No categories yet — add one with "+ Category".</small>';
+  box.querySelectorAll('label').forEach(l => { const inp = l.querySelector('input'); if(inp) l.classList.toggle('on', inp.checked); });
+  box.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => inp.parentElement.classList.toggle('on', inp.checked)));
+}
+function openProductModal(lp){
+  closeEditPop();
+  npEditId = lp ? lp.id : null; npUploaded = null; npMore = lp ? (lp.imgs || []).slice() : [];
+  NP_FIELDS.forEach(id => { const el = $('#' + id); if(el) el.value = ''; });
+  $('#npImgFile').value = ''; $('#npImgsFile').value = '';
+  const edit = !!lp;
+  const base = lp || L[0] || {};
+  const set = (id, v) => { const el = $('#' + id); if(el) el.value = v == null ? '' : v; };
+  set('npSeries', String(base.series || '').replace(/^JR\s*/i, ''));
+  set('npName', base.name || ''); set('npPrice', base.price || '');
+  set('npChip', base.chip || ''); set('npDisplay', base.display || '');
+  set('npRam', base.ram || ''); set('npStorage', base.storage || '');
+  set('npBattery', base.battery || ''); set('npWeight', base.weight || '');
+  set('npThickness', base.thickness || ''); set('npPorts', base.ports || '');
+  set('npTagline', base.tagline || ''); set('npDesc', lp ? (lp.desc || '') : '');
+  if(edit && base.url && String(base.url).indexOf('data:') === 0) npUploaded = base.url;
+  else if(edit && base.url) set('npImgUrl', base.url);
+  const urlImgs = npMore.filter(u => String(u).indexOf('data:') !== 0);
+  npMore = npMore.filter(u => String(u).indexOf('data:') === 0);
+  set('npImgsUrl', urlImgs.join('\n'));
+  $('#npNew').checked = edit ? !!lp.isNew : true;
+  renderNpCats(edit ? (base.cats || []) : []);
+  $('#productModal h3').textContent = edit ? 'Edit product' : 'Add new product';
+  $('#npLead').textContent = edit ? 'Change any detail. The collection, hero carousel, product page and search update straight away.' : 'It appears in the collection, the hero carousel and search straight away. Tick categories to show it under those filter buttons.';
+  $('#npSave').textContent = edit ? 'Save changes' : 'Add product';
+  npMoreNote();
+  openModal($('#productModal'));
+  setTimeout(() => $('#npSeries').focus(), 60);
+}
 $('#npImgFile').addEventListener('change', e => {
   const file = e.target.files[0]; if(!file) return;
   if(!file.type.startsWith('image/')){ toast('Please choose an image file'); return; }
   if(file.size > 12*1024*1024){ toast('Image too large (max 12 MB)'); return; }
   toast('Processing image…');
-  compressImage(file, src => { npUploaded = src; toast('Image ready — press Add product'); }, () => toast('Could not read that image'));
+  compressImage(file, src => { npUploaded = src; toast('Main image ready — press ' + (npEditId ? 'Save changes' : 'Add product')); }, () => toast('Could not read that image'));
+});
+$('#npImgsFile').addEventListener('change', e => {
+  const files = Array.from(e.target.files || []); e.target.value = '';
+  const good = files.filter(f => f.type.startsWith('image/') && f.size > 0 && f.size <= 12*1024*1024);
+  if(!good.length){ if(files.length) toast('Choose image files up to 12 MB'); return; }
+  let left = good.length, failed = 0;
+  toast('Processing ' + good.length + ' image' + (good.length > 1 ? 's' : '') + '…');
+  good.forEach(f => compressImage(f, src => { npMore.push(src); npMoreNote(); if(--left === 0) toast('Gallery images ready — press ' + (npEditId ? 'Save changes' : 'Add product')); },
+    () => { failed++; if(--left === 0) toast(failed + ' image' + (failed > 1 ? 's' : '') + ' could not be read'); }));
 });
 $('#npSave').addEventListener('click', () => {
   const series = $('#npSeries').value.trim(), price = parseInt($('#npPrice').value, 10);
   if(!series){ toast('Title is required'); $('#npSeries').focus(); return; }
   if(!price || price < 1){ toast('Enter a valid price'); $('#npPrice').focus(); return; }
-  const base = L[0] || {};
-  const display = $('#npDisplay').value.trim() || '15.6″ FHD · 144Hz';
-  const chip = $('#npChip').value.trim() || 'JR X1 Pro';
-  const ram = $('#npRam').value.trim() || '16GB';
-  const storage = $('#npStorage').value.trim() || '512GB SSD';
+  const editing = npEditId ? L.find(x => x.id === npEditId) : null;
+  const base = editing || L[0] || {};
+  const display = $('#npDisplay').value.trim() || base.display || '15.6″ FHD · 144Hz';
+  const chip = $('#npChip').value.trim() || base.chip || 'JR X1 Pro';
+  const ram = $('#npRam').value.trim() || base.ram || '16GB';
+  const storage = $('#npStorage').value.trim() || base.storage || '512GB SSD';
   const urlRaw = $('#npImgUrl').value.trim();
   if(urlRaw && !npUploaded && !safeImgUrl(urlRaw)){ toast('Enter a valid image URL (https://…) or upload a file'); $('#npImgUrl').focus(); return; }
-  const img = npUploaded || safeImgUrl(urlRaw) || base.thumb || base.url || '';
+  const moreRaw = $('#npImgsUrl').value.split(/\n+/).map(x => x.trim()).filter(Boolean);
+  const moreUrls = [];
+  for(const u of moreRaw){ const s2 = safeImgUrl(u); if(!s2){ toast('One of the gallery image URLs is not valid (use https://…)'); $('#npImgsUrl').focus(); return; } moreUrls.push(s2); }
+  const img = npUploaded || safeImgUrl(urlRaw) || (editing ? editing.url : (base.thumb || base.url || ''));
+  const catIds = Array.from($('#npCats').querySelectorAll('input:checked')).map(i => i.value);
+  const desc = $('#npDesc').value.replace(/\r/g, '').trim();
   const keys = Object.keys(THEMES);
-  const lp = {
-    id: uid(), key: keys[L.length % keys.length], isNew:true,
-    name: $('#npName').value.trim() || 'New',
-    price: price,
-    series: /^JR /i.test(series) ? ('JR ' + series.replace(/^JR\s*/i, '')) : ('JR ' + series),
-    chip, cpu:'8-core CPU', gpu:'Integrated graphics', ram, storage,
-    battery: base.battery || 'Up to 12 hours', weight: base.weight || '1.5 kg', thickness: base.thickness || '15 mm',
-    ports: base.ports || 'USB-C · HDMI · audio',
-    display, tagline: $('#npTagline').value.trim() || 'Built for everyday work.',
-    specs: display + ' · ' + chip + ' · ' + ram + ' · ' + storage,
-    url: img, thumb: img
-  };
-  L.push(lp);
+  const fullSeries = /^JR /i.test(series) ? ('JR ' + series.replace(/^JR\s*/i, '')) : ('JR ' + series);
+  const lp = editing || {id:uid(), key:keys[L.length % keys.length]};
+  lp.name = $('#npName').value.trim() || (editing ? editing.name : 'New');
+  lp.price = price;
+  lp.series = fullSeries;
+  lp.chip = chip; lp.display = display; lp.ram = ram; lp.storage = storage;
+  lp.cpu = editing ? (editing.cpu || '8-core CPU') : '8-core CPU';
+  lp.gpu = editing ? (editing.gpu || 'Integrated graphics') : 'Integrated graphics';
+  lp.battery = $('#npBattery').value.trim() || base.battery || 'Up to 12 hours';
+  lp.weight = $('#npWeight').value.trim() || base.weight || '1.5 kg';
+  lp.thickness = $('#npThickness').value.trim() || base.thickness || '15 mm';
+  lp.ports = $('#npPorts').value.trim() || base.ports || 'USB-C · HDMI · audio';
+  lp.tagline = $('#npTagline').value.trim() || (editing ? editing.tagline : 'Built for everyday work.');
+  lp.specs = display + ' · ' + chip + ' · ' + ram + ' · ' + storage;
+  lp.url = img; lp.thumb = img;
+  lp.imgs = npMore.concat(moreUrls);
+  lp.cats = catIds;
+  lp.isNew = $('#npNew').checked;
+  if(desc) lp.desc = desc; else delete lp.desc;
+  if(!editing) L.push(lp);
   saveAdminData();
   closeModal($('#productModal'));
-  rebuildHero();
-  renderCards();
-  toast('Product added — now in the collection');
+  if(editing){
+    refreshProduct(lp);
+    toast('Product updated');
+  } else {
+    rebuildHero(); renderChips(); renderCards();
+    toast('Product added — now in the collection');
+  }
 });
 
 /* login details modal */
