@@ -392,6 +392,30 @@ function layoutRail(){
 }
 
 /* The hero backdrop is now pure CSS (aurora, grid, sheen, dust) so there is no WebGL setup or per-frame script work. */
+/* Pause hero decoration when it is off screen or the tab is hidden, so the rest of the page stays light. */
+let heroVisible = true;
+if('IntersectionObserver' in window){
+  const hio = new IntersectionObserver(es => {
+    heroVisible = es[0].isIntersecting;
+    hero.classList.toggle('paused', !heroVisible || document.hidden);
+  }, {threshold:0.02});
+  hio.observe(hero);
+}
+document.addEventListener('visibilitychange', () => hero.classList.toggle('paused', !heroVisible || document.hidden));
+/* Soft spotlight follows the pointer on desktop. It only moves a cached layer with transform, throttled by rAF. */
+const spot = $('.fx-spot');
+if(spot && !RM && matchMedia('(hover:hover) and (pointer:fine)').matches){
+  let sx = 0, sy = 0, sraf = 0;
+  const moveSpot = () => { sraf = 0; spot.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0)'; };
+  hero.addEventListener('pointermove', e => {
+    if(!heroVisible || editMode) return;
+    const r = hero.getBoundingClientRect();
+    sx = Math.max(-r.width*0.42, Math.min(r.width*0.42, e.clientX - r.left - r.width/2));
+    sy = Math.max(-r.height*0.34, Math.min(r.height*0.34, e.clientY - r.top - r.height*0.43));
+    if(!sraf) sraf = requestAnimationFrame(moveSpot);
+  }, {passive:true});
+  hero.addEventListener('pointerleave', () => { sx = 0; sy = 0; if(!sraf) sraf = requestAnimationFrame(moveSpot); }, {passive:true});
+}
 
 /* ------------------------------------------------------------------ *
  *  INPUTS
@@ -530,16 +554,21 @@ const io = new IntersectionObserver(es => {
 function observeReveals(){ $$('.reveal').forEach(el => io.observe(el)); }
 
 const nav = $('#nav');
+const barEl = $('#bar');
+const navLinks = $$('#navlinks a');
 const sections = ['lineup','store','services','visit'].map(id => $('#' + id));
-function onScroll(){
+let scrollRaf = 0;
+function updateScrollUi(){
+  scrollRaf = 0;
   const y = scrollY;
   const max = Math.max(1, document.body.scrollHeight - innerHeight);
-  $('#bar').style.transform = 'scaleX(' + Math.min(1, y/max) + ')';
-  nav.classList.toggle('solid', y > innerHeight*0.6);
+  barEl.style.transform = 'scaleX(' + Math.min(1, y/max) + ')';
+  nav.classList.toggle('solid', y > Math.max(120, innerHeight*0.6));
   let cur = '';
   for(const s of sections){ if(s && s.getBoundingClientRect().top <= innerHeight*0.35) cur = s.id; }
-  $$('#navlinks a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+  navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
 }
+function onScroll(){ if(!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollUi); }
 addEventListener('scroll', onScroll, {passive:true});
 const MOB_LINKS = [['lineup','The lineup'],['store','Inside the store'],['services','What we do'],['visit','Visit us']];
 $('#burger').addEventListener('click', () => {
@@ -1543,7 +1572,8 @@ function boot(){
   observeReveals();
   onScroll();
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(() => { scaleGiant(); layoutRail(); }); }
-  addEventListener('resize', () => { scaleGiant(); layoutRail(); if(popCtx) closeEditPop(); });
+  let rsT = 0;
+  addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { scaleGiant(); layoutRail(); if(popCtx) closeEditPop(); }, 80); });
   /* deep link #product/N */
   if(location.hash.indexOf('#product/') === 0){
     const m = location.hash.match(/^#product\/(\d+)$/);
@@ -1568,6 +1598,7 @@ function runIntro(){
     {duration:460, delay:delay || 0, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'}); };
   up($('.acct'), 140);
   up($('.desc'), 240);
+  up($('.herocta'), 320);
   up($('.ship'), 280);
   document.querySelectorAll('.act').forEach((a, k) => up(a, 280 + k*35));
   up($('.hint'), 380);
