@@ -36,22 +36,22 @@ img{display:block;max-width:100%}
 html.pl,html.pl body{overflow:hidden}
 
 /* ---------- preloader / opening animation ---------- */
-.preloader{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#0B0D14;overflow:hidden;transition:transform 1.1s cubic-bezier(.76,0,.24,1),opacity .9s cubic-bezier(.4,0,.2,1);will-change:transform,opacity}
+.preloader{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#0B0D14;overflow:hidden;transition:transform .55s cubic-bezier(.76,0,.24,1),opacity .45s cubic-bezier(.4,0,.2,1);will-change:transform,opacity}
 .preloader.out{transform:scale(1.06);opacity:0}
 .pre-bg{position:absolute;inset:-20%;background:radial-gradient(46% 42% at 50% 46%,rgba(236,90,46,.42),transparent 70%),radial-gradient(34% 34% at 72% 76%,rgba(246,163,92,.25),transparent 70%),radial-gradient(30% 30% at 24% 20%,rgba(236,137,97,.22),transparent 70%);filter:blur(10px);animation:preBg 3s ease-in-out infinite alternate}
 @keyframes preBg{from{transform:scale(1) rotate(0)}to{transform:scale(1.12) rotate(3deg)}}
-.pre-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;padding:0 24px;transition:transform .7s cubic-bezier(.76,0,.24,1),opacity .5s}
+.pre-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;padding:0 24px;transition:transform .45s cubic-bezier(.76,0,.24,1),opacity .35s}
 .preloader.out .pre-in{transform:translateY(-26px);opacity:0}
-.pre-mark{width:66px;height:66px;border-radius:19px;background:linear-gradient(135deg,#FFB25C,#EC5A2E);display:grid;place-items:center;color:#fff;box-shadow:0 20px 50px rgba(236,90,46,.5);animation:preMark .9s cubic-bezier(.34,1.56,.64,1) both}
+.pre-mark{width:66px;height:66px;border-radius:19px;background:linear-gradient(135deg,#FFB25C,#EC5A2E);display:grid;place-items:center;color:#fff;box-shadow:0 20px 50px rgba(236,90,46,.5);animation:preMark .55s cubic-bezier(.34,1.56,.64,1) both}
 .pre-mark svg{width:34px;height:34px}
 @keyframes preMark{from{opacity:0;transform:scale(.5) rotate(-14deg)}to{opacity:1;transform:none}}
-.pre-name{display:flex;align-items:baseline;gap:12px;margin-top:22px;animation:preUp .8s .15s cubic-bezier(.22,1,.36,1) both}
+.pre-name{display:flex;align-items:baseline;gap:12px;margin-top:22px;animation:preUp .5s .06s cubic-bezier(.22,1,.36,1) both}
 .pre-name b{font-size:clamp(26px,3vw,38px);font-weight:900;letter-spacing:.08em}
 .pre-name span{font-size:clamp(11px,1vw,13px);font-weight:800;letter-spacing:.42em;color:#FFB25C}
-.pre-tag{margin-top:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);animation:preUp .8s .28s cubic-bezier(.22,1,.36,1) both}
-.pre-line{position:relative;width:min(240px,58vw);height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:34px;animation:preUp .8s .4s both}
+.pre-tag{margin-top:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);animation:preUp .5s .12s cubic-bezier(.22,1,.36,1) both}
+.pre-line{position:relative;width:min(240px,58vw);height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:34px;animation:preUp .5s .18s both}
 .pre-line i{position:absolute;inset:0;background:linear-gradient(90deg,#EC5A2E,#FFC58A);transform-origin:0 50%;transform:scaleX(0);border-radius:3px}
-.pre-pct{margin-top:12px;font-size:12px;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.6);animation:preUp .8s .45s both}
+.pre-pct{margin-top:12px;font-size:12px;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.6);animation:preUp .5s .22s both}
 .pre-cur{position:absolute;left:-5%;right:-5%;bottom:-2px;height:12vh;background:linear-gradient(180deg,transparent,color-mix(in srgb,#FFB25C 35%,#0B0D14));opacity:.5;border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
 @keyframes preUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
@@ -60,12 +60,10 @@ html.pl,html.pl body{overflow:hidden}
 .brands::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 130% at 50% 50%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 70%);pointer-events:none;transition:background .8s var(--ease)}
 .brands-in{position:relative}
 .brands-lab{display:block;text-align:center;font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:16px;padding:0 16px}
-.brands-mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.brands-track{display:flex;width:max-content;animation:bmq 34s linear infinite}
-.brands-track:hover{animation-play-state:paused}
-.brands-track .grp{display:flex;align-items:center;gap:76px;padding-right:76px;flex:none}
-.brands-track img{height:34px;width:auto;opacity:.95;filter:drop-shadow(0 2px 12px rgba(246,163,92,.22))}
-@keyframes bmq{to{transform:translateX(-50%)}}
+.brands-mq{overflow:visible}
+.brands-track{display:flex;width:auto;justify-content:center;align-items:center}
+.brands-track .grp{display:flex;align-items:center;justify-content:center;flex:none}
+.brands-track img{height:clamp(26px,3.4vw,42px);width:auto;max-width:100%;opacity:.95;filter:drop-shadow(0 2px 12px rgba(246,163,92,.22))}
 
 /* ---------- progress bar ---------- */
 #bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:120;transform-origin:0 50%;transform:scaleX(0);
@@ -257,15 +255,17 @@ html[data-theme="dark"] .navcta .themer .ic-sun{opacity:1;transform:none}
   background:radial-gradient(90% 75% at 50% 42%,rgba(8,10,16,.36),rgba(8,10,16,.76) 100%)}
 html[data-theme="dark"] .hero-dim{opacity:1}
 .hero-fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.hero-fx .aur{position:absolute;border-radius:50%;filter:blur(58px);will-change:transform}
+.hero-fx .aur{position:absolute;border-radius:50%;filter:blur(48px);will-change:transform}
 .hero-fx .aur.a{width:46vw;height:46vw;left:-12vw;top:-15vw;opacity:.8;mix-blend-mode:soft-light;background:radial-gradient(circle at 40% 40%,#fff 0%,color-mix(in srgb,var(--glow) 82%,transparent) 42%,transparent 72%);animation:aurA 16s ease-in-out infinite alternate}
 .hero-fx .aur.b{width:42vw;height:42vw;right:-12vw;top:6vh;opacity:.5;background:radial-gradient(circle at 55% 45%,color-mix(in srgb,var(--bgDeep) 78%,transparent) 0%,transparent 68%);animation:aurB 19s ease-in-out infinite alternate}
 .hero-fx .aur.c{width:40vw;height:40vw;left:26vw;bottom:-18vw;opacity:.42;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--tip) 55%,transparent) 0%,transparent 68%);animation:aurC 22s ease-in-out infinite alternate}
 @keyframes aurA{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(9vw,6vh,0) scale(1.18)}}
 @keyframes aurB{0%{transform:translate3d(0,0,0) scale(1.05)}100%{transform:translate3d(-8vw,10vh,0) scale(.92)}}
 @keyframes aurC{0%{transform:translate3d(0,0,0) scale(.95)}100%{transform:translate3d(-10vw,-8vh,0) scale(1.2)}}
-.hero-fx .fx-grid{position:absolute;inset:-70px;background-image:linear-gradient(color-mix(in srgb,var(--sh) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--sh) 10%,transparent) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,transparent 32%,#000 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,transparent 32%,#000 100%);opacity:.5;animation:gridDrift 22s linear infinite}
-@keyframes gridDrift{to{background-position:72px 72px,72px 72px}}
+.hero-fx .fx-grid{position:absolute;inset:-70px;background-image:linear-gradient(color-mix(in srgb,var(--sh) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--sh) 10%,transparent) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,transparent 32%,#000 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,transparent 32%,#000 100%);opacity:.5;animation:gridDrift 26s linear infinite;will-change:transform}
+@keyframes gridDrift{to{transform:translate3d(72px,72px,0)}}
+.hero-fx::after{content:"";position:absolute;inset:-20% -10%;background-image:radial-gradient(circle,rgba(255,255,255,.65) 1.2px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.42) 1px,transparent 1.4px);background-size:180px 150px,130px 110px;background-position:0 0,45px 35px;opacity:.3;animation:dust 32s linear infinite;pointer-events:none;will-change:transform}
+@keyframes dust{to{transform:translate3d(0,-150px,0)}}
 .hero-fx .fx-spot{position:absolute;inset:0;background:radial-gradient(440px 440px at var(--mx,50%) var(--my,40%),color-mix(in srgb,var(--glow) 45%,transparent),transparent 70%);opacity:.8}
 .hero-fx .fx-sheen{position:absolute;top:-30%;left:-40%;width:44%;height:170%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,color-mix(in srgb,#fff 24%,transparent) 45%,color-mix(in srgb,#fff 8%,transparent) 60%,transparent);filter:blur(14px);animation:sheen 11s cubic-bezier(.5,0,.2,1) infinite}
 @keyframes sheen{0%{transform:translateX(0) rotate(18deg);opacity:0}8%{opacity:.85}44%{transform:translateX(400%) rotate(18deg);opacity:0}100%{transform:translateX(400%) rotate(18deg);opacity:0}}
@@ -738,7 +738,8 @@ footer{background:var(--nav);color:#fff;padding:56px clamp(20px,4vw,56px) 34px}
   font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.4s cubic-bezier(.22,1,.36,1);box-shadow:0 12px 34px rgba(0,0,0,.3)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* ---------- micro animations ---------- */
-.herocta,.addcart,.checkout,.logsubmit{position:relative;overflow:hidden}
+.herocta{overflow:hidden}
+.addcart,.checkout,.logsubmit{position:relative;overflow:hidden}
 .herocta::after,.addcart::after,.checkout::after,.logsubmit::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);transition:left .75s var(--ease);pointer-events:none}
 .herocta:hover::after,.addcart:hover::after,.checkout:hover::after,.logsubmit:hover::after{left:130%}
 .card:hover{box-shadow:0 0 0 1px rgba(236,90,46,.16),0 30px 60px -28px rgba(20,22,30,.32)}
@@ -751,6 +752,12 @@ footer{background:var(--nav);color:#fff;padding:56px clamp(20px,4vw,56px) 34px}
 .chips button:hover{transform:translateY(-2px)}
 .mapwrap .pin{transition:transform .4s var(--ease)}
 .mapwrap:hover .pin{transform:translateY(-2px)}
+.navlinks a{position:relative}
+.navlinks a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.navlinks a:hover::after,.navlinks a.on::after{transform:scaleX(1)}
+.herocta svg,.visit .ctas a svg{transition:transform .3s var(--ease)}
+.herocta:hover svg{transform:translateX(4px)}
+.addcart:active,.buynow:active,.checkout:active,.herocta:active{transform:scale(.97)}
 @media (prefers-reduced-motion:no-preference){
   .mapwrap iframe{transition:transform 1.2s var(--ease)}
 }
@@ -922,7 +929,8 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
   .mform{grid-template-columns:1fr}
   .mbox{padding:22px 18px;border-radius:18px}
   .brands-track img{height:26px}
-  .brands-track .grp{gap:52px;padding-right:52px}
+  .hero-fx .aur{filter:blur(34px);animation:none}
+  .hero-fx .fx-sheen{display:none}
 
   /* product panel -> top card */
   .acct{left:16px;top:78px;gap:10px}

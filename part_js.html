@@ -1,4 +1,3 @@
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
 <script>
 (function(){
 'use strict';
@@ -67,6 +66,7 @@ function saveAdminData(){
 }
 function setCopyEl(el, val){ el.innerHTML = esc(val).replace(/\n/g,'<br>'); }
 const storeSrc = () => safeImgUrl(COPY['img.store']) || A.storePhoto || '';
+const avatarSrc = () => safeImgUrl(COPY['img.store']) || 'assets/store-avatar.webp';
 const siteName = () => String(COPY['copy.siteName'] || 'JR LAPTOP STORE').trim() || 'JR LAPTOP STORE';
 const sitePhone = () => String(COPY['copy.sitePhone'] || '+92 321 7685654').trim() || '+92 321 7685654';
 const waPhone = () => { const d = sitePhone().replace(/\D/g, ''); return d || '923217685654'; };
@@ -88,7 +88,7 @@ function applyCopy(){
   $$('a[href^="tel:"]').forEach(a => { a.setAttribute('href', 'tel:+' + digits); });
   $$('a[href*="wa.me/"]').forEach(a => { a.setAttribute('href', 'https://wa.me/' + digits); });
   const si = $('#storeImg'); if(si) si.src = storeSrc();
-  const av = $('#avatar'); if(av) av.src = storeSrc();
+  const av = $('#avatar'); if(av) av.src = avatarSrc();
   try{ document.title = siteName() + ' — Premium Laptops, Faisalabad'; }catch(e){}
 }
 
@@ -112,14 +112,12 @@ const THEMES = {
 const KEYS = Object.keys(THEMES.ember);
 const THEME_ALIAS = {sandstone:'sand', burgundy:'burg', lavender:'lav', coral:'coral', c:'coral'};
 function themeFor(key){ return THEMES[THEME_ALIAS[key] || key] || THEMES.ember; }
-let themeCol = null;
 function applyTheme(t, instant){
   const root = document.documentElement;
   if(instant){ root.classList.add('notr'); }
   KEYS.forEach(k => root.style.setProperty('--'+k, t[k]));
   const meta = document.querySelector('meta[name=theme-color]');
   if(meta) meta.content = darkSite() ? '#0A0C13' : t.bgA;
-  try{ const c = new THREE.Color(t.tip); if(!themeCol) themeCol = c.clone(); else themeCol.copy(c); }catch(e){}
   if(instant){ requestAnimationFrame(() => root.classList.remove('notr')); }
 }
 /* site theme: light (ember) / dark */
@@ -177,7 +175,7 @@ function buildHeroItems(){
   L.forEach((lp, i) => {
     const d = document.createElement('div');
     d.className = 'shoe' + (i === idx ? ' on' : '');
-    d.innerHTML = '<div class="fit"><img ' + (i === idx ? 'src="' + esc(lp.url) + '"' : 'data-src="' + esc(lp.url) + '"') + ' alt="' + esc(lp.series + ' ' + lp.name) + ' laptop" decoding="async"></div>';
+    d.innerHTML = '<div class="fit"><img ' + (i === idx ? 'src="' + esc(lp.url) + '" fetchpriority="high"' : 'data-src="' + esc(lp.url) + '"') + ' alt="' + esc(lp.series + ' ' + lp.name) + ' laptop" decoding="async"></div>';
     shoeFloat.appendChild(d);
     layers.push(d);
     const b = document.createElement('button');
@@ -279,7 +277,7 @@ function syncHeroProduct(){
     if(im.dataset.src){ if(im.dataset.src !== tp.url) im.dataset.src = tp.url; }
     else if(im.getAttribute('src') !== tp.url){ im.src = tp.url; }
   });
-  const av = $('#avatar'); if(av) av.src = storeSrc();
+  const av = $('#avatar'); if(av) av.src = avatarSrc();
   requestAnimationFrame(() => { layoutRail(); scaleGiant(); });
 }
 function rebuildHero(){
@@ -343,7 +341,7 @@ function go(i, dir){
   $('#heroSpecs').dataset.edit = 'product.' + L[i].id + '.specs';
   document.title = L[i].series.replace(/^JR /,'') + ' — ' + siteName();
   thumbs.forEach((t, k) => t.classList.toggle('on', k === i));
-  const av = $('#avatar'); if(av) av.src = storeSrc();
+  const av = $('#avatar'); if(av) av.src = avatarSrc();
   layoutRail();
   swapGiant(giantLabel(L[i]));
   shadow.animate([{opacity:1},{opacity:.35},{opacity:1}], {duration:1100, easing:'cubic-bezier(.45,0,.25,1)'});
@@ -393,220 +391,7 @@ function layoutRail(){
   pill.style.top = '';
 }
 
-/* ------------------------------------------------------------------ *
- *  WEBGL HERO (three.js): aurora glow, orbit rings, bokeh, flowing wave
- * ------------------------------------------------------------------ */
-const canvas = $('#gl');
-let renderer, scene, camera, group, webglOK = false;
-let waveGeo = null, waveBase = [];
-const mouse = {x:0, y:0, tx:0, ty:0};
-
-function discTexture(){
-  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
-  const cx = cv.getContext('2d');
-  const g = cx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  g.addColorStop(0, 'rgba(255,255,255,1)');
-  g.addColorStop(.28, 'rgba(255,255,255,.75)');
-  g.addColorStop(.6, 'rgba(255,255,255,.22)');
-  g.addColorStop(1, 'rgba(255,255,255,0)');
-  cx.fillStyle = g; cx.fillRect(0, 0, 128, 128);
-  const t = new THREE.CanvasTexture(cv);
-  try{ t.colorSpace = THREE.SRGBColorSpace; }catch(e){}
-  return t;
-}
-function makeBokeh(tex, n, spread, zNear, zFar, size, opacity, color){
-  const pos = [];
-  for(let i = 0; i < n; i++) pos.push((Math.random()-.5)*spread[0], (Math.random()-.5)*spread[1], zNear + Math.random()*(zFar - zNear));
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  const m = new THREE.PointsMaterial({ color, size, map:tex, transparent:true, opacity, depthWrite:false, blending:THREE.AdditiveBlending, sizeAttenuation:true });
-  return new THREE.Points(g, m);
-}
-function updateWave(t){
-  if(!waveGeo) return;
-  const p = waveGeo.attributes.position.array;
-  for(let i = 0; i < waveBase.length; i++){
-    const x = waveBase[i][0], z = waveBase[i][1];
-    p[i*3] = x;
-    p[i*3+1] = Math.sin(x*0.55 + t*0.85)*0.30 + Math.cos(z*0.62 - t*0.6)*0.26 + Math.sin((x + z)*0.33 + t*0.5)*0.16;
-    p[i*3+2] = z;
-  }
-  waveGeo.attributes.position.needsUpdate = true;
-}
-
-function initThree(){
-  if(!window.THREE) return false;
-  try{
-    renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:'high-performance'});
-  }catch(e){ return false; }
-  if(!renderer) return false;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  renderer.setClearColor(0x000000, 0);
-  scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-  camera.position.set(0, 0.15, 7.4);
-  group = new THREE.Group();
-  scene.add(group);
-
-  const texDisc = discTexture();
-
-  /* 1. big soft glow behind the laptop */
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(8.8, 8.8),
-    new THREE.MeshBasicMaterial({ map:texDisc, transparent:true, opacity:.5, depthWrite:false, blending:THREE.AdditiveBlending }));
-  glow.position.set(0, 0.15, -3.0); glow.name = 'glow'; group.add(glow);
-
-  /* 2. thin tilted orbit rings + orbiting dots */
-  const rings = new THREE.Group(); rings.position.z = -1.8; rings.name = 'rings'; group.add(rings);
-  [
-    [2.35, 0.010, 0.26, 0.55, 0.10],
-    [2.95, 0.008, 0.20, -0.35, -0.22],
-    [3.75, 0.006, 0.14, 0.18, 0.30],
-    [4.70, 0.005, 0.09, -0.12, -0.10]
-  ].forEach((d, i) => {
-    const m = new THREE.Mesh(new THREE.TorusGeometry(d[0], d[1], 8, 160),
-      new THREE.MeshBasicMaterial({ color: i % 2 ? 0xFFE7CC : 0xFFFFFF, transparent:true, opacity:d[2], depthWrite:false, side:THREE.DoubleSide }));
-    m.rotation.x = Math.PI/2 + d[3]; m.rotation.y = d[4];
-    rings.add(m);
-  });
-  const od = [];
-  for(let i = 0; i < 64; i++){ const a = (i/64)*Math.PI*2; od.push(Math.cos(a)*2.68, Math.sin(a)*2.68, 0); }
-  const odGeo = new THREE.BufferGeometry();
-  odGeo.setAttribute('position', new THREE.Float32BufferAttribute(od, 3));
-  const odPts = new THREE.Points(odGeo, new THREE.PointsMaterial({ color:0xFFFFFF, size:0.05, map:texDisc, transparent:true, opacity:.6, depthWrite:false, blending:THREE.AdditiveBlending }));
-  odPts.rotation.x = Math.PI/2 + 0.5; odPts.rotation.y = 0.22; odPts.name = 'orbitDots';
-  rings.add(odPts);
-
-  /* 3. bokeh particles (round soft sprites) */
-  const bokehA = makeBokeh(texDisc, 30, [17, 10], -7, 0.5, 0.15, 0.42, 0xFFFFFF); bokehA.name = 'bokehA';
-  const bokehB = makeBokeh(texDisc, 60, [15, 9], -6, 0.8, 0.075, 0.55, 0xFFE9D2); bokehB.name = 'bokehB';
-  const bokehC = makeBokeh(texDisc, 150, [14, 8], -5, 1.0, 0.032, 0.55, 0xFFFFFF); bokehC.name = 'bokehC';
-  group.add(bokehA, bokehB, bokehC);
-
-  /* 4. flowing wave field of points (animated terrain) */
-  const COLS = 84, ROWS = 30;
-  const wave = new Float32Array(COLS*ROWS*3);
-  waveBase = [];
-  for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++) waveBase.push([(c/(COLS-1) - .5)*22, (r/(ROWS-1) - .5)*11]);
-  waveGeo = new THREE.BufferGeometry();
-  waveGeo.setAttribute('position', new THREE.BufferAttribute(wave, 3));
-  const wavePts = new THREE.Points(waveGeo, new THREE.PointsMaterial({ color:0xFFFFFF, size:0.026, map:texDisc, transparent:true, opacity:.55, depthWrite:false, blending:THREE.AdditiveBlending }));
-  wavePts.position.set(0, -1.45, -1.6); wavePts.name = 'wave';
-  updateWave(0);
-  group.add(wavePts);
-
-  webglOK = true;
-  resizeThree();
-  return true;
-}
-function resizeThree(){
-  if(!renderer) return;
-  const w = canvas.clientWidth || hero.clientWidth;
-  const h = canvas.clientHeight || hero.clientHeight;
-  renderer.setSize(w, h, false);
-  camera.aspect = w/h;
-  camera.updateProjectionMatrix();
-}
-
-/* ------------------------------------------------------------------ *
- *  RENDER LOOP
- * ------------------------------------------------------------------ */
-let t0 = performance.now();
-function loop(now){
-  requestAnimationFrame(loop);
-  const t = (now - t0)/1000;
-  mouse.x += (mouse.tx - mouse.x)*0.07;
-  mouse.y += (mouse.ty - mouse.y)*0.07;
-
-  if(!RM){
-    const bob = Math.sin(t * (Math.PI*2/4.4));
-    shoeFloat.style.transform =
-      'translate3d(' + (mouse.x*10) + 'px,' + (bob*-8) + 'px,0) rotateY(' + (mouse.x*10) + 'deg) rotateX(' + (-mouse.y*6) + 'deg)';
-    shadow.style.transform = 'translate(-50%,-50%) scale(' + (1 + bob*0.05) + ',1)';
-  }
-  if(webglOK && group){
-    if(!RM){
-      group.rotation.y = mouse.x*0.07 + Math.sin(t*0.2)*0.02;
-      group.rotation.x = -mouse.y*0.05;
-      const rings = group.getObjectByName('rings');
-      if(rings){ rings.rotation.y = Math.sin(t*0.24)*0.20; rings.rotation.x = Math.sin(t*0.18)*0.06; }
-      const od = group.getObjectByName('orbitDots');
-      if(od) od.rotation.z = t*0.05;
-      const glow = group.getObjectByName('glow');
-      if(glow) glow.material.opacity = 0.46 + Math.sin(t*0.8)*0.09;
-      const bA = group.getObjectByName('bokehA');
-      if(bA){ bA.rotation.y = t*0.022; bA.position.y = Math.sin(t*0.32)*0.14; }
-      const bB = group.getObjectByName('bokehB');
-      if(bB){ bB.rotation.y = -t*0.03; bB.position.y = Math.sin(t*0.44 + 1)*0.2; bB.rotation.z = Math.sin(t*0.2)*0.05; }
-      const bC = group.getObjectByName('bokehC');
-      if(bC){ bC.rotation.z = t*0.012; bC.position.x = Math.sin(t*0.26)*0.22; }
-      const wv = group.getObjectByName('wave');
-      if(wv) updateWave(t);
-      if(themeCol){
-        if(wv) wv.material.color.lerp(themeCol, 0.03);
-        if(bB) bB.material.color.lerp(themeCol, 0.02);
-      }
-    }
-    renderer.render(scene, camera);
-  }
-}
-
-/* ------------------------------------------------------------------ *
- *  SCROLL WHEEL STEPPING (desktop hero)
- * ------------------------------------------------------------------ */
-let lastStep = 0, queuedDir = 0, queueTimer = null, wheelHist = [], armed = true, lastWheelT = 0;
-function normDelta(e){
-  let d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-  if(e.deltaMode === 1) d *= 33;
-  else if(e.deltaMode === 2) d *= window.innerHeight;
-  return d;
-}
-function requestStep(dir){
-  const now = performance.now();
-  if(now - lastStep >= 1200){ stepNow(dir); }
-  else{
-    queuedDir = dir;
-    if(!queueTimer){
-      queueTimer = setTimeout(() => {
-        queueTimer = null;
-        if(queuedDir){ const d = queuedDir; queuedDir = 0; stepNow(d); }
-      }, 1200 - (now - lastStep));
-    }
-  }
-}
-function stepNow(dir){
-  lastStep = performance.now();
-  const n = idx + dir;
-  if(n < 0 || n >= L.length){ return; }
-  go(n, dir);
-}
-hero.addEventListener('wheel', e => {
-  if(editMode) return;
-  if(window.innerWidth <= 820) return;          // mobile scrolls the page
-  if(hero.getBoundingClientRect().bottom < 0) return;
-  e.preventDefault();
-  stopAuto();
-  const d = normDelta(e);
-  const now = performance.now();
-  if(now - lastWheelT > 180){ wheelHist = []; armed = true; }
-  lastWheelT = now;
-  const dir = d > 0 ? 1 : -1;
-  const prev = wheelHist[wheelHist.length - 1];
-  if(prev !== undefined && Math.sign(prev) !== dir){ wheelHist = []; armed = true; }
-  if(prev !== undefined && Math.abs(d) < Math.abs(prev)*0.97){ armed = true; }
-  wheelHist.push(d);
-  if(wheelHist.length > 6) wheelHist.shift();
-  const avg = wheelHist.length ? wheelHist.slice(-4).reduce((a, b) => a + b, 0)/Math.min(4, wheelHist.length) : 0;
-  const mag = Math.abs(d);
-  if(armed && (wheelHist.length === 1 || mag > Math.abs(avg)*1.35 + 2)){
-    armed = false;
-    requestStep(dir);
-    return;
-  }
-  const n = wheelHist.length;
-  if(n >= 3 && Math.abs(avg) >= 8 && mag >= Math.abs(avg)*0.98 && (now - lastStep) >= 1200){
-    requestStep(dir);
-  }
-}, {passive:false});
+/* The hero backdrop is now pure CSS (aurora, grid, sheen, dust) so there is no WebGL setup or per-frame script work. */
 
 /* ------------------------------------------------------------------ *
  *  INPUTS
@@ -618,8 +403,10 @@ document.addEventListener('keydown', e => {
   if(typingIn(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
   if(editMode || busy) return;
   if(document.querySelector('.modal.open, .login.open, .editpop.open, #editPop.open')) return;
-  if(e.key === 'ArrowRight'){ stopAuto(); go(idx + 1, 1); }
-  else if(e.key === 'ArrowLeft'){ stopAuto(); go(idx - 1, -1); }
+  if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+    if(hero.getBoundingClientRect().bottom < 0) return;
+    stopAuto(); go(idx + (e.key === 'ArrowRight' ? 1 : -1), e.key === 'ArrowRight' ? 1 : -1);
+  }
   else if(e.key === 'b' || e.key === 'B'){ addToBag(); }
   else if(e.key === 'x' || e.key === 'X'){ openPDP(idx); }
 });
@@ -632,17 +419,6 @@ hero.addEventListener('touchend', e => {
   const t = e.changedTouches[0]; const dx = t.clientX - tsx, dy = t.clientY - tsy;
   if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){ stopAuto(); go(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }
 }, {passive:true});
-/* pointer parallax + spotlight */
-if(matchMedia('(pointer:fine)').matches){
-  window.addEventListener('pointermove', e => {
-    mouse.tx = (e.clientX / innerWidth - 0.5)*2;
-    mouse.ty = (e.clientY / innerHeight - 0.5)*2;
-    hero.style.setProperty('--mx', (e.clientX / innerWidth * 100).toFixed(2) + '%');
-    hero.style.setProperty('--my', (e.clientY / innerHeight * 100).toFixed(2) + '%');
-  });
-  document.addEventListener('mouseleave', () => { mouse.tx = 0; mouse.ty = 0; });
-}
-
 /* ------------------------------------------------------------------ *
  *  CARDS / WISHLIST / SEARCH / MARQUEE
  * ------------------------------------------------------------------ */
@@ -653,7 +429,7 @@ function cardHTML(lp, i){
   return '<div class="thumbbox">' +
       '<span class="badge">-' + off + '%</span>' +
       '<button class="heart' + (wish.has(lp.id) ? ' on' : '') + '" data-h="' + i + '" type="button" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-9.5A7 7 0 0 1 19 11.5C19 16.6 12 21 12 21z"/></svg></button>' +
-      '<img src="' + esc(lp.thumb) + '" alt="' + esc(lp.series + ' ' + lp.name) + '" data-edit-img="product:' + lp.id + '">' +
+      '<img src="' + esc(lp.thumb) + '" alt="' + esc(lp.series + ' ' + lp.name) + '" loading="lazy" decoding="async" data-edit-img="product:' + lp.id + '">' +
       '<span class="stars">★★★★★ <small style="color:#8a7d74">(' + (4 + (i % 5)) + ')</small></span>' +
       '<button class="quick" data-q="' + i + '" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="15" height="15"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12h11.8l2.1-8H6"/></svg> Quick add</button>' +
     '</div>' +
@@ -791,18 +567,9 @@ document.addEventListener('click', e => {
 /* ------------------------------------------------------------------ *
  *  AUTOPLAY
  * ------------------------------------------------------------------ */
-let autoTimer = null, autoOn = false;
-function startAuto(){
-  if(RM || autoOn || editMode) return;
-  autoOn = true;
-  autoTimer = setInterval(() => { go((idx + 1) % L.length, 1); }, 4200);
-}
-function stopAuto(){ if(autoTimer){ clearInterval(autoTimer); autoTimer = null; } autoOn = false; }
-['wheel','pointerdown','keydown','touchstart'].forEach(ev => addEventListener(ev, e => {
-  if(ev === 'keydown' && (e.key === 'b' || e.key === 'B' || e.metaKey || e.ctrlKey)) return;
-  stopAuto();
-}, {passive:true}));
-$('#next').addEventListener('click', stopAuto);
+/* Autoplay is off: the hero laptop stays still until the visitor chooses another model. */
+function startAuto(){}
+function stopAuto(){}
 
 /* ------------------------------------------------------------------ *
  *  PRODUCT DETAIL PAGE / CART
@@ -1471,7 +1238,7 @@ function saveImagePop(){
   const src = popUploaded || url;
   const av = $('#avatar');
   if(spec.store){
-    if(popReset){ delete COPY['img.store']; $('#storeImg').src = storeSrc(); if(av) av.src = storeSrc(); }
+    if(popReset){ delete COPY['img.store']; $('#storeImg').src = storeSrc(); if(av) av.src = avatarSrc(); }
     else if(src){ COPY['img.store'] = src; $('#storeImg').src = src; if(av) av.src = src; }
     else { toast('Choose a file or paste an image URL'); return; }
     saveAdminData(); toast(popReset ? 'Store photo reset' : 'Store photo updated'); closeEditPop();
@@ -1734,12 +1501,12 @@ function runPreloader(done){
   if(!pre || RM){ if(pre) pre.remove(); document.documentElement.classList.remove('pl'); done(); return; }
   const root = document.documentElement; root.classList.add('pl');
   const fill = $('#preFill'), pct = $('#prePct');
-  const dur = 1400, t0 = performance.now(); let finished = false;
+  const dur = 620, t0 = performance.now(); let finished = false;
   function finish(){
     if(finished) return; finished = true;
     pre.classList.add('out'); root.classList.remove('pl');
-    setTimeout(() => { if(pre.parentNode) pre.remove(); }, 1150);
-    setTimeout(done, 280);
+    setTimeout(() => { if(pre.parentNode) pre.remove(); }, 620);
+    setTimeout(done, 160);
   }
   function tick(now){
     if(finished) return;
@@ -1750,7 +1517,7 @@ function runPreloader(done){
     if(e < 1) requestAnimationFrame(tick); else finish();
   }
   requestAnimationFrame(tick);
-  setTimeout(finish, 3600);
+  setTimeout(finish, 1600);
 }
 
 function boot(){
@@ -1769,16 +1536,14 @@ function boot(){
   syncHeroProduct();
   prevBtn.disabled = true; nextBtn.disabled = L.length < 2;
   updateWishN(); updateCart();
-  setTimeout(() => { L.forEach((_, k) => ensureLayer(k)); }, 2600);
+  setTimeout(() => { [idx - 1, idx + 1].forEach(k => { if(k >= 0 && k < L.length) ensureLayer(k); }); }, 1200);
   requestAnimationFrame(() => { layoutRail(); scaleGiant(); });
   setTimeout(() => { layoutRail(); scaleGiant(); }, 350);
   setTimeout(() => { layoutRail(); scaleGiant(); }, 1300);
   observeReveals();
   onScroll();
-  if(window.THREE) initThree(); else addEventListener('load', () => { if(window.THREE && !webglOK) initThree(); });
-  requestAnimationFrame(loop);
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(() => { scaleGiant(); layoutRail(); }); }
-  addEventListener('resize', () => { resizeThree(); scaleGiant(); layoutRail(); if(popCtx) closeEditPop(); });
+  addEventListener('resize', () => { scaleGiant(); layoutRail(); if(popCtx) closeEditPop(); });
   /* deep link #product/N */
   if(location.hash.indexOf('#product/') === 0){
     const m = location.hash.match(/^#product\/(\d+)$/);
@@ -1796,42 +1561,41 @@ function runIntro(){
   const chars = Array.from(giant.querySelectorAll('.ch'));
   chars.forEach((c, k) => {
     c.animate([{transform:'translateY(105%)'},{transform:'translateY(0)'}],
-      {duration:1000, delay:80 + k*42, easing:'cubic-bezier(.16,1,.3,1)', fill:'both'});
+      {duration:620, delay:40 + k*22, easing:'cubic-bezier(.16,1,.3,1)', fill:'both'});
   });
   const up = (el, delay) => { if(!el) return; el.animate(
     [{opacity:0, transform:'translateY(14px)'},{opacity:1, transform:'translateY(0)'}],
-    {duration:800, delay:delay || 0, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'}); };
-  up($('.acct'), 520);
-  up($('.desc'), 820);
-  up($('.ship'), 900);
-  document.querySelectorAll('.act').forEach((a, k) => up(a, 900 + k*70));
-  up($('.hint'), 1100);
+    {duration:460, delay:delay || 0, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'}); };
+  up($('.acct'), 140);
+  up($('.desc'), 240);
+  up($('.ship'), 280);
+  document.querySelectorAll('.act').forEach((a, k) => up(a, 280 + k*35));
+  up($('.hint'), 380);
   /* laptop drop */
   const cur = layers[idx];
   if(cur) cur.animate([
     {opacity:0, transform:'translateY(-24%) scale(.86) rotate(-8deg)'},
-    {opacity:1, transform:'translateY(0%) scale(1) rotate(0deg)', offset:.42},
-    {transform:'translateY(1.4%) scale(1.012) rotate(.5deg)', offset:.74},
+    {opacity:1, transform:'translateY(0%) scale(1) rotate(0deg)', offset:.44},
+    {transform:'translateY(1.4%) scale(1.012) rotate(.5deg)', offset:.76},
     {transform:'translateY(0%) scale(1) rotate(0deg)'}
-  ], {duration:1650, delay:300, easing:'cubic-bezier(.2,1,.3,1)', fill:'both'});
+  ], {duration:900, delay:60, easing:'cubic-bezier(.2,1,.3,1)', fill:'both'});
   shadow.animate([{opacity:0, transform:'translate(-50%,-50%) scale(.5,.6)'},{opacity:1, transform:'translate(-50%,-50%) scale(1,1)'}],
-    {duration:1300, delay:460, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
+    {duration:700, delay:170, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
   /* thumbs + arrows pop */
   document.querySelectorAll('.thumb').forEach((t, k) => t.animate([{opacity:0, transform:'scale(.55)'},{opacity:1, transform:'scale(1)'}],
-    {duration:700, delay:640 + k*50, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'}));
+    {duration:420, delay:220 + k*24, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'}));
   document.querySelectorAll('.sel .arrow').forEach((a, k) => a.animate([{opacity:0, transform:'scale(.55)'},{opacity:1, transform:'scale(1)'}],
-    {duration:700, delay:640 + k*50, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'}));
+    {duration:420, delay:220 + k*24, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'}));
   pill.animate([{clipPath:'inset(60% 0 0 0 round 999px)'},{clipPath:'inset(0 round 999px)'}],
-    {duration:700, delay:860, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
+    {duration:420, delay:340, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
   setTimeout(() => {
     document.body.classList.remove('pre'); hero.classList.remove('pre');
-    /* release the intro fill so the mouse-bob loop (inline transforms) takes over again */
     try{
       if(cur && cur.getAnimations) cur.getAnimations().forEach(a => a.cancel());
       shadow.getAnimations().forEach(a => a.cancel());
     }catch(e){}
-    layoutRail(); scaleGiant(); startAuto();
-  }, 2350);
+    layoutRail(); scaleGiant();
+  }, 1060);
 }
 
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -1,13 +1,13 @@
 # JR Laptop Store
 
-A single-file, animated storefront for JR Laptop Store, Faisalabad. Built with vanilla HTML/CSS/JS + Three.js (WebGL) for the hero background. No build step, no runtime dependencies except the Three.js CDN.
+A single-file, animated storefront for JR Laptop Store, Faisalabad. Built with vanilla HTML/CSS/JS and lightweight CSS animations. No build step and no runtime dependencies.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | The whole site (opening animation, hero, brands strip, shop, product detail pages, cart, sign-in, admin editor). Built from the parts below. |
-| `assets/` | 12 transparent laptop renders (`lap-*.webp`), 12 thumbnails (`thumb-*.webp`), store photo (`store.jpg` — owner at the counter with the laptop shelves) and the brands strip (`brands.png`). |
+| `assets/` | 12 transparent laptop renders (`lap-*.webp`), 12 thumbnails (`thumb-*.webp`), store photo (`store.jpg` — owner at the counter with the laptop shelves), small avatar crop (`store-avatar.webp`) and the brands strip (`brands.png`). |
 | `404.html` | Custom not-found page. Vercel serves it automatically. |
 | `vercel.json` | Vercel static-hosting config (clean URLs, headers). |
 | `part_head.html` | Source: `<head>` + all CSS. |
