@@ -6,6 +6,7 @@
 <title>JR LAPTOP STORE — Premium Laptops, Faisalabad</title>
 <meta name="description" content="JR LAPTOP STORE — genuine laptops, official warranty, easy instalments. Shop number 1, 1st floor, Haram City Plaza, near Rex City Road, Usman Abad, Faisalabad.">
 <meta name="theme-color" content="#0B0D14">
+<link rel="preload" as="image" href="assets/lap-06.webp" fetchpriority="high">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,8 +37,8 @@ img{display:block;max-width:100%}
 html.pl,html.pl body{overflow:hidden}
 
 /* ---------- preloader / opening animation ---------- */
-.preloader{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#0B0D14;overflow:hidden;transition:transform .55s cubic-bezier(.76,0,.24,1),opacity .45s cubic-bezier(.4,0,.2,1);will-change:transform,opacity}
-.preloader.out{transform:scale(1.06);opacity:0}
+.preloader{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#0B0D14;overflow:hidden;transition:transform .45s cubic-bezier(.76,0,.24,1),opacity .32s cubic-bezier(.4,0,.2,1);will-change:transform,opacity}
+.preloader.out{transform:scale(1.04);opacity:0}
 .pre-bg{position:absolute;inset:-20%;background:radial-gradient(46% 42% at 50% 46%,rgba(236,90,46,.42),transparent 70%),radial-gradient(34% 34% at 72% 76%,rgba(246,163,92,.25),transparent 70%),radial-gradient(30% 30% at 24% 20%,rgba(236,137,97,.22),transparent 70%);filter:blur(10px);animation:preBg 3s ease-in-out infinite alternate}
 @keyframes preBg{from{transform:scale(1) rotate(0)}to{transform:scale(1.12) rotate(3deg)}}
 .pre-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;padding:0 24px;transition:transform .45s cubic-bezier(.76,0,.24,1),opacity .35s}
@@ -75,10 +76,10 @@ html.pl,html.pl body{overflow:hidden}
 /* ---------- nav ---------- */
 .nav{position:fixed;left:0;top:0;width:100%;z-index:110;display:flex;align-items:center;justify-content:space-between;
   gap:14px;padding:0 clamp(18px,3vw,44px);height:72px;
-  background:linear-gradient(180deg,rgba(11,13,20,.9),rgba(11,13,20,.44) 62%,rgba(11,13,20,0));backdrop-filter:blur(0px);
-  transition:background .5s var(--ease),backdrop-filter .5s var(--ease),height .5s var(--ease),border-color .5s,box-shadow .5s var(--ease)}
+  background:linear-gradient(180deg,rgba(11,13,20,.94),rgba(11,13,20,.52) 62%,rgba(11,13,20,0));
+  transition:background .45s var(--ease),height .45s var(--ease),border-color .45s,box-shadow .45s var(--ease)}
 .nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18) 18%,rgba(255,255,255,.18) 82%,transparent);opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
-.nav.solid{height:62px;background:rgba(11,13,20,.84);backdrop-filter:blur(20px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.07);box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
+.nav.solid{height:62px;background:rgba(11,13,20,.96);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
 .nav.solid::after{opacity:1}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;flex:none}
 .brand .mark{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(140deg,#FFB25C,var(--accent) 55%,#C2461A);color:#fff;flex:none;
@@ -240,7 +241,7 @@ html[data-theme="dark"] .navcta .themer .ic-sun{opacity:1;transform:none}
 .burger{display:none;color:#fff;padding:8px;border-radius:10px;background:rgba(255,255,255,.1)}
 .burger svg{width:24px;height:24px;display:block}
 .mobnav{position:fixed;left:0;right:0;top:64px;z-index:109;display:none;flex-direction:column;gap:2px;padding:12px 14px 18px;
-  background:rgba(11,13,20,.96);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.1);
+  background:rgba(11,13,20,.98);border-bottom:1px solid rgba(255,255,255,.1);
   box-shadow:0 22px 40px rgba(0,0,0,.4)}
 .mobnav a{color:#fff;font-size:16px;font-weight:700;padding:13px 14px;border-radius:12px;letter-spacing:.01em}
 .mobnav a:hover{background:rgba(255,255,255,.1)}
@@ -264,26 +265,20 @@ html[data-theme="dark"] .navcta .themer .ic-sun{opacity:1;transform:none}
   background:radial-gradient(90% 75% at 50% 42%,rgba(8,10,16,.36),rgba(8,10,16,.76) 100%)}
 html[data-theme="dark"] .hero-dim{opacity:1}
 .hero-fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.hero-fx .aur{position:absolute;border-radius:50%;filter:blur(48px);will-change:transform}
-.hero-fx .aur.a{width:46vw;height:46vw;left:-12vw;top:-15vw;opacity:.8;mix-blend-mode:soft-light;background:radial-gradient(circle at 40% 40%,#fff 0%,color-mix(in srgb,var(--glow) 82%,transparent) 42%,transparent 72%);animation:aurA 16s ease-in-out infinite alternate}
-.hero-fx .aur.b{width:42vw;height:42vw;right:-12vw;top:6vh;opacity:.5;background:radial-gradient(circle at 55% 45%,color-mix(in srgb,var(--bgDeep) 78%,transparent) 0%,transparent 68%);animation:aurB 19s ease-in-out infinite alternate}
-.hero-fx .aur.c{width:40vw;height:40vw;left:26vw;bottom:-18vw;opacity:.42;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--tip) 55%,transparent) 0%,transparent 68%);animation:aurC 22s ease-in-out infinite alternate}
-@keyframes aurA{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(9vw,6vh,0) scale(1.18)}}
-@keyframes aurB{0%{transform:translate3d(0,0,0) scale(1.05)}100%{transform:translate3d(-8vw,10vh,0) scale(.92)}}
-@keyframes aurC{0%{transform:translate3d(0,0,0) scale(.95)}100%{transform:translate3d(-10vw,-8vh,0) scale(1.2)}}
-.hero-fx .fx-grid{position:absolute;inset:-70px;background-image:linear-gradient(color-mix(in srgb,var(--sh) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--sh) 10%,transparent) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,transparent 32%,#000 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,transparent 32%,#000 100%);opacity:.5;animation:gridDrift 26s linear infinite;will-change:transform}
-@keyframes gridDrift{to{transform:translate3d(72px,72px,0)}}
-.hero-fx::after{content:"";position:absolute;inset:-20% -10%;background-image:radial-gradient(circle,rgba(255,255,255,.65) 1.2px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.42) 1px,transparent 1.4px);background-size:180px 150px,130px 110px;background-position:0 0,45px 35px;opacity:.3;animation:dust 32s linear infinite;pointer-events:none;will-change:transform}
-@keyframes dust{to{transform:translate3d(0,-150px,0)}}
-.hero-fx .fx-spot{position:absolute;left:50%;top:43%;width:720px;height:720px;margin:-360px 0 0 -360px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 58%,transparent),color-mix(in srgb,var(--glow) 22%,transparent) 45%,transparent 74%);opacity:.75;transform:translate3d(0,0,0);transition:transform .55s cubic-bezier(.22,1,.36,1);will-change:transform;pointer-events:none}
-.hero-fx .fx-sheen{position:absolute;top:-30%;left:-40%;width:44%;height:170%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,color-mix(in srgb,#fff 24%,transparent) 45%,color-mix(in srgb,#fff 8%,transparent) 60%,transparent);filter:blur(14px);animation:sheen 11s cubic-bezier(.5,0,.2,1) infinite;will-change:transform,opacity}
-@keyframes sheen{0%{transform:translateX(0) rotate(18deg);opacity:0}8%{opacity:.85}44%{transform:translateX(400%) rotate(18deg);opacity:0}100%{transform:translateX(400%) rotate(18deg);opacity:0}}
-.hero-fx .fx-halo{position:absolute;left:50%;top:44%;width:min(60vw,820px);aspect-ratio:1.35;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,#fff 50%,transparent) 0%,color-mix(in srgb,var(--glow) 28%,transparent) 48%,transparent 100%);filter:blur(12px);animation:halo 7s ease-in-out infinite alternate}
-@keyframes halo{0%{transform:translate(-50%,-50%) scale(.94);opacity:.65}100%{transform:translate(-50%,-50%) scale(1.08);opacity:1}}
-.hero-fx .fx-beam{position:absolute;left:50%;top:-24%;width:min(72vw,980px);height:66vh;transform:translateX(-50%);background:radial-gradient(50% 60% at 50% 0%,rgba(255,255,255,.5),rgba(255,255,255,.14) 46%,transparent 72%);filter:blur(10px);opacity:.7;animation:beamPulse 8s ease-in-out infinite alternate;will-change:opacity;pointer-events:none}
-@keyframes beamPulse{from{opacity:.45}to{opacity:.82}}
-.hero-fx .fx-ring{position:absolute;left:50%;top:41%;width:min(56vw,700px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,rgba(255,255,255,0) 40deg,rgba(255,255,255,.3) 72deg,transparent 110deg,transparent 250deg,color-mix(in srgb,var(--accent2) 45%,transparent) 290deg,transparent 330deg);-webkit-mask-image:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 1px));mask-image:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 1px));opacity:.32;transform:translate(-50%,-50%);animation:ringSpin 38s linear infinite;will-change:transform;pointer-events:none}
-@keyframes ringSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-fx .aur{position:absolute;border-radius:50%;pointer-events:none}
+.hero-fx .aur.a{width:46vw;height:46vw;left:-12vw;top:-15vw;opacity:.62;background:radial-gradient(circle at 40% 40%,#fff 0%,color-mix(in srgb,var(--glow) 80%,transparent) 40%,transparent 70%);animation:aurA 18s ease-in-out infinite alternate}
+.hero-fx .aur.b{width:42vw;height:42vw;right:-12vw;top:6vh;opacity:.42;background:radial-gradient(circle at 55% 45%,color-mix(in srgb,var(--bgDeep) 74%,transparent) 0%,transparent 66%);animation:aurB 22s ease-in-out infinite alternate}
+.hero-fx .aur.c{width:40vw;height:40vw;left:26vw;bottom:-18vw;opacity:.34;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--tip) 50%,transparent) 0%,transparent 66%)}
+@keyframes aurA{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(6vw,4vh,0) scale(1.1)}}
+@keyframes aurB{0%{transform:translate3d(0,0,0) scale(1.03)}100%{transform:translate3d(-6vw,7vh,0) scale(.95)}}
+.hero-fx .fx-grid{position:absolute;inset:0;background-image:linear-gradient(color-mix(in srgb,var(--sh) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--sh) 10%,transparent) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,transparent 32%,#000 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,transparent 32%,#000 100%);opacity:.5}
+.hero-fx::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.6) 1.2px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.4) 1px,transparent 1.4px);background-size:180px 150px,130px 110px;background-position:0 0,45px 35px;opacity:.24;pointer-events:none}
+.hero-fx .fx-spot{position:absolute;left:50%;top:43%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 55%,transparent),color-mix(in srgb,var(--glow) 18%,transparent) 45%,transparent 74%);opacity:.65;transform:translate3d(0,0,0);transition:transform .5s cubic-bezier(.22,1,.36,1);will-change:transform;pointer-events:none}
+.hero-fx .fx-sheen{position:absolute;top:-30%;left:-40%;width:44%;height:170%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,color-mix(in srgb,#fff 20%,transparent) 45%,color-mix(in srgb,#fff 6%,transparent) 60%,transparent);animation:sheen 14s cubic-bezier(.5,0,.2,1) infinite;will-change:transform,opacity}
+@keyframes sheen{0%{transform:translateX(0) rotate(18deg);opacity:0}7%{opacity:.75}40%{transform:translateX(400%) rotate(18deg);opacity:0}100%{transform:translateX(400%) rotate(18deg);opacity:0}}
+.hero-fx .fx-halo{position:absolute;left:50%;top:44%;width:min(60vw,820px);aspect-ratio:1.35;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,#fff 45%,transparent) 0%,color-mix(in srgb,var(--glow) 24%,transparent) 48%,transparent 100%);opacity:.85}
+.hero-fx .fx-beam{position:absolute;left:50%;top:-24%;width:min(72vw,980px);height:66vh;transform:translateX(-50%);background:radial-gradient(50% 60% at 50% 0%,rgba(255,255,255,.42),rgba(255,255,255,.1) 46%,transparent 72%);opacity:.6;pointer-events:none}
+.hero-fx .fx-ring{position:absolute;left:50%;top:41%;width:min(56vw,700px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,rgba(255,255,255,0) 40deg,rgba(255,255,255,.3) 72deg,transparent 110deg,transparent 250deg,color-mix(in srgb,var(--accent2) 45%,transparent) 290deg,transparent 330deg);-webkit-mask-image:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 1px));mask-image:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 1px));opacity:.3;transform:translate(-50%,-50%);pointer-events:none}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--sh) 20%,transparent))}
 .hero.paused .hero-fx *,.hero.paused .hero-fx::after{animation-play-state:paused!important}
 
@@ -530,7 +525,7 @@ h2.title{font-size:clamp(32px,4.4vw,58px);font-weight:900;letter-spacing:-.035em
 .store .lead{color:rgba(255,255,255,.66)}
 .store .photo{border-radius:28px;overflow:hidden;position:relative;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transform:rotate(1.2deg)}
 .store .photo img{width:100%;height:auto;display:block}
-.store .photo .cap{position:absolute;left:16px;bottom:16px;background:rgba(11,13,20,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);
+.store .photo .cap{position:absolute;left:16px;bottom:16px;background:rgba(11,13,20,.86);border:1px solid rgba(255,255,255,.14);
   padding:9px 14px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.86);display:flex;align-items:center;gap:8px}
 .store .photo .cap i{width:7px;height:7px;border-radius:50%;background:#39D98A;display:block;box-shadow:0 0 0 4px rgba(57,217,138,.2)}
 .trust{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
@@ -597,7 +592,7 @@ footer{background:var(--nav);color:#fff;padding:56px clamp(20px,4vw,56px) 34px}
 .pdp.open{opacity:1;visibility:visible;transform:none}
 .pdp::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#fff 0%,#faf8f6 100%)}
 .pdpbar{position:sticky;top:0;z-index:20;height:64px;display:flex;align-items:center;gap:24px;padding:0 clamp(20px,5vw,80px);
-  background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-bottom:1px solid #eae6e2}
+  background:rgba(255,255,255,.97);border-bottom:1px solid #eae6e2}
 .pdpback{display:flex;align-items:center;gap:8px;border:0;background:none;color:#3a1d0e;font-weight:800;font-size:13px;cursor:pointer;padding:8px 0;letter-spacing:.01em}
 .pdpback svg{width:18px;height:18px;transition:transform .25s}
 .pdpback:hover svg{transform:translateX(-4px)}
@@ -955,11 +950,11 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
   .mform{grid-template-columns:1fr}
   .mbox{padding:22px 18px;border-radius:18px}
   .brands-track img{height:26px}
-  .hero-fx .aur{filter:blur(34px);animation:none}
+  .hero-fx .aur{animation:none}
   .hero-fx .fx-sheen{display:none}
-  .hero-fx .fx-beam{opacity:.45;animation:none;height:50%}
-  .hero-fx .fx-ring{width:min(92vw,420px);top:40%;opacity:.4;animation:none}
-  .hero-fx .fx-spot{opacity:.5}
+  .hero-fx .fx-beam{opacity:.4;height:50%}
+  .hero-fx .fx-ring{width:min(92vw,420px);top:40%;opacity:.36}
+  .hero-fx .fx-spot{opacity:.45;transition:none}
 
   /* product panel -> top card */
   .acct{left:12px;top:72px;gap:10px;padding:7px 14px 7px 8px;border-radius:16px}

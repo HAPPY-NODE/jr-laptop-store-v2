@@ -1530,12 +1530,12 @@ function runPreloader(done){
   if(!pre || RM){ if(pre) pre.remove(); document.documentElement.classList.remove('pl'); done(); return; }
   const root = document.documentElement; root.classList.add('pl');
   const fill = $('#preFill'), pct = $('#prePct');
-  const dur = 620, t0 = performance.now(); let finished = false;
+  const dur = 380, t0 = performance.now(); let finished = false;
   function finish(){
     if(finished) return; finished = true;
     pre.classList.add('out'); root.classList.remove('pl');
-    setTimeout(() => { if(pre.parentNode) pre.remove(); }, 620);
-    setTimeout(done, 160);
+    setTimeout(() => { if(pre.parentNode) pre.remove(); }, 480);
+    setTimeout(done, 110);
   }
   function tick(now){
     if(finished) return;
@@ -1546,7 +1546,7 @@ function runPreloader(done){
     if(e < 1) requestAnimationFrame(tick); else finish();
   }
   requestAnimationFrame(tick);
-  setTimeout(finish, 1600);
+  setTimeout(finish, 1100);
 }
 
 function boot(){
@@ -1565,7 +1565,7 @@ function boot(){
   syncHeroProduct();
   prevBtn.disabled = true; nextBtn.disabled = L.length < 2;
   updateWishN(); updateCart();
-  setTimeout(() => { [idx - 1, idx + 1].forEach(k => { if(k >= 0 && k < L.length) ensureLayer(k); }); }, 1200);
+  setTimeout(() => { [idx - 1, idx + 1].forEach(k => { if(k >= 0 && k < L.length) ensureLayer(k); }); }, 900);
   requestAnimationFrame(() => { layoutRail(); scaleGiant(); });
   setTimeout(() => { layoutRail(); scaleGiant(); }, 350);
   setTimeout(() => { layoutRail(); scaleGiant(); }, 1300);
@@ -1591,17 +1591,17 @@ function runIntro(){
   const chars = Array.from(giant.querySelectorAll('.ch'));
   chars.forEach((c, k) => {
     c.animate([{transform:'translateY(105%)'},{transform:'translateY(0)'}],
-      {duration:620, delay:40 + k*22, easing:'cubic-bezier(.16,1,.3,1)', fill:'both'});
+      {duration:520, delay:20 + k*16, easing:'cubic-bezier(.16,1,.3,1)', fill:'both'});
   });
   const up = (el, delay) => { if(!el) return; el.animate(
     [{opacity:0, transform:'translateY(14px)'},{opacity:1, transform:'translateY(0)'}],
-    {duration:460, delay:delay || 0, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'}); };
-  up($('.acct'), 140);
-  up($('.desc'), 240);
-  up($('.herocta'), 320);
-  up($('.ship'), 280);
-  document.querySelectorAll('.act').forEach((a, k) => up(a, 280 + k*35));
-  up($('.hint'), 380);
+    {duration:380, delay:delay || 0, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'}); };
+  up($('.acct'), 100);
+  up($('.desc'), 180);
+  up($('.herocta'), 220);
+  up($('.ship'), 220);
+  document.querySelectorAll('.act').forEach((a, k) => up(a, 220 + k*30));
+  up($('.hint'), 280);
   /* laptop drop */
   const cur = layers[idx];
   if(cur) cur.animate([
@@ -1609,16 +1609,16 @@ function runIntro(){
     {opacity:1, transform:'translateY(0%) scale(1) rotate(0deg)', offset:.44},
     {transform:'translateY(1.4%) scale(1.012) rotate(.5deg)', offset:.76},
     {transform:'translateY(0%) scale(1) rotate(0deg)'}
-  ], {duration:900, delay:60, easing:'cubic-bezier(.2,1,.3,1)', fill:'both'});
+  ], {duration:740, delay:40, easing:'cubic-bezier(.2,1,.3,1)', fill:'both'});
   shadow.animate([{opacity:0, transform:'translate(-50%,-50%) scale(.5,.6)'},{opacity:1, transform:'translate(-50%,-50%) scale(1,1)'}],
-    {duration:700, delay:170, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
+    {duration:580, delay:130, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
   /* thumbs + arrows pop */
   document.querySelectorAll('.thumb').forEach((t, k) => t.animate([{opacity:0, transform:'scale(.55)'},{opacity:1, transform:'scale(1)'}],
-    {duration:420, delay:220 + k*24, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'}));
+    {duration:340, delay:160 + k*18, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'}));
   document.querySelectorAll('.sel .arrow').forEach((a, k) => a.animate([{opacity:0, transform:'scale(.55)'},{opacity:1, transform:'scale(1)'}],
-    {duration:420, delay:220 + k*24, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'}));
+    {duration:340, delay:160 + k*18, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'}));
   pill.animate([{clipPath:'inset(60% 0 0 0 round 999px)'},{clipPath:'inset(0 round 999px)'}],
-    {duration:420, delay:340, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
+    {duration:360, delay:260, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
   setTimeout(() => {
     document.body.classList.remove('pre'); hero.classList.remove('pre');
     try{
@@ -1626,7 +1626,7 @@ function runIntro(){
       shadow.getAnimations().forEach(a => a.cancel());
     }catch(e){}
     layoutRail(); scaleGiant();
-  }, 1060);
+  }, 800);
 }
 
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
