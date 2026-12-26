@@ -754,8 +754,9 @@ footer{background:var(--nav);color:#fff;padding:56px clamp(20px,4vw,56px) 34px}
 .checkout{width:100%;height:52px;margin-top:14px;border:0;border-radius:10px;background:#25d366;color:#fff;font-weight:900;font-size:15px;cursor:pointer;transition:.25s}
 .checkout:hover{background:#1ebc59;transform:translateY(-2px)}
 /* toast */
-.toast{position:fixed;left:50%;bottom:30px;z-index:500;transform:translate(-50%,30px);background:#21150f;color:#fff;padding:13px 22px;border-radius:10px;
+.toast{position:fixed;left:50%;bottom:30px;z-index:1200;max-width:calc(100vw - 28px);text-align:center;transform:translate(-50%,30px);background:#21150f;color:#fff;padding:13px 22px;border-radius:10px;
   font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.4s cubic-bezier(.22,1,.36,1);box-shadow:0 12px 34px rgba(0,0,0,.3)}
+.edit-on .toast{bottom:92px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* ---------- micro animations ---------- */
 .herocta{overflow:hidden}
@@ -1058,6 +1059,138 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
   .rcard .meta b{font-size:13px}
 }
 
+/* ---------- floating WhatsApp button (visitors) ---------- */
+.wafab{position:fixed;right:22px;bottom:22px;z-index:140;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#3ADB7B,#1FA855 58%,#128C43);color:#fff;text-decoration:none;
+  box-shadow:0 14px 32px rgba(18,140,67,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s;animation:wafabPulse 2.4s infinite}
+.wafab:hover{transform:scale(1.08) translateY(-2px);box-shadow:0 18px 38px rgba(18,140,67,.55),inset 0 1px 0 rgba(255,255,255,.4);color:#fff}
+.wafab:active{transform:scale(.96)}
+.wafab svg{width:31px;height:31px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}
+.editfab:not([hidden]) ~ .wafab{display:none}
+@keyframes wafabPulse{0%{box-shadow:0 14px 32px rgba(18,140,67,.45),0 0 0 0 rgba(37,211,102,.5),inset 0 1px 0 rgba(255,255,255,.35)}70%{box-shadow:0 14px 32px rgba(18,140,67,.45),0 0 0 16px rgba(37,211,102,0),inset 0 1px 0 rgba(255,255,255,.35)}100%{box-shadow:0 14px 32px rgba(18,140,67,.45),0 0 0 0 rgba(37,211,102,0),inset 0 1px 0 rgba(255,255,255,.35)}}
+@media (max-width:820px){
+  .wafab{right:14px;bottom:14px;width:50px;height:50px}
+  .wafab svg{width:27px;height:27px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wafab{animation:none}
+}
+
+/* ---------- simple admin panel ---------- */
+.ap-box{width:min(560px,100%);padding:26px 26px 22px}
+.ap-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;padding-right:26px}
+.ap-mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#FFB25C,#EC5A2E);color:#fff;box-shadow:0 10px 22px -10px rgba(236,90,46,.7)}
+.ap-mark svg{width:22px;height:22px}
+.ap-top h3{margin:0 0 5px;font-size:22px}
+.ap-top .mlead{margin:0;font-size:12.5px}
+.ap-list{display:grid;gap:10px}
+.ap-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:14px;border-radius:16px;border:1.5px solid #e9e1d9;background:#fff;cursor:pointer;font-family:inherit;transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s,box-shadow .22s,background .22s}
+.ap-row:hover{transform:translateY(-2px);border-color:rgba(236,90,46,.45);box-shadow:0 12px 26px -16px rgba(60,25,8,.35)}
+.ap-row .apic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;background:#FFF2E8;color:#C2461A}
+.ap-row .apic svg{width:21px;height:21px}
+.ap-row .apt{flex:1;min-width:0;display:block}
+.ap-row .apt b{display:block;font-size:15px;font-weight:900;color:#21150f;letter-spacing:-.01em}
+.ap-row .apt small{display:block;font-size:11.5px;font-weight:600;line-height:1.5;color:#8a7d74;margin-top:3px}
+.ap-row .arw{width:18px;height:18px;flex:none;color:#c2b6ab}
+.ap-row.primary{background:linear-gradient(135deg,#FFF7EF,#FFEAD9);border-color:rgba(236,90,46,.4)}
+.ap-row.primary .apic{background:linear-gradient(135deg,#FF9A5C,#EC5A2E);color:#fff;box-shadow:0 8px 18px -8px rgba(236,90,46,.7)}
+.ap-row.primary .arw{color:#EC5A2E}
+.ap-guide{margin-top:16px;border-radius:16px;background:#FBF7F2;border:1px solid #efe7de;padding:14px 16px 12px}
+.ap-guide>b{display:block;font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#c2461a;margin-bottom:8px}
+.ap-guide ol{margin:0;padding-left:18px;display:grid;gap:6px}
+.ap-guide li{font-size:12px;line-height:1.55;color:#5b4b41}
+.ap-guide li b{color:#21150f}
+.ap-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #eee7e0}
+.ap-foot button{flex:1 1 auto;min-width:120px;height:38px;border-radius:10px;border:1px solid #e2d9d0;background:#fff;color:#5b4b41;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.ap-foot button:hover{background:#faf6f2;border-color:#cfc2b6}
+.ap-foot button.danger{color:#c62828;border-color:#f1c9c9}
+.ap-foot button.danger:hover{background:#fdf1f1}
+
+/* ---------- simple add / edit laptop form ---------- */
+.pm-box{width:min(640px,100%);padding:26px 26px 20px}
+.pm-step{margin-top:16px;padding:16px;border-radius:18px;background:#FCFAF7;border:1px solid #eee7df}
+.pm-stephead{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px}
+.pm-num{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;background:#21150f;color:#FFC220;font-size:12px;font-weight:900;margin-top:1px}
+.pm-stephead b{display:block;font-size:14.5px;font-weight:900;color:#21150f;letter-spacing:-.01em}
+.pm-stephead small{display:block;font-size:11.5px;font-weight:600;line-height:1.5;color:#8a7d74;margin-top:2px}
+.pm-box .mform{gap:11px 12px}
+.fhint{display:block!important;font-size:11px!important;font-weight:600!important;color:#9a8c82!important;margin-top:5px;line-height:1.45}
+.upbox{position:relative;display:block;border:2px dashed #d8cdc2;border-radius:16px;background:linear-gradient(180deg,#fff,#FBF7F2);cursor:pointer;overflow:hidden;transition:border-color .2s,background .2s,box-shadow .2s}
+.upbox:hover,.upbox.drag{border-color:#EC5A2E;background:#FFF8F2;box-shadow:0 0 0 4px rgba(236,90,46,.08)}
+.upbox .upfile{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.up-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:172px;padding:20px;text-align:center}
+.up-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#FFEBDD;color:#C2461A;margin-bottom:2px}
+.up-ic svg{width:23px;height:23px}
+.up-empty b{font-size:15px;font-weight:900;color:#21150f}
+.up-empty small{font-size:11.5px;font-weight:600;color:#8a7d74}
+.up-prev{display:none}
+.upbox.has .up-empty{display:none}
+.upbox.has .up-prev{position:relative;display:grid;place-items:center;min-height:210px;padding:14px}
+.upbox .up-prev img{max-width:100%;max-height:210px;object-fit:contain;display:block;border-radius:10px}
+.upbox .up-prev em{position:absolute;right:10px;bottom:10px;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:rgba(20,16,14,.82);padding:7px 12px;border-radius:99px;pointer-events:none}
+.upbtn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:10px 14px;border-radius:12px;background:#21150f;color:#fff;font-size:13px;font-weight:800;cursor:pointer;overflow:hidden;text-align:center;transition:background .2s;margin:0 0 8px;box-sizing:border-box}
+.upbtn:hover{background:#3a1d0e}
+.upbtn input{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;cursor:pointer;margin:0!important;padding:0!important;border:0!important}
+.upbtn.lite{background:#FFF3EA;color:#C2461A;border:1.5px dashed rgba(236,90,46,.5);margin:6px 0 4px}
+.upbtn.lite:hover{background:#FFE9DA}
+.upbtn svg{width:17px;height:17px;flex:none}
+.editpop .upbtn{margin-bottom:8px}
+.flab{display:block;font-size:11.5px;font-weight:800;color:#5b4b41;letter-spacing:.02em;margin:2px 0 6px}
+.flab small{font-weight:600;color:#9a8c82}
+.pm-more{margin-top:14px;border:1px solid #eee7df;border-radius:16px;background:#FCFAF7;overflow:hidden}
+.pm-more summary{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;list-style:none;user-select:none}
+.pm-more summary::-webkit-details-marker{display:none}
+.pm-more summary span{flex:1;min-width:0}
+.pm-more summary b{display:block;font-size:13.5px;font-weight:900;color:#21150f}
+.pm-more summary small{display:block;font-size:11px;font-weight:600;color:#8a7d74;line-height:1.45;margin-top:2px}
+.pm-more summary i{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;background:#21150f;color:#FFC220;font-style:normal;font-size:16px;font-weight:800;line-height:1;transition:transform .25s}
+.pm-more[open] summary i{transform:rotate(45deg)}
+.pm-more[open] summary{border-bottom:1px solid #eee7df;background:#fff}
+.pm-morebody{padding:14px 16px 16px!important}
+.pm-actions{position:sticky;bottom:-20px;margin:16px -4px 0;padding:12px 4px 4px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 30%)}
+.pm-actions button{height:46px}
+
+/* ---------- category manager ---------- */
+.cat-add{display:flex;gap:8px;align-items:stretch;margin-bottom:14px}
+.cat-add input{flex:1;min-width:0;border:1.5px solid #ded6ce;border-radius:10px;padding:11px 12px;font-family:inherit;font-size:13.5px;color:#21150f;outline:0;background:#fff}
+.cat-add input:focus{border-color:#c2461a;box-shadow:0 0 0 3px rgba(194,70,26,.1)}
+.cat-add button{flex:none;padding:0 16px;height:auto;min-height:44px;border-radius:10px;border:0;background:#21150f;color:#fff;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.cat-add button:hover{background:#3a1d0e}
+.cat-lab{margin:0 0 7px}
+.cat-list{display:grid;gap:8px;max-height:230px;overflow:auto;padding-right:2px}
+.cat-row{display:flex;gap:6px;align-items:center}
+.cat-row input{flex:1;min-width:0;border:1.5px solid #e6ded6;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:13px;font-weight:700;color:#21150f;outline:0;background:#fff}
+.cat-row input:focus{border-color:#c2461a;box-shadow:0 0 0 3px rgba(194,70,26,.1)}
+.cat-row button{width:36px;height:36px;flex:none;border-radius:10px;border:1px solid #f1c9c9;background:#fff;color:#c62828;font-size:18px;font-weight:800;line-height:1;cursor:pointer}
+.cat-row button:hover{background:#fdf1f1}
+.cat-none{display:block;font-size:12px;color:#9a8c82;font-weight:600;padding:4px 0}
+.req{display:inline-block;font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#EC5A2E;border-radius:99px;padding:2px 7px;margin-left:5px;vertical-align:2px}
+.opt{font-weight:700;font-size:11.5px;color:#9a8c82}
+.upbox:focus-visible{outline:2.5px solid #EC5A2E;outline-offset:3px}
+.editpop img.prev.drag{outline:3px dashed #EC5A2E;outline-offset:-3px}
+.pm-step .upbtn{margin-bottom:0}
+.pm-step .ngal{margin-top:9px}
+.pm-step .gempty{padding:0}
+@media (max-width:820px){
+  .ap-box,.pm-box{padding:22px 16px 16px}
+  .ap-top{padding-right:22px}
+  .ap-row{padding:12px;gap:11px}
+  .ap-row .apic{width:40px;height:40px;border-radius:12px}
+  .ap-row .apt b{font-size:14px}
+  .ap-row .apt small{font-size:11px}
+  .pm-step{padding:13px 12px;border-radius:15px}
+  .pm-morebody{padding:12px 12px 14px!important}
+  .pm-actions{bottom:-16px}
+  .upbox .up-prev{min-height:170px}
+  .upbox .up-prev img{max-height:170px}
+  .up-empty{min-height:150px}
+  .ap-foot button{min-width:0;flex:1 1 40%}
+  .editbar{flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 10px 10px;border-radius:22px;width:auto}
+  .editbar .etxt{flex:1 1 100%;width:auto;justify-content:center;margin:0 0 3px;white-space:normal;overflow:visible}
+  .editbar .etxt span{display:inline;font-size:11.5px;line-height:1.4;text-align:center}
+  .editbar button{flex:1 1 auto;padding:9px 12px}
+  .edit-on .toast{bottom:140px}
+}
+
 </style>
 </head>
 <body>
@@ -1090,7 +1223,7 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
   <div class="navsearch" id="navSearch">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input id="shopSearch" type="search" placeholder="Search laptops…" aria-label="Search products" autocomplete="off">
-    <kbd>⌘ K</kbd>
+    <kbd>Ctrl K</kbd>
     <div class="sresults" id="searchResults"></div>
   </div>
   <div class="navcta">
@@ -1380,63 +1513,152 @@ html[data-theme="dark"] .sr .pr{color:#FF8A4C}
   </div>
 </div>
 
-<!-- admin: pencil button, edit bar, inline popover, add-product / login-details modals -->
-<button class="editfab" id="editFab" type="button" aria-label="Edit store" aria-pressed="false" title="Edit store" hidden>
+<!-- admin: pencil button, edit bar, inline popover, admin panel, add-laptop / categories / login modals -->
+<button class="editfab" id="editFab" type="button" aria-label="Open admin panel" aria-pressed="false" title="Admin panel" hidden>
   <svg class="ic-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
   <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
 </button>
+<!-- floating WhatsApp button (visitors only — hidden while the admin pencil is showing) -->
+<a class="wafab" id="waFab" href="https://wa.me/923217685654?text=Assalam-o-Alaikum!%20Mujhe%20laptop%20ke%20baare%20mein%20maloomat%20chahiye." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.4-.2-2.9.8.8-2.8-.2-.4A8 8 0 0 1 12 4zm-3.3 4c-.2 0-.4 0-.6.3-.2.3-.7.7-.7 1.7s.7 2 .8 2.1c.1.2 1.4 2.2 3.5 3.6 2 1.3 2.4 1.1 2.9 1 .4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.3-1.4-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.7-1.6c-.2-.4-.4-.4-.6-.4z"/></svg>
+</a>
 <div class="editbar" id="editBar" hidden>
-  <span class="etxt"><i></i><span>Edit mode ON — click any text or image to change it</span></span>
-  <button class="pri" id="ebAdd" type="button">+ Add product</button>
-  <button class="pri2" id="ebCat" type="button">+ Category</button>
-  <button id="ebCreds" type="button">Login details</button>
-  <button id="ebReset" type="button">Reset edits</button>
+  <span class="etxt"><i></i><span>Page par kisi bhi text, photo ya price par tap karke usay change karein</span></span>
+  <button class="pri" id="ebAdd" type="button">+ Add laptop</button>
+  <button class="pri2" id="ebCat" type="button">Categories</button>
+  <button id="ebHelp" type="button" title="Help &amp; guide">? Help</button>
   <button class="done" id="ebDone" type="button">Done</button>
 </div>
 <div class="editpop" id="editPop" aria-hidden="true"></div>
 
-<div class="modal" id="productModal" aria-hidden="true">
+<!-- ADMIN PANEL -->
+<div class="modal" id="adminPanel" aria-hidden="true">
   <div class="mbd" data-close-modal></div>
-  <div class="mbox" role="dialog" aria-modal="true" aria-label="Add product">
+  <div class="mbox ap-box" role="dialog" aria-modal="true" aria-label="Admin panel">
     <button class="mx" data-close-modal type="button" aria-label="Close">×</button>
-    <h3>Add new product</h3>
-    <p class="mlead" id="npLead">It appears in the collection, the hero carousel and search straight away.</p>
-    <div class="mform">
-      <label class="full">Title / series *<input id="npSeries" type="text" placeholder="e.g. JR Nova 15"></label>
-      <label>Colourway name<input id="npName" type="text" placeholder="e.g. Midnight"></label>
-      <label>Price (Rs) *<input id="npPrice" type="number" min="1" placeholder="1499"></label>
-      <label>Processor / chip<input id="npChip" type="text" placeholder="JR X1 Pro"></label>
-      <label>Display<input id="npDisplay" type="text" placeholder="15.6″ FHD · 144Hz"></label>
-      <label>RAM<input id="npRam" type="text" placeholder="16GB"></label>
-      <label>Storage<input id="npStorage" type="text" placeholder="512GB SSD"></label>
-      <label>Battery<input id="npBattery" type="text" placeholder="Up to 12 hours"></label>
-      <label>Weight<input id="npWeight" type="text" placeholder="1.5 kg"></label>
-      <label>Thickness<input id="npThickness" type="text" placeholder="15 mm"></label>
-      <label class="full">Ports<input id="npPorts" type="text" placeholder="USB-C · HDMI · audio"></label>
-      <label class="full">Tagline (short line)<input id="npTagline" type="text" placeholder="Fast. Clean. Ready."></label>
-      <label class="full">Description (product page) <span>first line becomes the heading; blank line = new paragraph</span><textarea id="npDesc" rows="5" placeholder="About the Nova 15&#10;&#10;Write anything you want buyers to read on the product page…"></textarea></label>
-      <div class="full mcats"><span>Categories (show this product under these filter buttons)</span><div class="mchips" id="npCats"></div></div>
-      <label class="full mcheck"><input id="npNew" type="checkbox"> Mark as "New arrival"</label>
-      <label class="full">Main image URL (optional)<input id="npImgUrl" type="url" placeholder="https://…"></label>
-      <label class="full">Or upload main image<input id="npImgFile" type="file" accept="image/*"></label>
-      <div class="full" id="npMainPrevWrap" style="display:none"><span style="font-size:11.5px;font-weight:800;color:#5b4b41">Main image preview</span><div class="ngal"><img id="npMainPrev" alt=""></div></div>
-      <label class="full">More gallery images <span>(upload several at once — optional)</span><input id="npImgsFile" type="file" accept="image/*" multiple></label>
-      <label class="full">More image URLs <span>(one per line — added to the gallery)</span><textarea id="npImgsUrl" rows="2" placeholder="https://…"></textarea></label>
-      <div class="full"><span style="font-size:11.5px;font-weight:800;color:#5b4b41">Gallery images (click × to remove)</span><div class="ngal" id="npGalList"></div></div>
-      <div class="full mnote" id="npMoreNote"></div>
+    <div class="ap-top">
+      <span class="ap-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+      <div>
+        <h3>Admin Panel</h3>
+        <p class="mlead">Store ko yahan se aasani se edit karein — jo karna hai, neeche se choose karein.</p>
+      </div>
     </div>
-    <div class="mactions"><button type="button" data-close-modal>Cancel</button><button class="save" id="npSave" type="button">Add product</button></div>
+
+    <div class="ap-list">
+      <button class="ap-row primary" id="apAdd" type="button">
+        <span class="apic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="apt"><b>Add new laptop</b><small>Naya laptop add karein — photo upload karein, naam aur price likhein.</small></span>
+        <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="ap-row" id="apEdit" type="button">
+        <span class="apic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+        <span class="apt"><b>Edit text, photos &amp; prices</b><small>Page par jo bhi likha ya dikh raha hai, us par tap karke change karein.</small></span>
+        <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="ap-row" id="apCats" type="button">
+        <span class="apic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4L11 3.8H4v7l9.6 9.6a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+        <span class="apt"><b>Categories (filter buttons)</b><small>Laptops ke upar wale filter buttons — naya add karein, naam badlein ya delete karein.</small></span>
+        <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <div class="ap-guide">
+      <b>How to use — 4 easy steps</b>
+      <ol>
+        <li><b>Naya laptop add karna:</b> "Add new laptop" dabayein → Step 1 mein photo upload karein → naam aur price likh kar <b>Add laptop</b> dabayein.</li>
+        <li><b>Koi bhi text, photo ya price change karna:</b> "Edit text, photos &amp; prices" dabayein → phir page par jis cheez par tap karein, wo change ho jayegi.</li>
+        <li><b>Extra photos / description / delete:</b> laptop par tap karein → <b>Edit full laptop</b> → wahan gallery photos upload karein ya detail likhein.</li>
+        <li><b>Photo:</b> photo hamesha phone ya computer se <b>upload</b> hoti hai — koi link paste nahi karna.</li>
+      </ol>
+    </div>
+
+    <div class="ap-foot">
+      <button type="button" id="apCreds">Login &amp; password</button>
+      <button type="button" id="apReset">Reset all changes</button>
+      <button type="button" class="danger" id="apSignOut">Sign out</button>
+    </div>
   </div>
 </div>
 
+<!-- ADD / EDIT LAPTOP -->
+<div class="modal" id="productModal" aria-hidden="true">
+  <div class="mbd" data-close-modal></div>
+  <div class="mbox pm-box" role="dialog" aria-modal="true" aria-label="Add laptop">
+    <button class="mx" data-close-modal type="button" aria-label="Close">×</button>
+    <h3 id="npTitle">Add new laptop</h3>
+    <p class="mlead" id="npLead">Sirf 3 cheezein zaroori hain: photo, naam aur price. Baqi sab optional hai — khali chhod sakte hain.</p>
+
+    <div class="pm-step" id="npStepPhoto">
+      <div class="pm-stephead"><span class="pm-num">1</span><div><b>Laptop ki photo <em class="req">zaroori</em></b><small>Neeche wale box par tap karein aur phone ya computer se photo choose karein — ya photo ko box par drag &amp; drop karein.</small></div></div>
+      <div class="upbox" id="npUpBox" role="button" tabindex="0" aria-label="Upload laptop photo from phone or computer">
+        <input id="npImgFile" class="upfile" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
+        <span class="up-empty">
+          <span class="up-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg></span>
+          <b>Tap to upload laptop photo</b>
+          <small>JPG, PNG ya WebP · max 12 MB · photo automatically compress ho jati hai</small>
+        </span>
+        <span class="up-prev" id="npMainPrevWrap"><img id="npMainPrev" alt="Laptop photo preview"><em id="npChange">Tap to change photo</em></span>
+      </div>
+    </div>
+
+    <div class="pm-step">
+      <div class="pm-stephead"><span class="pm-num">2</span><div><b>Naam aur price <em class="req">zaroori</em></b><small>Laptop ka naam aur price likhein — sirf number likhein, jaise 1499.</small></div></div>
+      <div class="mform">
+        <label class="full">Laptop ka naam *<input id="npSeries" type="text" placeholder="e.g. Nova 15" autocomplete="off"><small class="fhint">Card aur homepage par ye naam dikhega. "JR" khud shuru mein lag jata hai.</small></label>
+        <label>Price (Rs) *<input id="npPrice" type="number" min="1" placeholder="e.g. 1499" inputmode="numeric"><small class="fhint">Sirf number likhein — jaise 1499</small></label>
+        <label>Colour / edition <span>(optional)</span><input id="npName" type="text" placeholder="e.g. Midnight" autocomplete="off"></label>
+      </div>
+    </div>
+
+    <div class="pm-step">
+      <div class="pm-stephead"><span class="pm-num">3</span><div><b>Extra photos <span class="opt">(optional)</span></b><small>Product page ki gallery mein dikhengi. Neeche wale button se ek saath kai photos upload kar sakte hain.</small></div></div>
+      <label class="upbtn lite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg>Add gallery photos<input id="npImgsFile" type="file" accept="image/*" multiple></label>
+      <div class="ngal" id="npGalList"></div>
+      <div class="mnote" id="npMoreNote"></div>
+    </div>
+
+    <div class="pm-step">
+      <div class="pm-stephead"><span class="pm-num">4</span><div><b>Specs aur category <span class="opt">(optional)</span></b><small>Khali chhod dein to standard specs likh di jayengi. Category tick karne se laptop us filter button mein dikhega.</small></div></div>
+      <div class="mform">
+        <label>Display / screen<input id="npDisplay" type="text" placeholder="15.6″ FHD · 120Hz" autocomplete="off"></label>
+        <label>Processor<input id="npChip" type="text" placeholder="JR X1 Pro" autocomplete="off"></label>
+        <label>RAM<input id="npRam" type="text" placeholder="16GB" autocomplete="off"></label>
+        <label>Storage<input id="npStorage" type="text" placeholder="512GB SSD" autocomplete="off"></label>
+        <div class="full mcats"><span>Show under these filter buttons <small>(jitni chahein tick karein)</small></span><div class="mchips" id="npCats"></div></div>
+        <label class="full mcheck"><input id="npNew" type="checkbox"> Mark as "New arrival" — card par New arrival ka tag dikhega</label>
+      </div>
+    </div>
+
+    <details class="pm-more">
+      <summary><span><b>More details &amp; description</b><small>Battery, weight, thickness, ports, tagline aur description — sab optional</small></span><i>+</i></summary>
+      <div class="mform pm-morebody">
+        <label>Battery<input id="npBattery" type="text" placeholder="Up to 12 hours" autocomplete="off"></label>
+        <label>Weight<input id="npWeight" type="text" placeholder="1.5 kg" autocomplete="off"></label>
+        <label>Thickness<input id="npThickness" type="text" placeholder="15 mm" autocomplete="off"></label>
+        <label>Ports<input id="npPorts" type="text" placeholder="USB-C · HDMI · audio" autocomplete="off"></label>
+        <label class="full">Tagline <span>(homepage par chhoti line)</span><input id="npTagline" type="text" placeholder="Fast. Clean. Ready." autocomplete="off"></label>
+        <label class="full">Description (product page) <span>pehli line heading banti hai; khali line = naya paragraph</span><textarea id="npDesc" rows="4" placeholder="About the Nova 15&#10;&#10;Buyers ke liye detail likhein…"></textarea></label>
+      </div>
+    </details>
+
+    <div class="mactions pm-actions"><button type="button" data-close-modal>Cancel</button><button class="save" id="npSave" type="button">Add laptop</button></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
 <div class="modal" id="catModal" aria-hidden="true">
   <div class="mbd" data-close-modal></div>
-  <div class="mbox" role="dialog" aria-modal="true" aria-label="Add category">
+  <div class="mbox" role="dialog" aria-modal="true" aria-label="Categories">
     <button class="mx" data-close-modal type="button" aria-label="Close">×</button>
-    <h3>Add category</h3>
-    <p class="mlead">A category becomes a filter button above the laptops, like "Gaming" or "HP". Tick products into it from the product form (Edit full product) or when adding a new one.</p>
-    <div class="mform"><label class="full">Category name *<input id="ncName" type="text" placeholder="e.g. Gaming laptops" maxlength="40"></label></div>
-    <div class="mactions"><button type="button" data-close-modal>Cancel</button><button class="save" id="ncSave" type="button">Add category</button></div>
+    <h3>Categories</h3>
+    <p class="mlead">Ye woh filter buttons hain jo laptops ke upar dikhte hain. Naya add karein, ya kisi ka naam badlein / delete karein. Kisi laptop ko category mein dikhane ke liye us laptop ko edit karein aur step 4 mein us category ko tick karein.</p>
+    <div class="cat-add">
+      <input id="ncName" type="text" placeholder="New category name — e.g. Gaming laptops" maxlength="40" autocomplete="off" aria-label="New category name">
+      <button class="save" id="ncSave" type="button">+ Add</button>
+    </div>
+    <div class="flab cat-lab">Existing categories <small>(change the name and press Enter to rename)</small></div>
+    <div class="cat-list" id="catList"></div>
+    <div class="mactions"><button type="button" data-close-modal>Done</button></div>
   </div>
 </div>
 
@@ -1523,7 +1745,7 @@ let CATS = DEFAULT_CATS.map(c => Object.assign({}, c));
 })();
 function saveAdminData(){
   try{ localStorage.setItem(LS, JSON.stringify({v:2, products:L, copy:COPY, cats:CATS})); return true; }
-  catch(e){ toast('Could not save — browser storage is full. Try a smaller image.'); return false; }
+  catch(e){ toast('Storage full! Photo thodi choti karein ya purani gallery photos remove karein.'); return false; }
 }
 function setCopyEl(el, val){ el.innerHTML = esc(val).replace(/\n/g,'<br>'); }
 const storeSrc = () => safeImgUrl(COPY['img.store']) || A.storePhoto || '';
@@ -2476,7 +2698,7 @@ function setSignedInUI(on){
 }
 function signOut(){
   isAdmin = false; setEditMode(false); setSignedInUI(false);
-  closeModal($('#credsModal')); toast('Signed out');
+  $$('.modal').forEach(closeModal); closeLogin(); toast('Signed out');
 }
 function openLogin(){
   $('#loginModal').classList.add('open'); $('#loginModal').setAttribute('aria-hidden', 'false');
@@ -2484,7 +2706,7 @@ function openLogin(){
   setTimeout(() => $('#loginUser').focus(), 60);
 }
 function closeLogin(){ $('#loginModal').classList.remove('open'); $('#loginModal').setAttribute('aria-hidden', 'true'); }
-$('#navSign').addEventListener('click', () => { if(isAdmin){ loadCreds(); openModal($('#credsModal')); } else openLogin(); });
+$('#navSign').addEventListener('click', () => { if(isAdmin) openAdmin(); else openLogin(); });
 $('#logClose').addEventListener('click', closeLogin);
 $('[data-closelogin]').addEventListener('click', closeLogin);
 $('#guestBtn').addEventListener('click', () => { closeLogin(); toast('Browsing as guest'); });
@@ -2495,8 +2717,9 @@ $('#loginForm').addEventListener('submit', e => {
   if(okUser && sameHash(hashPass(cr.s, p), cr.h)){
     isAdmin = true; closeLogin(); setSignedInUI(true);
     $('#loginUser').value = ''; $('#loginPass').value = '';
-    toast('Signed in as admin — tap the pencil button');
+    toast('Signed in — Admin Panel opened');
     $('#editFab').animate([{transform:'scale(.4)', opacity:0},{transform:'scale(1.15)', opacity:1},{transform:'scale(1)'}], {duration:650, easing:'cubic-bezier(.34,1.56,.64,1)'});
+    setTimeout(openAdmin, 200);
   } else { $('#logErr').textContent = 'Invalid username or password'; }
 });
 
@@ -2505,7 +2728,12 @@ function openModal(m){ m.classList.add('open'); m.setAttribute('aria-hidden', 'f
 function closeModal(m){ m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); }
 $$('.modal').forEach(m => m.addEventListener('click', e => { if(e.target.closest('[data-close-modal]') || e.target.classList.contains('mbd')) closeModal(m); }));
 
-/* edit mode */
+/* admin panel + edit mode */
+function openAdmin(){
+  if(!isAdmin) return;
+  closeEditPop();
+  openModal($('#adminPanel'));
+}
 function setEditMode(on){
   if(on && !isAdmin) return;
   editMode = !!on;
@@ -2514,35 +2742,66 @@ function setEditMode(on){
   const fab = $('#editFab');
   fab.classList.toggle('on', editMode);
   fab.setAttribute('aria-pressed', editMode ? 'true' : 'false');
-  fab.setAttribute('aria-label', editMode ? 'Finish editing' : 'Edit store');
-  fab.title = editMode ? 'Finish editing' : 'Edit store';
+  fab.setAttribute('aria-label', editMode ? 'Finish editing' : 'Open admin panel');
+  fab.title = editMode ? 'Finish editing' : 'Admin panel';
   closeEditPop();
   if(editMode){ stopAuto(); closeCart(); }
 }
-$('#editFab').addEventListener('click', () => setEditMode(!editMode));
-$('#ebDone').addEventListener('click', () => { setEditMode(false); toast('Edit mode off'); });
+$('#editFab').addEventListener('click', () => { if(editMode) setEditMode(false); else openAdmin(); });
+$('#ebDone').addEventListener('click', () => { setEditMode(false); toast('Editing finished — changes saved'); });
 $('#ebAdd').addEventListener('click', () => { closeEditPop(); openProductModal(null); });
-$('#ebCat').addEventListener('click', () => {
-  closeEditPop(); $('#ncName').value = '';
+$('#ebCat').addEventListener('click', () => { closeEditPop(); openCatModal(); });
+$('#ebHelp').addEventListener('click', openAdmin);
+
+/* admin panel buttons */
+$('#apAdd').addEventListener('click', () => { closeModal($('#adminPanel')); openProductModal(null); });
+$('#apEdit').addEventListener('click', () => { closeModal($('#adminPanel')); setEditMode(true); toast('Tap any text, photo or price on the page to edit it'); });
+$('#apCats').addEventListener('click', () => { closeModal($('#adminPanel')); openCatModal(); });
+$('#apCreds').addEventListener('click', () => { closeModal($('#adminPanel')); loadCreds(); openModal($('#credsModal')); });
+$('#apReset').addEventListener('click', () => {
+  if(confirm('Reset all changes (text, photos and added laptops) back to the original store?')){
+    try{ localStorage.removeItem(LS); }catch(e){}
+    location.reload();
+  }
+});
+$('#apSignOut').addEventListener('click', signOut);
+
+/* categories manager (add / rename / delete filter buttons) */
+function renderCatList(){
+  const box = $('#catList'); if(!box) return;
+  const list = CATS.filter(c => c.id !== 'all');
+  box.innerHTML = list.length ? list.map(c => '<div class="cat-row"><input type="text" value="' + esc(c.label) + '" maxlength="40" data-cat-ren="' + esc(c.id) + '" aria-label="Category name"><button type="button" data-cat-del="' + esc(c.id) + '" title="Delete category" aria-label="Delete category">×</button></div>').join('') : '<small class="cat-none">No categories yet — add one above.</small>';
+  box.querySelectorAll('[data-cat-ren]').forEach(inp => inp.addEventListener('change', () => {
+    const cat = CATS.find(c => c.id === inp.dataset.catRen); if(!cat) return;
+    const v = inp.value.trim();
+    if(!v){ inp.value = cat.label; toast('Category name cannot be empty'); return; }
+    if(CATS.some(c => c.id !== cat.id && c.label.toLowerCase() === v.toLowerCase())){ inp.value = cat.label; toast('That category already exists'); return; }
+    cat.label = v; saveAdminData(); renderChips(); renderCards(); toast('Category renamed');
+  }));
+  box.querySelectorAll('[data-cat-del]').forEach(b => b.addEventListener('click', () => {
+    const cat = CATS.find(c => c.id === b.dataset.catDel); if(!cat) return;
+    if(!confirm('Delete the "' + cat.label + '" button? Laptops stay in the store.')) return;
+    CATS = CATS.filter(c => c.id !== cat.id);
+    L.forEach(lp => { if(Array.isArray(lp.cats)) lp.cats = lp.cats.filter(id => id !== cat.id); });
+    if(cardFilter === cat.id) cardFilter = 'all';
+    saveAdminData(); renderChips(); renderCards(); renderCatList(); toast('Category deleted');
+  }));
+}
+function openCatModal(){
+  renderCatList(); $('#ncName').value = '';
   openModal($('#catModal'));
   setTimeout(() => $('#ncName').focus(), 60);
-});
+}
 $('#ncSave').addEventListener('click', () => {
   const name = $('#ncName').value.trim();
   if(!name){ toast('Enter a category name'); $('#ncName').focus(); return; }
   if(CATS.some(c => c.label.toLowerCase() === name.toLowerCase())){ toast('That category already exists'); return; }
   CATS.push({id:'c' + Date.now().toString(36) + Math.floor(Math.random()*1e4).toString(36), label:name, rule:''});
-  saveAdminData(); renderChips(); renderCards();
-  closeModal($('#catModal'));
-  toast('Category added — tick products into it from the product form');
+  saveAdminData(); renderChips(); renderCards(); renderCatList();
+  $('#ncName').value = ''; $('#ncName').focus();
+  toast('Category added — tick laptops into it from the laptop form');
 });
-$('#ebCreds').addEventListener('click', () => { closeEditPop(); loadCreds(); openModal($('#credsModal')); });
-$('#ebReset').addEventListener('click', () => {
-  if(confirm('Reset all edits (text, images and added products) back to the original store?')){
-    try{ localStorage.removeItem(LS); }catch(e){}
-    location.reload();
-  }
-});
+$('#ncName').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('#ncSave').click(); } });
 
 /* edit target resolution */
 const FIELDS = {
@@ -2596,17 +2855,17 @@ function closeEditPop(){
   const p = $('#editPop'); p.classList.remove('open'); p.setAttribute('aria-hidden', 'true');
   popCtx = null; popUploaded = null; popReset = false;
 }
-function compressImage(file, ok, fail){
+function compressImage(file, ok, fail, maxPx, quality){
   const rd = new FileReader();
   rd.onload = () => {
     const im = new Image();
     im.onload = () => {
-      const MAX = 1100; let w = im.width, h = im.height;
+      const MAX = maxPx || 1100, Q = quality || 0.86; let w = im.width, h = im.height;
       if(w > MAX || h > MAX){ const k = MAX / Math.max(w, h); w = Math.round(w*k); h = Math.round(h*k); }
       const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
       cv.getContext('2d').drawImage(im, 0, 0, w, h);
       let out = '';
-      try{ out = cv.toDataURL('image/webp', 0.86); }catch(e){}
+      try{ out = cv.toDataURL('image/webp', Q); }catch(e){}
       if(!out || out.indexOf('data:image/') !== 0 || out.length < 22) out = cv.toDataURL('image/jpeg', 0.82);
       ok(out);
     };
@@ -2636,18 +2895,17 @@ function openEditPop(el){
     else html += '<input id="epInput" type="' + (f && f.num ? 'number' : 'text') + '"' + (f && f.num ? ' min="1"' : '') + ' autocomplete="off">';
     html += '<div class="pacts"><button type="button" data-popx>Cancel</button><button class="save" type="button" id="epSave">Save</button></div>';
     if(spec.kind === 'field') html += '<button class="reset" type="button" id="epOpen">Open product page</button>';
-    if(spec.kind === 'field') html += '<button class="reset" type="button" id="epFull">Edit full product — description, gallery, categories…</button>';
+    if(spec.kind === 'field') html += '<button class="reset" type="button" id="epFull">Edit full laptop — description, photos, categories…</button>';
     if(spec.kind === 'field') html += '<button class="del" type="button" id="epDel">Delete this product</button>';
   } else {
     const cur = spec.logo ? (safeImgUrl(COPY['img.logo']) || '') : (spec.store ? ($('#storeImg').getAttribute('src') || '') : spec.lp.url);
     const name = spec.store ? 'Store photo' : (spec.logo ? 'Store logo' : (spec.lp.series + ' ' + spec.lp.name));
     html += '<div class="psub">' + esc(name) + '</div>' +
       '<img class="prev" id="epPrev" src="' + esc(cur) + '" alt="">' +
-      '<label class="efile">Upload image file<input id="epFile" type="file" accept="image/*"></label>' +
-      '<input id="epUrl" type="url" placeholder="Or paste an image URL — https://…" autocomplete="off">' +
-      '<div class="ehint">PNG, JPG or WebP up to 12 MB. Files are compressed automatically. The image is saved in this browser.</div>' +
-      '<button class="reset" type="button" id="epReset">Reset to original image</button>' +
-      '<div class="pacts"><button type="button" data-popx>Cancel</button><button class="save" type="button" id="epSave">Save image</button></div>';
+      '<label class="upbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg>Upload new photo<input id="epFile" type="file" accept="image/*"></label>' +
+      '<div class="ehint">Phone ya computer se photo choose karein (JPG, PNG ya WebP — max 12 MB). Photo automatically compress ho jati hai.</div>' +
+      '<button class="reset" type="button" id="epReset">Reset to original photo</button>' +
+      '<div class="pacts"><button type="button" data-popx>Cancel</button><button class="save" type="button" id="epSave">Save photo</button></div>';
   }
   pop.innerHTML = html;
   pop.querySelector('h4 span').textContent = spec.kind === 'cat' ? 'Edit category' : (spec.kind === 'copy' ? 'Edit text' : (spec.kind === 'field' ? FIELDS[spec.f].label : 'Change image'));
@@ -2668,18 +2926,24 @@ function openEditPop(el){
     setTimeout(() => { try{ inp.focus({preventScroll:true}); }catch(e){ inp.focus(); } if(inp.tagName !== 'TEXTAREA' && inp.select) inp.select(); }, 40);
   } else {
     const prev = $('#epPrev');
-    $('#epUrl').addEventListener('input', () => { const v = safeImgUrl($('#epUrl').value); if(v && !popUploaded){ popReset = false; prev.src = v; } });
-    $('#epFile').addEventListener('change', e => {
-      const file = e.target.files[0]; if(!file) return;
-      if(!file.type.startsWith('image/')){ toast('Please choose an image file'); return; }
-      if(file.size > 12*1024*1024){ toast('Image too large (max 12 MB)'); return; }
-      toast('Processing image…');
-      compressImage(file, src => { popUploaded = src; popReset = false; prev.src = src; toast('Image ready — press Save image'); }, () => toast('Could not read that image'));
+    const loadPopFile = file => {
+      if(!file) return;
+      if(!file.type || !file.type.startsWith('image/')){ toast('Sirf photo file choose karein (JPG, PNG ya WebP)'); return; }
+      if(file.size > 12*1024*1024){ toast('Photo bohat bari hai (max 12 MB) — chhoti photo choose karein'); return; }
+      toast('Photo upload ho rahi hai…');
+      compressImage(file, src => { popUploaded = src; popReset = false; prev.src = src; toast('Photo lag gayi — ab "Save photo" dabayein'); }, () => toast('Ye photo read nahi ho saki — doosri photo try karein'));
+    };
+    $('#epFile').addEventListener('change', e => { const file = e.target.files[0]; e.target.value = ''; loadPopFile(file); });
+    ['dragenter','dragover'].forEach(ev => prev.addEventListener(ev, e => { e.preventDefault(); prev.classList.add('drag'); }));
+    ['dragleave','dragend'].forEach(ev => prev.addEventListener(ev, () => prev.classList.remove('drag')));
+    prev.addEventListener('drop', e => {
+      e.preventDefault(); prev.classList.remove('drag');
+      const dt = e.dataTransfer; loadPopFile(dt && dt.files && dt.files[0]);
     });
     $('#epReset').addEventListener('click', () => {
-      popUploaded = null; popReset = true; $('#epUrl').value = '';
+      popUploaded = null; popReset = true;
       prev.src = spec.store ? storeSrc() : (spec.logo ? (safeImgUrl(COPY['img.logo']) || '') : ((BASE[spec.lp.id] || spec.lp).url));
-      toast('Will reset to original — press Save image');
+      toast('Original photo wapis aa jayegi — "Save photo" dabayein');
     });
     $('#epSave').addEventListener('click', saveImagePop);
   }
@@ -2722,22 +2986,19 @@ function saveTextPop(){
 function saveImagePop(){
   if(!popCtx || popCtx.kind !== 'image') return;
   const spec = popCtx;
-  const urlRaw = $('#epUrl') ? $('#epUrl').value.trim() : '';
-  const url = urlRaw ? safeImgUrl(urlRaw) : '';
-  if(urlRaw && !url){ toast('Enter a valid image URL (https://…) or upload a file'); return; }
-  const src = popUploaded || url;
+  const src = safeImgUrl(popUploaded) || '';
   const av = $('#avatar');
   if(spec.store){
     if(popReset){ delete COPY['img.store']; $('#storeImg').src = storeSrc(); if(av) av.src = avatarSrc(); }
     else if(src){ COPY['img.store'] = src; $('#storeImg').src = src; if(av) av.src = src; }
-    else { toast('Choose a file or paste an image URL'); return; }
+    else { toast('Pehle "Upload new photo" se photo choose karein'); return; }
     saveAdminData(); toast(popReset ? 'Store photo reset' : 'Store photo updated'); closeEditPop();
     return;
   }
   if(spec.logo){
     if(popReset){ delete COPY['img.logo']; }
     else if(src){ COPY['img.logo'] = src; }
-    else { toast('Choose a file or paste an image URL'); return; }
+    else { toast('Pehle "Upload new photo" se photo choose karein'); return; }
     applyCopy();
     saveAdminData();
     toast(popReset ? 'Logo reset' : 'Logo updated');
@@ -2748,11 +3009,11 @@ function saveImagePop(){
   if(popReset){
     const base = BASE[lp.id];
     if(base){ lp.url = base.url; lp.thumb = base.thumb; }
-    toast('Image reset to original');
+    toast('Photo original par reset ho gayi');
   } else {
-    if(!src){ toast('Choose a file or paste an image URL'); return; }
+    if(!src){ toast('Pehle "Upload new photo" se photo choose karein'); return; }
     lp.url = src; lp.thumb = src;
-    toast('Image updated');
+    toast('Photo update ho gayi');
   }
   saveAdminData();
   refreshProduct(lp);
@@ -2807,7 +3068,7 @@ document.addEventListener('click', e => {
   if(!editMode) return;
   const t = e.target;
   if(!(t instanceof Element)) return;
-  if(t.closest('#editBar, #editFab, .editpop, .modal, #loginModal, #toast, #pdp .tabbar, #pdpThumbs')) return;
+  if(t.closest('#editBar, #editFab, #waFab, .editpop, .modal, #loginModal, #toast, #pdp .tabbar, #pdpThumbs')) return;
   const ed = t.closest('[data-edit], [data-edit-img], [data-edit-cat]');
   if(ed){ e.preventDefault(); e.stopPropagation(); openEditPop(ed); return; }
   if(t.closest('a[href], .card, .rcard, .thumb, .sel .arrow, .quick, .heart, .addcart, .buynow, .pdpback, .pdpclose, .pdpicon, #heroDetails')){ e.preventDefault(); e.stopPropagation(); }
@@ -2819,100 +3080,122 @@ addEventListener('scroll', e => {
   closeEditPop();
 }, true);
 
-/* add / edit product modal */
-const NP_FIELDS = ['npSeries','npName','npPrice','npChip','npDisplay','npRam','npStorage','npBattery','npWeight','npThickness','npPorts','npTagline','npDesc','npImgUrl','npImgsUrl'];
+/* add / edit laptop modal (photo upload only — no image links) */
+const NP_FIELDS = ['npSeries','npName','npPrice','npChip','npDisplay','npRam','npStorage','npBattery','npWeight','npThickness','npPorts','npTagline','npDesc'];
 let npEditId = null, npMore = [];
 function npMoreNote(){
   const n = $('#npMoreNote'); if(!n) return;
-  n.textContent = npMore.length ? (npMore.length + ' gallery image' + (npMore.length > 1 ? 's' : '') + ' ready') : '';
+  n.textContent = npMore.length ? (npMore.length + ' gallery photo add ho gayi' + (npMore.length > 1 ? ' hain' : '') + ' — × dabakar hata sakte hain') : '';
 }
 function renderNpGal(){
   const box = $('#npGalList'); if(!box) return;
-  if(!npMore.length){ box.innerHTML = '<span class="gempty">No gallery images yet.</span>'; return; }
-  box.innerHTML = npMore.map((u, k) => '<span class="gitem"><img src="' + esc(u) + '" alt=""><button class="gx" type="button" data-rm-g="' + k + '" aria-label="Remove image">×</button></span>').join('');
+  if(!npMore.length){ box.innerHTML = '<span class="gempty">Abhi koi gallery photo nahi — upar wale button se upload karein (optional).</span>'; return; }
+  box.innerHTML = npMore.map((u, k) => '<span class="gitem"><img src="' + esc(u) + '" alt=""><button class="gx" type="button" data-rm-g="' + k + '" aria-label="Remove photo">×</button></span>').join('');
   box.querySelectorAll('[data-rm-g]').forEach(b => b.addEventListener('click', () => { npMore.splice(+b.dataset.rmG, 1); renderNpGal(); npMoreNote(); }));
 }
 function updateNpMainPrev(){
-  const w = $('#npMainPrevWrap'), img = $('#npMainPrev');
-  if(!w || !img) return;
-  const url = ($('#npImgUrl') && $('#npImgUrl').value.trim()) || '';
-  const src = npUploaded || (url ? safeImgUrl(url) : '');
-  if(src){ img.src = src; w.style.display = ''; } else { w.style.display = 'none'; }
+  const box = $('#npUpBox'), img = $('#npMainPrev');
+  if(!box || !img) return;
+  if(npUploaded){ img.src = npUploaded; box.classList.add('has'); }
+  else { img.removeAttribute('src'); box.classList.remove('has'); }
+}
+function npMainFile(file){
+  if(!file) return;
+  if(!file.type || !file.type.startsWith('image/')){ toast('Sirf photo file choose karein (JPG, PNG ya WebP)'); return; }
+  if(file.size > 12*1024*1024){ toast('Photo bohat bari hai (max 12 MB) — chhoti photo choose karein'); return; }
+  toast('Photo upload ho rahi hai…');
+  compressImage(file, src => {
+    npUploaded = src; updateNpMainPrev();
+    toast('Photo lag gayi — ab naam aur price likh kar ' + (npEditId ? '"Save changes"' : '"Add laptop"') + ' dabayein');
+  }, () => toast('Ye photo read nahi ho saki — doosri photo try karein'));
 }
 function renderNpCats(sel){
   const box = $('#npCats');
   const list = CATS.filter(c => c.id !== 'all');
-  box.innerHTML = list.length ? list.map(c => '<label data-cat="' + esc(c.id) + '"><input type="checkbox" value="' + esc(c.id) + '"' + (sel.includes(c.id) ? ' checked' : '') + '>' + esc(c.label) + '</label>').join('') : '<small style="color:#8a7d74">No categories yet — add one with "+ Category".</small>';
+  box.innerHTML = list.length ? list.map(c => '<label data-cat="' + esc(c.id) + '"><input type="checkbox" value="' + esc(c.id) + '"' + (sel.includes(c.id) ? ' checked' : '') + '>' + esc(c.label) + '</label>').join('') : '<small style="color:#8a7d74">Abhi koi category nahi — Admin Panel → Categories se add karein.</small>';
   box.querySelectorAll('label').forEach(l => { const inp = l.querySelector('input'); if(inp) l.classList.toggle('on', inp.checked); });
   box.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => inp.parentElement.classList.toggle('on', inp.checked)));
 }
 function openProductModal(lp){
   closeEditPop();
-  npEditId = lp ? lp.id : null; npUploaded = null; npMore = lp ? (lp.imgs || []).slice() : [];
+  npEditId = lp ? lp.id : null; npMore = lp ? (lp.imgs || []).slice() : [];
   NP_FIELDS.forEach(id => { const el = $('#' + id); if(el) el.value = ''; });
   $('#npImgFile').value = ''; $('#npImgsFile').value = '';
   const edit = !!lp;
-  const base = lp || L[0] || {};
+  const base = edit ? lp : {};
   const set = (id, v) => { const el = $('#' + id); if(el) el.value = v == null ? '' : v; };
-  set('npSeries', String(base.series || '').replace(/^JR\s*/i, ''));
-  set('npName', base.name || ''); set('npPrice', base.price || '');
+  set('npSeries', edit ? String(base.series || '').replace(/^JR\s*/i, '') : '');
+  set('npName', edit ? (base.name || '') : ''); set('npPrice', edit ? (base.price || '') : '');
   set('npChip', base.chip || ''); set('npDisplay', base.display || '');
   set('npRam', base.ram || ''); set('npStorage', base.storage || '');
   set('npBattery', base.battery || ''); set('npWeight', base.weight || '');
   set('npThickness', base.thickness || ''); set('npPorts', base.ports || '');
-  set('npTagline', base.tagline || ''); set('npDesc', lp ? (lp.desc || '') : '');
-  if(edit && base.url && String(base.url).indexOf('data:') === 0) npUploaded = base.url;
-  else if(edit && base.url) set('npImgUrl', base.url);
-  set('npImgsUrl', '');
+  set('npTagline', base.tagline || ''); set('npDesc', edit ? (lp.desc || '') : '');
+  npUploaded = edit ? (safeImgUrl(base.url) || null) : null;
   $('#npNew').checked = edit ? !!lp.isNew : true;
   renderNpCats(edit ? (base.cats || []) : []);
-  $('#productModal h3').textContent = edit ? 'Edit product' : 'Add new product';
-  $('#npLead').textContent = edit ? 'Change any detail. The collection, hero carousel, product page and search update straight away.' : 'It appears in the collection, the hero carousel and search straight away. Tick categories to show it under those filter buttons.';
-  $('#npSave').textContent = edit ? 'Save changes' : 'Add product';
+  $('#npTitle').textContent = edit ? 'Edit laptop' : 'Add new laptop';
+  $('#npLead').textContent = edit ? 'Koi bhi cheez badlein aur neeche "Save changes" dabayein.' : 'Sirf 3 cheezein zaroori hain: photo, naam aur price. Baqi sab optional hai — khali chhod sakte hain.';
+  $('#npSave').textContent = edit ? 'Save changes' : 'Add laptop';
+  const det = $('#productModal details'); if(det) det.open = false;
   renderNpGal(); updateNpMainPrev();
   npMoreNote();
   openModal($('#productModal'));
-  setTimeout(() => $('#npSeries').focus(), 60);
+  const box = $('#productModal .mbox'); if(box) box.scrollTop = 0;
+  requestAnimationFrame(() => { if(box) box.scrollTop = 0; });
+  setTimeout(() => { if(box) box.scrollTop = 0; if(!edit) $('#npUpBox').focus({preventScroll:true}); }, 60);
 }
-$('#npImgFile').addEventListener('change', e => {
-  const file = e.target.files[0]; if(!file) return;
-  if(!file.type.startsWith('image/')){ toast('Please choose an image file'); return; }
-  if(file.size > 12*1024*1024){ toast('Image too large (max 12 MB)'); return; }
-  toast('Processing image…');
-  compressImage(file, src => { npUploaded = src; updateNpMainPrev(); toast('Main image ready — press ' + (npEditId ? 'Save changes' : 'Add product')); }, () => toast('Could not read that image'));
-});
-$('#npImgUrl').addEventListener('input', updateNpMainPrev);
+$('#npImgFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; npMainFile(f); });
+(function(){
+  const box = $('#npUpBox'); if(!box) return;
+  box.addEventListener('click', () => $('#npImgFile').click());
+  box.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('#npImgFile').click(); } });
+  ['dragenter','dragover'].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.add('drag'); }));
+  ['dragleave','dragend'].forEach(ev => box.addEventListener(ev, () => box.classList.remove('drag')));
+  box.addEventListener('drop', e => {
+    e.preventDefault(); box.classList.remove('drag');
+    const dt = e.dataTransfer; npMainFile(dt && dt.files && dt.files[0]);
+  });
+})();
 $('#npImgsFile').addEventListener('change', e => {
   const files = Array.from(e.target.files || []); e.target.value = '';
-  const good = files.filter(f => f.type.startsWith('image/') && f.size > 0 && f.size <= 12*1024*1024);
-  if(!good.length){ if(files.length) toast('Choose image files up to 12 MB'); return; }
-  let left = good.length, failed = 0;
-  toast('Processing ' + good.length + ' image' + (good.length > 1 ? 's' : '') + '…');
-  good.forEach(f => compressImage(f, src => { npMore.push(src); renderNpGal(); npMoreNote(); if(--left === 0) toast('Gallery images ready — press ' + (npEditId ? 'Save changes' : 'Add product')); },
-    () => { failed++; if(--left === 0) toast(failed + ' image' + (failed > 1 ? 's' : '') + ' could not be read'); }));
+  if(!files.length) return;
+  const good = files.filter(f => f.type && f.type.startsWith('image/') && f.size > 0 && f.size <= 12*1024*1024);
+  if(!good.length){ toast('Sirf photos choose karein (JPG, PNG ya WebP — max 12 MB)'); return; }
+  const skipped = files.length - good.length;
+  let pending = good.length, added = 0, failed = 0;
+  toast('Photos upload ho rahi hain (' + good.length + ')…');
+  const finish = () => {
+    if(pending > 0) return;
+    if(added) toast(added + ' gallery photo add ho gayi' + (failed ? ' (' + failed + ' read nahi hui)' : '') + (skipped ? ' (' + skipped + ' skip hui)' : '') + ' — ' + (npEditId ? '"Save changes"' : '"Add laptop"') + ' dabayein');
+    else toast('Photos read nahi ho sakin — doosri photos try karein');
+  };
+  good.forEach(f => compressImage(f, src => { added++; pending--; npMore.push(src); renderNpGal(); npMoreNote(); finish(); },
+    () => { failed++; pending--; finish(); }, 900, 0.82));
 });
 $('#npSave').addEventListener('click', () => {
-  const series = $('#npSeries').value.trim(), price = parseInt($('#npPrice').value, 10);
-  if(!series){ toast('Title is required'); $('#npSeries').focus(); return; }
-  if(!price || price < 1){ toast('Enter a valid price'); $('#npPrice').focus(); return; }
   const editing = npEditId ? L.find(x => x.id === npEditId) : null;
+  const series = $('#npSeries').value.trim(), price = parseInt($('#npPrice').value, 10);
+  if(!npUploaded && !editing){
+    toast('Pehle Step 1 mein laptop ki photo upload karein');
+    const box = $('#npUpBox'); if(box && box.scrollIntoView) box.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  if(!series){ toast('Laptop ka naam likhein (Step 2)'); $('#npSeries').focus(); return; }
+  if(!price || price < 1){ toast('Sahi price likhein — sirf number, jaise 1499 (Step 2)'); $('#npPrice').focus(); return; }
   const base = editing || L[0] || {};
   const display = $('#npDisplay').value.trim() || base.display || '15.6″ FHD · 144Hz';
   const chip = $('#npChip').value.trim() || base.chip || 'JR X1 Pro';
   const ram = $('#npRam').value.trim() || base.ram || '16GB';
   const storage = $('#npStorage').value.trim() || base.storage || '512GB SSD';
-  const urlRaw = $('#npImgUrl').value.trim();
-  if(urlRaw && !npUploaded && !safeImgUrl(urlRaw)){ toast('Enter a valid image URL (https://…) or upload a file'); $('#npImgUrl').focus(); return; }
-  const moreRaw = $('#npImgsUrl').value.split(/\n+/).map(x => x.trim()).filter(Boolean);
-  const moreUrls = [];
-  for(const u of moreRaw){ const s2 = safeImgUrl(u); if(!s2){ toast('One of the gallery image URLs is not valid (use https://…)'); $('#npImgsUrl').focus(); return; } moreUrls.push(s2); }
-  const allMore = npMore.concat(moreUrls);
-  const img = npUploaded || safeImgUrl(urlRaw) || (editing ? editing.url : (base.thumb || base.url || ''));
+  const img = npUploaded || (editing ? editing.url : '');
   const catIds = Array.from($('#npCats').querySelectorAll('input:checked')).map(i => i.value);
   const desc = $('#npDesc').value.replace(/\r/g, '').trim();
   const keys = Object.keys(THEMES);
   const fullSeries = /^JR /i.test(series) ? ('JR ' + series.replace(/^JR\s*/i, '')) : ('JR ' + series);
+  const adding = !editing;
   const lp = editing || {id:uid(), key:keys[L.length % keys.length]};
+  const snap = editing ? Object.assign({}, editing) : null;
   lp.name = $('#npName').value.trim() || (editing ? editing.name : 'New');
   lp.price = price;
   lp.series = fullSeries;
@@ -2926,19 +3209,24 @@ $('#npSave').addEventListener('click', () => {
   lp.tagline = $('#npTagline').value.trim() || (editing ? editing.tagline : 'Built for everyday work.');
   lp.specs = display + ' · ' + chip + ' · ' + ram + ' · ' + storage;
   lp.url = img; lp.thumb = img;
-  lp.imgs = allMore;
+  lp.imgs = npMore.slice();
   lp.cats = catIds;
   lp.isNew = $('#npNew').checked;
   if(desc) lp.desc = desc; else delete lp.desc;
-  if(!editing) L.push(lp);
-  saveAdminData();
+  if(adding) L.push(lp);
+  if(!saveAdminData()){
+    if(adding) L.pop();
+    else if(snap){ Object.keys(lp).forEach(k => { delete lp[k]; }); Object.assign(lp, snap); }
+    return;
+  }
   closeModal($('#productModal'));
   if(editing){
     refreshProduct(lp);
-    toast('Product updated');
+    toast('Laptop update ho gaya');
   } else {
+    if(cardFilter !== 'all' || cardQuery){ cardFilter = 'all'; cardQuery = ''; $('#shopSearch').value = ''; }
     rebuildHero(); renderChips(); renderCards();
-    toast('Product added — now in the collection');
+    toast('Laptop add ho gaya — collection mein aa gaya');
   }
 });
 

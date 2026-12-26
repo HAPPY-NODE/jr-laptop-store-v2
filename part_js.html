@@ -62,7 +62,7 @@ let CATS = DEFAULT_CATS.map(c => Object.assign({}, c));
 })();
 function saveAdminData(){
   try{ localStorage.setItem(LS, JSON.stringify({v:2, products:L, copy:COPY, cats:CATS})); return true; }
-  catch(e){ toast('Could not save — browser storage is full. Try a smaller image.'); return false; }
+  catch(e){ toast('Storage full! Photo thodi choti karein ya purani gallery photos remove karein.'); return false; }
 }
 function setCopyEl(el, val){ el.innerHTML = esc(val).replace(/\n/g,'<br>'); }
 const storeSrc = () => safeImgUrl(COPY['img.store']) || A.storePhoto || '';
@@ -1015,7 +1015,7 @@ function setSignedInUI(on){
 }
 function signOut(){
   isAdmin = false; setEditMode(false); setSignedInUI(false);
-  closeModal($('#credsModal')); toast('Signed out');
+  $$('.modal').forEach(closeModal); closeLogin(); toast('Signed out');
 }
 function openLogin(){
   $('#loginModal').classList.add('open'); $('#loginModal').setAttribute('aria-hidden', 'false');
@@ -1023,7 +1023,7 @@ function openLogin(){
   setTimeout(() => $('#loginUser').focus(), 60);
 }
 function closeLogin(){ $('#loginModal').classList.remove('open'); $('#loginModal').setAttribute('aria-hidden', 'true'); }
-$('#navSign').addEventListener('click', () => { if(isAdmin){ loadCreds(); openModal($('#credsModal')); } else openLogin(); });
+$('#navSign').addEventListener('click', () => { if(isAdmin) openAdmin(); else openLogin(); });
 $('#logClose').addEventListener('click', closeLogin);
 $('[data-closelogin]').addEventListener('click', closeLogin);
 $('#guestBtn').addEventListener('click', () => { closeLogin(); toast('Browsing as guest'); });
@@ -1034,8 +1034,9 @@ $('#loginForm').addEventListener('submit', e => {
   if(okUser && sameHash(hashPass(cr.s, p), cr.h)){
     isAdmin = true; closeLogin(); setSignedInUI(true);
     $('#loginUser').value = ''; $('#loginPass').value = '';
-    toast('Signed in as admin — tap the pencil button');
+    toast('Signed in — Admin Panel opened');
     $('#editFab').animate([{transform:'scale(.4)', opacity:0},{transform:'scale(1.15)', opacity:1},{transform:'scale(1)'}], {duration:650, easing:'cubic-bezier(.34,1.56,.64,1)'});
+    setTimeout(openAdmin, 200);
   } else { $('#logErr').textContent = 'Invalid username or password'; }
 });
 
@@ -1044,7 +1045,12 @@ function openModal(m){ m.classList.add('open'); m.setAttribute('aria-hidden', 'f
 function closeModal(m){ m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); }
 $$('.modal').forEach(m => m.addEventListener('click', e => { if(e.target.closest('[data-close-modal]') || e.target.classList.contains('mbd')) closeModal(m); }));
 
-/* edit mode */
+/* admin panel + edit mode */
+function openAdmin(){
+  if(!isAdmin) return;
+  closeEditPop();
+  openModal($('#adminPanel'));
+}
 function setEditMode(on){
   if(on && !isAdmin) return;
   editMode = !!on;
@@ -1053,35 +1059,66 @@ function setEditMode(on){
   const fab = $('#editFab');
   fab.classList.toggle('on', editMode);
   fab.setAttribute('aria-pressed', editMode ? 'true' : 'false');
-  fab.setAttribute('aria-label', editMode ? 'Finish editing' : 'Edit store');
-  fab.title = editMode ? 'Finish editing' : 'Edit store';
+  fab.setAttribute('aria-label', editMode ? 'Finish editing' : 'Open admin panel');
+  fab.title = editMode ? 'Finish editing' : 'Admin panel';
   closeEditPop();
   if(editMode){ stopAuto(); closeCart(); }
 }
-$('#editFab').addEventListener('click', () => setEditMode(!editMode));
-$('#ebDone').addEventListener('click', () => { setEditMode(false); toast('Edit mode off'); });
+$('#editFab').addEventListener('click', () => { if(editMode) setEditMode(false); else openAdmin(); });
+$('#ebDone').addEventListener('click', () => { setEditMode(false); toast('Editing finished — changes saved'); });
 $('#ebAdd').addEventListener('click', () => { closeEditPop(); openProductModal(null); });
-$('#ebCat').addEventListener('click', () => {
-  closeEditPop(); $('#ncName').value = '';
+$('#ebCat').addEventListener('click', () => { closeEditPop(); openCatModal(); });
+$('#ebHelp').addEventListener('click', openAdmin);
+
+/* admin panel buttons */
+$('#apAdd').addEventListener('click', () => { closeModal($('#adminPanel')); openProductModal(null); });
+$('#apEdit').addEventListener('click', () => { closeModal($('#adminPanel')); setEditMode(true); toast('Tap any text, photo or price on the page to edit it'); });
+$('#apCats').addEventListener('click', () => { closeModal($('#adminPanel')); openCatModal(); });
+$('#apCreds').addEventListener('click', () => { closeModal($('#adminPanel')); loadCreds(); openModal($('#credsModal')); });
+$('#apReset').addEventListener('click', () => {
+  if(confirm('Reset all changes (text, photos and added laptops) back to the original store?')){
+    try{ localStorage.removeItem(LS); }catch(e){}
+    location.reload();
+  }
+});
+$('#apSignOut').addEventListener('click', signOut);
+
+/* categories manager (add / rename / delete filter buttons) */
+function renderCatList(){
+  const box = $('#catList'); if(!box) return;
+  const list = CATS.filter(c => c.id !== 'all');
+  box.innerHTML = list.length ? list.map(c => '<div class="cat-row"><input type="text" value="' + esc(c.label) + '" maxlength="40" data-cat-ren="' + esc(c.id) + '" aria-label="Category name"><button type="button" data-cat-del="' + esc(c.id) + '" title="Delete category" aria-label="Delete category">×</button></div>').join('') : '<small class="cat-none">No categories yet — add one above.</small>';
+  box.querySelectorAll('[data-cat-ren]').forEach(inp => inp.addEventListener('change', () => {
+    const cat = CATS.find(c => c.id === inp.dataset.catRen); if(!cat) return;
+    const v = inp.value.trim();
+    if(!v){ inp.value = cat.label; toast('Category name cannot be empty'); return; }
+    if(CATS.some(c => c.id !== cat.id && c.label.toLowerCase() === v.toLowerCase())){ inp.value = cat.label; toast('That category already exists'); return; }
+    cat.label = v; saveAdminData(); renderChips(); renderCards(); toast('Category renamed');
+  }));
+  box.querySelectorAll('[data-cat-del]').forEach(b => b.addEventListener('click', () => {
+    const cat = CATS.find(c => c.id === b.dataset.catDel); if(!cat) return;
+    if(!confirm('Delete the "' + cat.label + '" button? Laptops stay in the store.')) return;
+    CATS = CATS.filter(c => c.id !== cat.id);
+    L.forEach(lp => { if(Array.isArray(lp.cats)) lp.cats = lp.cats.filter(id => id !== cat.id); });
+    if(cardFilter === cat.id) cardFilter = 'all';
+    saveAdminData(); renderChips(); renderCards(); renderCatList(); toast('Category deleted');
+  }));
+}
+function openCatModal(){
+  renderCatList(); $('#ncName').value = '';
   openModal($('#catModal'));
   setTimeout(() => $('#ncName').focus(), 60);
-});
+}
 $('#ncSave').addEventListener('click', () => {
   const name = $('#ncName').value.trim();
   if(!name){ toast('Enter a category name'); $('#ncName').focus(); return; }
   if(CATS.some(c => c.label.toLowerCase() === name.toLowerCase())){ toast('That category already exists'); return; }
   CATS.push({id:'c' + Date.now().toString(36) + Math.floor(Math.random()*1e4).toString(36), label:name, rule:''});
-  saveAdminData(); renderChips(); renderCards();
-  closeModal($('#catModal'));
-  toast('Category added — tick products into it from the product form');
+  saveAdminData(); renderChips(); renderCards(); renderCatList();
+  $('#ncName').value = ''; $('#ncName').focus();
+  toast('Category added — tick laptops into it from the laptop form');
 });
-$('#ebCreds').addEventListener('click', () => { closeEditPop(); loadCreds(); openModal($('#credsModal')); });
-$('#ebReset').addEventListener('click', () => {
-  if(confirm('Reset all edits (text, images and added products) back to the original store?')){
-    try{ localStorage.removeItem(LS); }catch(e){}
-    location.reload();
-  }
-});
+$('#ncName').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('#ncSave').click(); } });
 
 /* edit target resolution */
 const FIELDS = {
@@ -1135,17 +1172,17 @@ function closeEditPop(){
   const p = $('#editPop'); p.classList.remove('open'); p.setAttribute('aria-hidden', 'true');
   popCtx = null; popUploaded = null; popReset = false;
 }
-function compressImage(file, ok, fail){
+function compressImage(file, ok, fail, maxPx, quality){
   const rd = new FileReader();
   rd.onload = () => {
     const im = new Image();
     im.onload = () => {
-      const MAX = 1100; let w = im.width, h = im.height;
+      const MAX = maxPx || 1100, Q = quality || 0.86; let w = im.width, h = im.height;
       if(w > MAX || h > MAX){ const k = MAX / Math.max(w, h); w = Math.round(w*k); h = Math.round(h*k); }
       const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
       cv.getContext('2d').drawImage(im, 0, 0, w, h);
       let out = '';
-      try{ out = cv.toDataURL('image/webp', 0.86); }catch(e){}
+      try{ out = cv.toDataURL('image/webp', Q); }catch(e){}
       if(!out || out.indexOf('data:image/') !== 0 || out.length < 22) out = cv.toDataURL('image/jpeg', 0.82);
       ok(out);
     };
@@ -1175,18 +1212,17 @@ function openEditPop(el){
     else html += '<input id="epInput" type="' + (f && f.num ? 'number' : 'text') + '"' + (f && f.num ? ' min="1"' : '') + ' autocomplete="off">';
     html += '<div class="pacts"><button type="button" data-popx>Cancel</button><button class="save" type="button" id="epSave">Save</button></div>';
     if(spec.kind === 'field') html += '<button class="reset" type="button" id="epOpen">Open product page</button>';
-    if(spec.kind === 'field') html += '<button class="reset" type="button" id="epFull">Edit full product — description, gallery, categories…</button>';
+    if(spec.kind === 'field') html += '<button class="reset" type="button" id="epFull">Edit full laptop — description, photos, categories…</button>';
     if(spec.kind === 'field') html += '<button class="del" type="button" id="epDel">Delete this product</button>';
   } else {
     const cur = spec.logo ? (safeImgUrl(COPY['img.logo']) || '') : (spec.store ? ($('#storeImg').getAttribute('src') || '') : spec.lp.url);
     const name = spec.store ? 'Store photo' : (spec.logo ? 'Store logo' : (spec.lp.series + ' ' + spec.lp.name));
     html += '<div class="psub">' + esc(name) + '</div>' +
       '<img class="prev" id="epPrev" src="' + esc(cur) + '" alt="">' +
-      '<label class="efile">Upload image file<input id="epFile" type="file" accept="image/*"></label>' +
-      '<input id="epUrl" type="url" placeholder="Or paste an image URL — https://…" autocomplete="off">' +
-      '<div class="ehint">PNG, JPG or WebP up to 12 MB. Files are compressed automatically. The image is saved in this browser.</div>' +
-      '<button class="reset" type="button" id="epReset">Reset to original image</button>' +
-      '<div class="pacts"><button type="button" data-popx>Cancel</button><button class="save" type="button" id="epSave">Save image</button></div>';
+      '<label class="upbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg>Upload new photo<input id="epFile" type="file" accept="image/*"></label>' +
+      '<div class="ehint">Phone ya computer se photo choose karein (JPG, PNG ya WebP — max 12 MB). Photo automatically compress ho jati hai.</div>' +
+      '<button class="reset" type="button" id="epReset">Reset to original photo</button>' +
+      '<div class="pacts"><button type="button" data-popx>Cancel</button><button class="save" type="button" id="epSave">Save photo</button></div>';
   }
   pop.innerHTML = html;
   pop.querySelector('h4 span').textContent = spec.kind === 'cat' ? 'Edit category' : (spec.kind === 'copy' ? 'Edit text' : (spec.kind === 'field' ? FIELDS[spec.f].label : 'Change image'));
@@ -1207,18 +1243,24 @@ function openEditPop(el){
     setTimeout(() => { try{ inp.focus({preventScroll:true}); }catch(e){ inp.focus(); } if(inp.tagName !== 'TEXTAREA' && inp.select) inp.select(); }, 40);
   } else {
     const prev = $('#epPrev');
-    $('#epUrl').addEventListener('input', () => { const v = safeImgUrl($('#epUrl').value); if(v && !popUploaded){ popReset = false; prev.src = v; } });
-    $('#epFile').addEventListener('change', e => {
-      const file = e.target.files[0]; if(!file) return;
-      if(!file.type.startsWith('image/')){ toast('Please choose an image file'); return; }
-      if(file.size > 12*1024*1024){ toast('Image too large (max 12 MB)'); return; }
-      toast('Processing image…');
-      compressImage(file, src => { popUploaded = src; popReset = false; prev.src = src; toast('Image ready — press Save image'); }, () => toast('Could not read that image'));
+    const loadPopFile = file => {
+      if(!file) return;
+      if(!file.type || !file.type.startsWith('image/')){ toast('Sirf photo file choose karein (JPG, PNG ya WebP)'); return; }
+      if(file.size > 12*1024*1024){ toast('Photo bohat bari hai (max 12 MB) — chhoti photo choose karein'); return; }
+      toast('Photo upload ho rahi hai…');
+      compressImage(file, src => { popUploaded = src; popReset = false; prev.src = src; toast('Photo lag gayi — ab "Save photo" dabayein'); }, () => toast('Ye photo read nahi ho saki — doosri photo try karein'));
+    };
+    $('#epFile').addEventListener('change', e => { const file = e.target.files[0]; e.target.value = ''; loadPopFile(file); });
+    ['dragenter','dragover'].forEach(ev => prev.addEventListener(ev, e => { e.preventDefault(); prev.classList.add('drag'); }));
+    ['dragleave','dragend'].forEach(ev => prev.addEventListener(ev, () => prev.classList.remove('drag')));
+    prev.addEventListener('drop', e => {
+      e.preventDefault(); prev.classList.remove('drag');
+      const dt = e.dataTransfer; loadPopFile(dt && dt.files && dt.files[0]);
     });
     $('#epReset').addEventListener('click', () => {
-      popUploaded = null; popReset = true; $('#epUrl').value = '';
+      popUploaded = null; popReset = true;
       prev.src = spec.store ? storeSrc() : (spec.logo ? (safeImgUrl(COPY['img.logo']) || '') : ((BASE[spec.lp.id] || spec.lp).url));
-      toast('Will reset to original — press Save image');
+      toast('Original photo wapis aa jayegi — "Save photo" dabayein');
     });
     $('#epSave').addEventListener('click', saveImagePop);
   }
@@ -1261,22 +1303,19 @@ function saveTextPop(){
 function saveImagePop(){
   if(!popCtx || popCtx.kind !== 'image') return;
   const spec = popCtx;
-  const urlRaw = $('#epUrl') ? $('#epUrl').value.trim() : '';
-  const url = urlRaw ? safeImgUrl(urlRaw) : '';
-  if(urlRaw && !url){ toast('Enter a valid image URL (https://…) or upload a file'); return; }
-  const src = popUploaded || url;
+  const src = safeImgUrl(popUploaded) || '';
   const av = $('#avatar');
   if(spec.store){
     if(popReset){ delete COPY['img.store']; $('#storeImg').src = storeSrc(); if(av) av.src = avatarSrc(); }
     else if(src){ COPY['img.store'] = src; $('#storeImg').src = src; if(av) av.src = src; }
-    else { toast('Choose a file or paste an image URL'); return; }
+    else { toast('Pehle "Upload new photo" se photo choose karein'); return; }
     saveAdminData(); toast(popReset ? 'Store photo reset' : 'Store photo updated'); closeEditPop();
     return;
   }
   if(spec.logo){
     if(popReset){ delete COPY['img.logo']; }
     else if(src){ COPY['img.logo'] = src; }
-    else { toast('Choose a file or paste an image URL'); return; }
+    else { toast('Pehle "Upload new photo" se photo choose karein'); return; }
     applyCopy();
     saveAdminData();
     toast(popReset ? 'Logo reset' : 'Logo updated');
@@ -1287,11 +1326,11 @@ function saveImagePop(){
   if(popReset){
     const base = BASE[lp.id];
     if(base){ lp.url = base.url; lp.thumb = base.thumb; }
-    toast('Image reset to original');
+    toast('Photo original par reset ho gayi');
   } else {
-    if(!src){ toast('Choose a file or paste an image URL'); return; }
+    if(!src){ toast('Pehle "Upload new photo" se photo choose karein'); return; }
     lp.url = src; lp.thumb = src;
-    toast('Image updated');
+    toast('Photo update ho gayi');
   }
   saveAdminData();
   refreshProduct(lp);
@@ -1346,7 +1385,7 @@ document.addEventListener('click', e => {
   if(!editMode) return;
   const t = e.target;
   if(!(t instanceof Element)) return;
-  if(t.closest('#editBar, #editFab, .editpop, .modal, #loginModal, #toast, #pdp .tabbar, #pdpThumbs')) return;
+  if(t.closest('#editBar, #editFab, #waFab, .editpop, .modal, #loginModal, #toast, #pdp .tabbar, #pdpThumbs')) return;
   const ed = t.closest('[data-edit], [data-edit-img], [data-edit-cat]');
   if(ed){ e.preventDefault(); e.stopPropagation(); openEditPop(ed); return; }
   if(t.closest('a[href], .card, .rcard, .thumb, .sel .arrow, .quick, .heart, .addcart, .buynow, .pdpback, .pdpclose, .pdpicon, #heroDetails')){ e.preventDefault(); e.stopPropagation(); }
@@ -1358,100 +1397,122 @@ addEventListener('scroll', e => {
   closeEditPop();
 }, true);
 
-/* add / edit product modal */
-const NP_FIELDS = ['npSeries','npName','npPrice','npChip','npDisplay','npRam','npStorage','npBattery','npWeight','npThickness','npPorts','npTagline','npDesc','npImgUrl','npImgsUrl'];
+/* add / edit laptop modal (photo upload only — no image links) */
+const NP_FIELDS = ['npSeries','npName','npPrice','npChip','npDisplay','npRam','npStorage','npBattery','npWeight','npThickness','npPorts','npTagline','npDesc'];
 let npEditId = null, npMore = [];
 function npMoreNote(){
   const n = $('#npMoreNote'); if(!n) return;
-  n.textContent = npMore.length ? (npMore.length + ' gallery image' + (npMore.length > 1 ? 's' : '') + ' ready') : '';
+  n.textContent = npMore.length ? (npMore.length + ' gallery photo add ho gayi' + (npMore.length > 1 ? ' hain' : '') + ' — × dabakar hata sakte hain') : '';
 }
 function renderNpGal(){
   const box = $('#npGalList'); if(!box) return;
-  if(!npMore.length){ box.innerHTML = '<span class="gempty">No gallery images yet.</span>'; return; }
-  box.innerHTML = npMore.map((u, k) => '<span class="gitem"><img src="' + esc(u) + '" alt=""><button class="gx" type="button" data-rm-g="' + k + '" aria-label="Remove image">×</button></span>').join('');
+  if(!npMore.length){ box.innerHTML = '<span class="gempty">Abhi koi gallery photo nahi — upar wale button se upload karein (optional).</span>'; return; }
+  box.innerHTML = npMore.map((u, k) => '<span class="gitem"><img src="' + esc(u) + '" alt=""><button class="gx" type="button" data-rm-g="' + k + '" aria-label="Remove photo">×</button></span>').join('');
   box.querySelectorAll('[data-rm-g]').forEach(b => b.addEventListener('click', () => { npMore.splice(+b.dataset.rmG, 1); renderNpGal(); npMoreNote(); }));
 }
 function updateNpMainPrev(){
-  const w = $('#npMainPrevWrap'), img = $('#npMainPrev');
-  if(!w || !img) return;
-  const url = ($('#npImgUrl') && $('#npImgUrl').value.trim()) || '';
-  const src = npUploaded || (url ? safeImgUrl(url) : '');
-  if(src){ img.src = src; w.style.display = ''; } else { w.style.display = 'none'; }
+  const box = $('#npUpBox'), img = $('#npMainPrev');
+  if(!box || !img) return;
+  if(npUploaded){ img.src = npUploaded; box.classList.add('has'); }
+  else { img.removeAttribute('src'); box.classList.remove('has'); }
+}
+function npMainFile(file){
+  if(!file) return;
+  if(!file.type || !file.type.startsWith('image/')){ toast('Sirf photo file choose karein (JPG, PNG ya WebP)'); return; }
+  if(file.size > 12*1024*1024){ toast('Photo bohat bari hai (max 12 MB) — chhoti photo choose karein'); return; }
+  toast('Photo upload ho rahi hai…');
+  compressImage(file, src => {
+    npUploaded = src; updateNpMainPrev();
+    toast('Photo lag gayi — ab naam aur price likh kar ' + (npEditId ? '"Save changes"' : '"Add laptop"') + ' dabayein');
+  }, () => toast('Ye photo read nahi ho saki — doosri photo try karein'));
 }
 function renderNpCats(sel){
   const box = $('#npCats');
   const list = CATS.filter(c => c.id !== 'all');
-  box.innerHTML = list.length ? list.map(c => '<label data-cat="' + esc(c.id) + '"><input type="checkbox" value="' + esc(c.id) + '"' + (sel.includes(c.id) ? ' checked' : '') + '>' + esc(c.label) + '</label>').join('') : '<small style="color:#8a7d74">No categories yet — add one with "+ Category".</small>';
+  box.innerHTML = list.length ? list.map(c => '<label data-cat="' + esc(c.id) + '"><input type="checkbox" value="' + esc(c.id) + '"' + (sel.includes(c.id) ? ' checked' : '') + '>' + esc(c.label) + '</label>').join('') : '<small style="color:#8a7d74">Abhi koi category nahi — Admin Panel → Categories se add karein.</small>';
   box.querySelectorAll('label').forEach(l => { const inp = l.querySelector('input'); if(inp) l.classList.toggle('on', inp.checked); });
   box.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => inp.parentElement.classList.toggle('on', inp.checked)));
 }
 function openProductModal(lp){
   closeEditPop();
-  npEditId = lp ? lp.id : null; npUploaded = null; npMore = lp ? (lp.imgs || []).slice() : [];
+  npEditId = lp ? lp.id : null; npMore = lp ? (lp.imgs || []).slice() : [];
   NP_FIELDS.forEach(id => { const el = $('#' + id); if(el) el.value = ''; });
   $('#npImgFile').value = ''; $('#npImgsFile').value = '';
   const edit = !!lp;
-  const base = lp || L[0] || {};
+  const base = edit ? lp : {};
   const set = (id, v) => { const el = $('#' + id); if(el) el.value = v == null ? '' : v; };
-  set('npSeries', String(base.series || '').replace(/^JR\s*/i, ''));
-  set('npName', base.name || ''); set('npPrice', base.price || '');
+  set('npSeries', edit ? String(base.series || '').replace(/^JR\s*/i, '') : '');
+  set('npName', edit ? (base.name || '') : ''); set('npPrice', edit ? (base.price || '') : '');
   set('npChip', base.chip || ''); set('npDisplay', base.display || '');
   set('npRam', base.ram || ''); set('npStorage', base.storage || '');
   set('npBattery', base.battery || ''); set('npWeight', base.weight || '');
   set('npThickness', base.thickness || ''); set('npPorts', base.ports || '');
-  set('npTagline', base.tagline || ''); set('npDesc', lp ? (lp.desc || '') : '');
-  if(edit && base.url && String(base.url).indexOf('data:') === 0) npUploaded = base.url;
-  else if(edit && base.url) set('npImgUrl', base.url);
-  set('npImgsUrl', '');
+  set('npTagline', base.tagline || ''); set('npDesc', edit ? (lp.desc || '') : '');
+  npUploaded = edit ? (safeImgUrl(base.url) || null) : null;
   $('#npNew').checked = edit ? !!lp.isNew : true;
   renderNpCats(edit ? (base.cats || []) : []);
-  $('#productModal h3').textContent = edit ? 'Edit product' : 'Add new product';
-  $('#npLead').textContent = edit ? 'Change any detail. The collection, hero carousel, product page and search update straight away.' : 'It appears in the collection, the hero carousel and search straight away. Tick categories to show it under those filter buttons.';
-  $('#npSave').textContent = edit ? 'Save changes' : 'Add product';
+  $('#npTitle').textContent = edit ? 'Edit laptop' : 'Add new laptop';
+  $('#npLead').textContent = edit ? 'Koi bhi cheez badlein aur neeche "Save changes" dabayein.' : 'Sirf 3 cheezein zaroori hain: photo, naam aur price. Baqi sab optional hai — khali chhod sakte hain.';
+  $('#npSave').textContent = edit ? 'Save changes' : 'Add laptop';
+  const det = $('#productModal details'); if(det) det.open = false;
   renderNpGal(); updateNpMainPrev();
   npMoreNote();
   openModal($('#productModal'));
-  setTimeout(() => $('#npSeries').focus(), 60);
+  const box = $('#productModal .mbox'); if(box) box.scrollTop = 0;
+  requestAnimationFrame(() => { if(box) box.scrollTop = 0; });
+  setTimeout(() => { if(box) box.scrollTop = 0; if(!edit) $('#npUpBox').focus({preventScroll:true}); }, 60);
 }
-$('#npImgFile').addEventListener('change', e => {
-  const file = e.target.files[0]; if(!file) return;
-  if(!file.type.startsWith('image/')){ toast('Please choose an image file'); return; }
-  if(file.size > 12*1024*1024){ toast('Image too large (max 12 MB)'); return; }
-  toast('Processing image…');
-  compressImage(file, src => { npUploaded = src; updateNpMainPrev(); toast('Main image ready — press ' + (npEditId ? 'Save changes' : 'Add product')); }, () => toast('Could not read that image'));
-});
-$('#npImgUrl').addEventListener('input', updateNpMainPrev);
+$('#npImgFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; npMainFile(f); });
+(function(){
+  const box = $('#npUpBox'); if(!box) return;
+  box.addEventListener('click', () => $('#npImgFile').click());
+  box.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('#npImgFile').click(); } });
+  ['dragenter','dragover'].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.add('drag'); }));
+  ['dragleave','dragend'].forEach(ev => box.addEventListener(ev, () => box.classList.remove('drag')));
+  box.addEventListener('drop', e => {
+    e.preventDefault(); box.classList.remove('drag');
+    const dt = e.dataTransfer; npMainFile(dt && dt.files && dt.files[0]);
+  });
+})();
 $('#npImgsFile').addEventListener('change', e => {
   const files = Array.from(e.target.files || []); e.target.value = '';
-  const good = files.filter(f => f.type.startsWith('image/') && f.size > 0 && f.size <= 12*1024*1024);
-  if(!good.length){ if(files.length) toast('Choose image files up to 12 MB'); return; }
-  let left = good.length, failed = 0;
-  toast('Processing ' + good.length + ' image' + (good.length > 1 ? 's' : '') + '…');
-  good.forEach(f => compressImage(f, src => { npMore.push(src); renderNpGal(); npMoreNote(); if(--left === 0) toast('Gallery images ready — press ' + (npEditId ? 'Save changes' : 'Add product')); },
-    () => { failed++; if(--left === 0) toast(failed + ' image' + (failed > 1 ? 's' : '') + ' could not be read'); }));
+  if(!files.length) return;
+  const good = files.filter(f => f.type && f.type.startsWith('image/') && f.size > 0 && f.size <= 12*1024*1024);
+  if(!good.length){ toast('Sirf photos choose karein (JPG, PNG ya WebP — max 12 MB)'); return; }
+  const skipped = files.length - good.length;
+  let pending = good.length, added = 0, failed = 0;
+  toast('Photos upload ho rahi hain (' + good.length + ')…');
+  const finish = () => {
+    if(pending > 0) return;
+    if(added) toast(added + ' gallery photo add ho gayi' + (failed ? ' (' + failed + ' read nahi hui)' : '') + (skipped ? ' (' + skipped + ' skip hui)' : '') + ' — ' + (npEditId ? '"Save changes"' : '"Add laptop"') + ' dabayein');
+    else toast('Photos read nahi ho sakin — doosri photos try karein');
+  };
+  good.forEach(f => compressImage(f, src => { added++; pending--; npMore.push(src); renderNpGal(); npMoreNote(); finish(); },
+    () => { failed++; pending--; finish(); }, 900, 0.82));
 });
 $('#npSave').addEventListener('click', () => {
-  const series = $('#npSeries').value.trim(), price = parseInt($('#npPrice').value, 10);
-  if(!series){ toast('Title is required'); $('#npSeries').focus(); return; }
-  if(!price || price < 1){ toast('Enter a valid price'); $('#npPrice').focus(); return; }
   const editing = npEditId ? L.find(x => x.id === npEditId) : null;
+  const series = $('#npSeries').value.trim(), price = parseInt($('#npPrice').value, 10);
+  if(!npUploaded && !editing){
+    toast('Pehle Step 1 mein laptop ki photo upload karein');
+    const box = $('#npUpBox'); if(box && box.scrollIntoView) box.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  if(!series){ toast('Laptop ka naam likhein (Step 2)'); $('#npSeries').focus(); return; }
+  if(!price || price < 1){ toast('Sahi price likhein — sirf number, jaise 1499 (Step 2)'); $('#npPrice').focus(); return; }
   const base = editing || L[0] || {};
   const display = $('#npDisplay').value.trim() || base.display || '15.6″ FHD · 144Hz';
   const chip = $('#npChip').value.trim() || base.chip || 'JR X1 Pro';
   const ram = $('#npRam').value.trim() || base.ram || '16GB';
   const storage = $('#npStorage').value.trim() || base.storage || '512GB SSD';
-  const urlRaw = $('#npImgUrl').value.trim();
-  if(urlRaw && !npUploaded && !safeImgUrl(urlRaw)){ toast('Enter a valid image URL (https://…) or upload a file'); $('#npImgUrl').focus(); return; }
-  const moreRaw = $('#npImgsUrl').value.split(/\n+/).map(x => x.trim()).filter(Boolean);
-  const moreUrls = [];
-  for(const u of moreRaw){ const s2 = safeImgUrl(u); if(!s2){ toast('One of the gallery image URLs is not valid (use https://…)'); $('#npImgsUrl').focus(); return; } moreUrls.push(s2); }
-  const allMore = npMore.concat(moreUrls);
-  const img = npUploaded || safeImgUrl(urlRaw) || (editing ? editing.url : (base.thumb || base.url || ''));
+  const img = npUploaded || (editing ? editing.url : '');
   const catIds = Array.from($('#npCats').querySelectorAll('input:checked')).map(i => i.value);
   const desc = $('#npDesc').value.replace(/\r/g, '').trim();
   const keys = Object.keys(THEMES);
   const fullSeries = /^JR /i.test(series) ? ('JR ' + series.replace(/^JR\s*/i, '')) : ('JR ' + series);
+  const adding = !editing;
   const lp = editing || {id:uid(), key:keys[L.length % keys.length]};
+  const snap = editing ? Object.assign({}, editing) : null;
   lp.name = $('#npName').value.trim() || (editing ? editing.name : 'New');
   lp.price = price;
   lp.series = fullSeries;
@@ -1465,19 +1526,24 @@ $('#npSave').addEventListener('click', () => {
   lp.tagline = $('#npTagline').value.trim() || (editing ? editing.tagline : 'Built for everyday work.');
   lp.specs = display + ' · ' + chip + ' · ' + ram + ' · ' + storage;
   lp.url = img; lp.thumb = img;
-  lp.imgs = allMore;
+  lp.imgs = npMore.slice();
   lp.cats = catIds;
   lp.isNew = $('#npNew').checked;
   if(desc) lp.desc = desc; else delete lp.desc;
-  if(!editing) L.push(lp);
-  saveAdminData();
+  if(adding) L.push(lp);
+  if(!saveAdminData()){
+    if(adding) L.pop();
+    else if(snap){ Object.keys(lp).forEach(k => { delete lp[k]; }); Object.assign(lp, snap); }
+    return;
+  }
   closeModal($('#productModal'));
   if(editing){
     refreshProduct(lp);
-    toast('Product updated');
+    toast('Laptop update ho gaya');
   } else {
+    if(cardFilter !== 'all' || cardQuery){ cardFilter = 'all'; cardQuery = ''; $('#shopSearch').value = ''; }
     rebuildHero(); renderChips(); renderCards();
-    toast('Product added — now in the collection');
+    toast('Laptop add ho gaya — collection mein aa gaya');
   }
 });
 

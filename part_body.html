@@ -27,7 +27,7 @@
   <div class="navsearch" id="navSearch">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input id="shopSearch" type="search" placeholder="Search laptops…" aria-label="Search products" autocomplete="off">
-    <kbd>⌘ K</kbd>
+    <kbd>Ctrl K</kbd>
     <div class="sresults" id="searchResults"></div>
   </div>
   <div class="navcta">
@@ -317,63 +317,152 @@
   </div>
 </div>
 
-<!-- admin: pencil button, edit bar, inline popover, add-product / login-details modals -->
-<button class="editfab" id="editFab" type="button" aria-label="Edit store" aria-pressed="false" title="Edit store" hidden>
+<!-- admin: pencil button, edit bar, inline popover, admin panel, add-laptop / categories / login modals -->
+<button class="editfab" id="editFab" type="button" aria-label="Open admin panel" aria-pressed="false" title="Admin panel" hidden>
   <svg class="ic-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
   <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
 </button>
+<!-- floating WhatsApp button (visitors only — hidden while the admin pencil is showing) -->
+<a class="wafab" id="waFab" href="https://wa.me/923217685654?text=Assalam-o-Alaikum!%20Mujhe%20laptop%20ke%20baare%20mein%20maloomat%20chahiye." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.4-.2-2.9.8.8-2.8-.2-.4A8 8 0 0 1 12 4zm-3.3 4c-.2 0-.4 0-.6.3-.2.3-.7.7-.7 1.7s.7 2 .8 2.1c.1.2 1.4 2.2 3.5 3.6 2 1.3 2.4 1.1 2.9 1 .4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.3-1.4-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.7-1.6c-.2-.4-.4-.4-.6-.4z"/></svg>
+</a>
 <div class="editbar" id="editBar" hidden>
-  <span class="etxt"><i></i><span>Edit mode ON — click any text or image to change it</span></span>
-  <button class="pri" id="ebAdd" type="button">+ Add product</button>
-  <button class="pri2" id="ebCat" type="button">+ Category</button>
-  <button id="ebCreds" type="button">Login details</button>
-  <button id="ebReset" type="button">Reset edits</button>
+  <span class="etxt"><i></i><span>Page par kisi bhi text, photo ya price par tap karke usay change karein</span></span>
+  <button class="pri" id="ebAdd" type="button">+ Add laptop</button>
+  <button class="pri2" id="ebCat" type="button">Categories</button>
+  <button id="ebHelp" type="button" title="Help &amp; guide">? Help</button>
   <button class="done" id="ebDone" type="button">Done</button>
 </div>
 <div class="editpop" id="editPop" aria-hidden="true"></div>
 
-<div class="modal" id="productModal" aria-hidden="true">
+<!-- ADMIN PANEL -->
+<div class="modal" id="adminPanel" aria-hidden="true">
   <div class="mbd" data-close-modal></div>
-  <div class="mbox" role="dialog" aria-modal="true" aria-label="Add product">
+  <div class="mbox ap-box" role="dialog" aria-modal="true" aria-label="Admin panel">
     <button class="mx" data-close-modal type="button" aria-label="Close">×</button>
-    <h3>Add new product</h3>
-    <p class="mlead" id="npLead">It appears in the collection, the hero carousel and search straight away.</p>
-    <div class="mform">
-      <label class="full">Title / series *<input id="npSeries" type="text" placeholder="e.g. JR Nova 15"></label>
-      <label>Colourway name<input id="npName" type="text" placeholder="e.g. Midnight"></label>
-      <label>Price (Rs) *<input id="npPrice" type="number" min="1" placeholder="1499"></label>
-      <label>Processor / chip<input id="npChip" type="text" placeholder="JR X1 Pro"></label>
-      <label>Display<input id="npDisplay" type="text" placeholder="15.6″ FHD · 144Hz"></label>
-      <label>RAM<input id="npRam" type="text" placeholder="16GB"></label>
-      <label>Storage<input id="npStorage" type="text" placeholder="512GB SSD"></label>
-      <label>Battery<input id="npBattery" type="text" placeholder="Up to 12 hours"></label>
-      <label>Weight<input id="npWeight" type="text" placeholder="1.5 kg"></label>
-      <label>Thickness<input id="npThickness" type="text" placeholder="15 mm"></label>
-      <label class="full">Ports<input id="npPorts" type="text" placeholder="USB-C · HDMI · audio"></label>
-      <label class="full">Tagline (short line)<input id="npTagline" type="text" placeholder="Fast. Clean. Ready."></label>
-      <label class="full">Description (product page) <span>first line becomes the heading; blank line = new paragraph</span><textarea id="npDesc" rows="5" placeholder="About the Nova 15&#10;&#10;Write anything you want buyers to read on the product page…"></textarea></label>
-      <div class="full mcats"><span>Categories (show this product under these filter buttons)</span><div class="mchips" id="npCats"></div></div>
-      <label class="full mcheck"><input id="npNew" type="checkbox"> Mark as "New arrival"</label>
-      <label class="full">Main image URL (optional)<input id="npImgUrl" type="url" placeholder="https://…"></label>
-      <label class="full">Or upload main image<input id="npImgFile" type="file" accept="image/*"></label>
-      <div class="full" id="npMainPrevWrap" style="display:none"><span style="font-size:11.5px;font-weight:800;color:#5b4b41">Main image preview</span><div class="ngal"><img id="npMainPrev" alt=""></div></div>
-      <label class="full">More gallery images <span>(upload several at once — optional)</span><input id="npImgsFile" type="file" accept="image/*" multiple></label>
-      <label class="full">More image URLs <span>(one per line — added to the gallery)</span><textarea id="npImgsUrl" rows="2" placeholder="https://…"></textarea></label>
-      <div class="full"><span style="font-size:11.5px;font-weight:800;color:#5b4b41">Gallery images (click × to remove)</span><div class="ngal" id="npGalList"></div></div>
-      <div class="full mnote" id="npMoreNote"></div>
+    <div class="ap-top">
+      <span class="ap-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+      <div>
+        <h3>Admin Panel</h3>
+        <p class="mlead">Store ko yahan se aasani se edit karein — jo karna hai, neeche se choose karein.</p>
+      </div>
     </div>
-    <div class="mactions"><button type="button" data-close-modal>Cancel</button><button class="save" id="npSave" type="button">Add product</button></div>
+
+    <div class="ap-list">
+      <button class="ap-row primary" id="apAdd" type="button">
+        <span class="apic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="apt"><b>Add new laptop</b><small>Naya laptop add karein — photo upload karein, naam aur price likhein.</small></span>
+        <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="ap-row" id="apEdit" type="button">
+        <span class="apic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+        <span class="apt"><b>Edit text, photos &amp; prices</b><small>Page par jo bhi likha ya dikh raha hai, us par tap karke change karein.</small></span>
+        <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="ap-row" id="apCats" type="button">
+        <span class="apic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4L11 3.8H4v7l9.6 9.6a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+        <span class="apt"><b>Categories (filter buttons)</b><small>Laptops ke upar wale filter buttons — naya add karein, naam badlein ya delete karein.</small></span>
+        <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <div class="ap-guide">
+      <b>How to use — 4 easy steps</b>
+      <ol>
+        <li><b>Naya laptop add karna:</b> "Add new laptop" dabayein → Step 1 mein photo upload karein → naam aur price likh kar <b>Add laptop</b> dabayein.</li>
+        <li><b>Koi bhi text, photo ya price change karna:</b> "Edit text, photos &amp; prices" dabayein → phir page par jis cheez par tap karein, wo change ho jayegi.</li>
+        <li><b>Extra photos / description / delete:</b> laptop par tap karein → <b>Edit full laptop</b> → wahan gallery photos upload karein ya detail likhein.</li>
+        <li><b>Photo:</b> photo hamesha phone ya computer se <b>upload</b> hoti hai — koi link paste nahi karna.</li>
+      </ol>
+    </div>
+
+    <div class="ap-foot">
+      <button type="button" id="apCreds">Login &amp; password</button>
+      <button type="button" id="apReset">Reset all changes</button>
+      <button type="button" class="danger" id="apSignOut">Sign out</button>
+    </div>
   </div>
 </div>
 
+<!-- ADD / EDIT LAPTOP -->
+<div class="modal" id="productModal" aria-hidden="true">
+  <div class="mbd" data-close-modal></div>
+  <div class="mbox pm-box" role="dialog" aria-modal="true" aria-label="Add laptop">
+    <button class="mx" data-close-modal type="button" aria-label="Close">×</button>
+    <h3 id="npTitle">Add new laptop</h3>
+    <p class="mlead" id="npLead">Sirf 3 cheezein zaroori hain: photo, naam aur price. Baqi sab optional hai — khali chhod sakte hain.</p>
+
+    <div class="pm-step" id="npStepPhoto">
+      <div class="pm-stephead"><span class="pm-num">1</span><div><b>Laptop ki photo <em class="req">zaroori</em></b><small>Neeche wale box par tap karein aur phone ya computer se photo choose karein — ya photo ko box par drag &amp; drop karein.</small></div></div>
+      <div class="upbox" id="npUpBox" role="button" tabindex="0" aria-label="Upload laptop photo from phone or computer">
+        <input id="npImgFile" class="upfile" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
+        <span class="up-empty">
+          <span class="up-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg></span>
+          <b>Tap to upload laptop photo</b>
+          <small>JPG, PNG ya WebP · max 12 MB · photo automatically compress ho jati hai</small>
+        </span>
+        <span class="up-prev" id="npMainPrevWrap"><img id="npMainPrev" alt="Laptop photo preview"><em id="npChange">Tap to change photo</em></span>
+      </div>
+    </div>
+
+    <div class="pm-step">
+      <div class="pm-stephead"><span class="pm-num">2</span><div><b>Naam aur price <em class="req">zaroori</em></b><small>Laptop ka naam aur price likhein — sirf number likhein, jaise 1499.</small></div></div>
+      <div class="mform">
+        <label class="full">Laptop ka naam *<input id="npSeries" type="text" placeholder="e.g. Nova 15" autocomplete="off"><small class="fhint">Card aur homepage par ye naam dikhega. "JR" khud shuru mein lag jata hai.</small></label>
+        <label>Price (Rs) *<input id="npPrice" type="number" min="1" placeholder="e.g. 1499" inputmode="numeric"><small class="fhint">Sirf number likhein — jaise 1499</small></label>
+        <label>Colour / edition <span>(optional)</span><input id="npName" type="text" placeholder="e.g. Midnight" autocomplete="off"></label>
+      </div>
+    </div>
+
+    <div class="pm-step">
+      <div class="pm-stephead"><span class="pm-num">3</span><div><b>Extra photos <span class="opt">(optional)</span></b><small>Product page ki gallery mein dikhengi. Neeche wale button se ek saath kai photos upload kar sakte hain.</small></div></div>
+      <label class="upbtn lite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg>Add gallery photos<input id="npImgsFile" type="file" accept="image/*" multiple></label>
+      <div class="ngal" id="npGalList"></div>
+      <div class="mnote" id="npMoreNote"></div>
+    </div>
+
+    <div class="pm-step">
+      <div class="pm-stephead"><span class="pm-num">4</span><div><b>Specs aur category <span class="opt">(optional)</span></b><small>Khali chhod dein to standard specs likh di jayengi. Category tick karne se laptop us filter button mein dikhega.</small></div></div>
+      <div class="mform">
+        <label>Display / screen<input id="npDisplay" type="text" placeholder="15.6″ FHD · 120Hz" autocomplete="off"></label>
+        <label>Processor<input id="npChip" type="text" placeholder="JR X1 Pro" autocomplete="off"></label>
+        <label>RAM<input id="npRam" type="text" placeholder="16GB" autocomplete="off"></label>
+        <label>Storage<input id="npStorage" type="text" placeholder="512GB SSD" autocomplete="off"></label>
+        <div class="full mcats"><span>Show under these filter buttons <small>(jitni chahein tick karein)</small></span><div class="mchips" id="npCats"></div></div>
+        <label class="full mcheck"><input id="npNew" type="checkbox"> Mark as "New arrival" — card par New arrival ka tag dikhega</label>
+      </div>
+    </div>
+
+    <details class="pm-more">
+      <summary><span><b>More details &amp; description</b><small>Battery, weight, thickness, ports, tagline aur description — sab optional</small></span><i>+</i></summary>
+      <div class="mform pm-morebody">
+        <label>Battery<input id="npBattery" type="text" placeholder="Up to 12 hours" autocomplete="off"></label>
+        <label>Weight<input id="npWeight" type="text" placeholder="1.5 kg" autocomplete="off"></label>
+        <label>Thickness<input id="npThickness" type="text" placeholder="15 mm" autocomplete="off"></label>
+        <label>Ports<input id="npPorts" type="text" placeholder="USB-C · HDMI · audio" autocomplete="off"></label>
+        <label class="full">Tagline <span>(homepage par chhoti line)</span><input id="npTagline" type="text" placeholder="Fast. Clean. Ready." autocomplete="off"></label>
+        <label class="full">Description (product page) <span>pehli line heading banti hai; khali line = naya paragraph</span><textarea id="npDesc" rows="4" placeholder="About the Nova 15&#10;&#10;Buyers ke liye detail likhein…"></textarea></label>
+      </div>
+    </details>
+
+    <div class="mactions pm-actions"><button type="button" data-close-modal>Cancel</button><button class="save" id="npSave" type="button">Add laptop</button></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
 <div class="modal" id="catModal" aria-hidden="true">
   <div class="mbd" data-close-modal></div>
-  <div class="mbox" role="dialog" aria-modal="true" aria-label="Add category">
+  <div class="mbox" role="dialog" aria-modal="true" aria-label="Categories">
     <button class="mx" data-close-modal type="button" aria-label="Close">×</button>
-    <h3>Add category</h3>
-    <p class="mlead">A category becomes a filter button above the laptops, like "Gaming" or "HP". Tick products into it from the product form (Edit full product) or when adding a new one.</p>
-    <div class="mform"><label class="full">Category name *<input id="ncName" type="text" placeholder="e.g. Gaming laptops" maxlength="40"></label></div>
-    <div class="mactions"><button type="button" data-close-modal>Cancel</button><button class="save" id="ncSave" type="button">Add category</button></div>
+    <h3>Categories</h3>
+    <p class="mlead">Ye woh filter buttons hain jo laptops ke upar dikhte hain. Naya add karein, ya kisi ka naam badlein / delete karein. Kisi laptop ko category mein dikhane ke liye us laptop ko edit karein aur step 4 mein us category ko tick karein.</p>
+    <div class="cat-add">
+      <input id="ncName" type="text" placeholder="New category name — e.g. Gaming laptops" maxlength="40" autocomplete="off" aria-label="New category name">
+      <button class="save" id="ncSave" type="button">+ Add</button>
+    </div>
+    <div class="flab cat-lab">Existing categories <small>(change the name and press Enter to rename)</small></div>
+    <div class="cat-list" id="catList"></div>
+    <div class="mactions"><button type="button" data-close-modal>Done</button></div>
   </div>
 </div>
 
